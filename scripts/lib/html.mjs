@@ -47,18 +47,23 @@ export function extractCanonical(html, baseUrl) {
 
 export function extractJsonLd(html) {
   const blocks = [];
-  const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
-  let m;
-  while ((m = re.exec(html)) !== null) {
-    const raw = m[1].trim();
+  for (const raw of extractJsonLdRaw(html)) {
     try {
-      const parsed = JSON.parse(raw);
-      blocks.push({ valid: true, data: parsed });
+      blocks.push({ valid: true, data: JSON.parse(raw) });
     } catch {
       blocks.push({ valid: false, data: raw });
     }
   }
   return blocks;
+}
+
+// ld+json 块原文列表（未解析；内容指纹需要原始文本，解析后再序列化会引入键序/格式噪声）
+export function extractJsonLdRaw(html) {
+  const out = [];
+  const re = /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) out.push(m[1].trim());
+  return out;
 }
 
 export function extractAllLinks(html) {
@@ -117,4 +122,33 @@ function extractAttr(attrString, attrName) {
 
 function stripTags(html) {
   return html.replace(/<[^>]*>/g, '').trim();
+}
+
+// ── 页面正文文本提取（构建产物内容指纹用，check-repo-changes）──
+// 只做"稳定归一"不做"还原渲染"：实体不解码——同模板写法跨构建恒定，哈希稳定性不依赖解码；
+// 站方改实体写法（如 &copy; → ©）本就属源码文案变更，报 changed 是正确触发。
+
+/**
+ * HTML 片段 → 归一化纯文本（供内容指纹）：剥 script/style/注释 → 标签替换为空格（防跨标签粘连）
+ * → 连续空白并为单空格。script/style 内联 JSON（如 Nuxt 水合 payload）与构建期注释是文本哈希
+ * 抖动的主要来源，必须先于去标签剥除。
+ */
+export function htmlToText(html) {
+  return String(html)
+    .replace(/<script\b[\s\S]*?<\/script\s*>/gi, ' ')
+    .replace(/<style\b[\s\S]*?<\/style\s*>/gi, ' ')
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * 提取 <main> 元素内容的纯文本；无 main 返回 null（调用方决定全文兜底）。
+ * - 开标签闭合 `>` 只认引号外（同 extractMeta 口径）
+ * - 多个 main 取第一个（内容指纹不重复计；"多个同时可见 main"属语义维度检查项）
+ */
+export function extractMainText(html) {
+  const m = /<main\b(?:"[^"]*"|'[^']*'|[^>])*>([\s\S]*?)<\/main\s*>/i.exec(html);
+  return m ? htmlToText(m[1]) : null;
 }
