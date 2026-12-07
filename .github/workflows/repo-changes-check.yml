@@ -1,0 +1,96 @@
+name: Repo Changes Check
+
+# analyzeRepo 项目构建产物内容指纹增量检测：上游新提交检测（ls-remote，增量秒级）→ 本机构建
+# → dist 全部 HTML 内容指纹（正文+TDK+ld+json+a/img/heading 签名，worker 并发）→ 与
+# baselines/html-md5/<id>.json 比对出 added/changed/removed → 增量页单页检查（lib/page-checks）
+# → 问题台账（baselines/incremental-issues）滚动提单 [GEO Incremental TDK] / [GEO Incremental JSON-LD]。
+# 依赖持久 blobless 缓存（默认 /tmp/.cache/geo-bot/projects），必须跑在 self-hosted runner
+# （skill 预留约定：需构建被检项目的检查用 portal-x86）；ubuntu-latest 每次全新隔离环境不适用。
+# 缓存被清仅影响重建耗时——基线/台账进 git 且构建确定性，指纹复算同值，不会产生假增量。
+on:
+  # schedule:
+  #   # 每日 07:00 UTC（北京时间 15:00），错开既有维度（03:30/04:00/04:30/05:00/05:30/06:00/06:30）
+  #   - cron: "0 7 * * *"
+  workflow_dispatch:
+    inputs:
+      site:
+        description: "只分析指定项目 (projects.config.json 里的 id，留空则全部 analyzeRepo 项目)"
+        required: false
+        default: ""
+      force_build:
+        description: "无新提交也构建重算指纹 (--force-build，构建链调试/重建基线)"
+        required: false
+        type: boolean
+        default: false
+      no_build:
+        description: "只做同步与新提交检测、不构建不检查不提单 (--no-build，快速验证检测路径)"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run（检查与台账照常，只打印将执行的问题写回，不提单/不更新/不 /close）"
+        required: false
+        type: boolean
+        default: false
+
+# 提单：定时默认 --submit-issues（问题台账滚动写回 [GEO Incremental TDK] / [GEO Incremental JSON-LD]，
+# 需 secret ATOMGIT_TOKEN）；产物三类：runner 本机 scripts/stats/ + 进 git 的 baselines/（指纹+台账）
+# + scheduled-reports/incremental/<date>/report.md（汇总），后两类由本 job 回写
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-changes-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: portal-x86 # 合入前确认该 label 与仓库实际注册的 self-hosted runner 名一致
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Ensure pnpm
+        run: corepack enable || npm install -g pnpm
+
+      - name: Run repo changes check
+        env:
+          ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}
+        run: |
+          ARGS="--submit-issues"
+          if [ -n "${{ inputs.site }}" ]; then
+            ARGS="$ARGS --site=${{ inputs.site }}"
+          fi
+          if [ "${{ inputs.force_build }}" = "true" ]; then
+            ARGS="$ARGS --force-build"
+          fi
+          if [ "${{ inputs.no_build }}" = "true" ]; then
+            ARGS="$ARGS --no-build"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          node scripts/checks/check-repo-changes.mjs $ARGS
+
+      - name: Commit baselines and reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 首轮/单项目运行时目录可能尚不存在，直接 git add 会 fatal: pathspec 报错中断整步；
+          # Actions 默认 bash -e，勿用 "[ -e ] && git add" 短路写法（条件为假该命令行 exit 1）
+          for d in baselines/html-md5 baselines/incremental-issues scheduled-reports/incremental; do
+            if [ -e "$d" ]; then git add "$d"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "no baseline changes"
+          else
+            git commit -m "chore(repo-changes): fingerprint baselines, issue ledgers and reports"
+            git pull --rebase
+            git push
+          fi

@@ -59,12 +59,19 @@
     {
       "id": "openGauss-portal",
       "name": "openGauss 官网",
-      "repo": "https://gitcode.com/opengauss/website",
+      "repo": "https://atomgit.com/jwzmiao/opengauss-website.git",
+      "branch": "v2",
       "domain": "https://opengauss.org",
       "stack": "vitepress",
       "robotsUrl": "https://opengauss.org/robots.txt",
       "sitemapUrl": "https://opengauss.org/sitemap.xml",
       "llmsUrl": "https://opengauss.org/llms.txt",
+      "rootDir": "app",
+      "distDir": "app/.vitepress/dist",
+      "analyzeRepo": {
+        "buildCmd": "vitepress build app",
+        "installCmd": "pnpm install"
+      },
       "tdkWhitelist": [
         "^/(?:zh|en)/(?:news|blogs)/.+"
       ],
@@ -149,6 +156,12 @@
       "robotsUrl": "https://www.openubmc.cn/robots.txt",
       "sitemapUrl": "https://www.openubmc.cn/sitemap.xml",
       "llmsUrl": "https://www.openubmc.cn/llms.txt",
+      "branch": "main",
+      "distDir": "packages/website/dist",
+      "analyzeRepo": {
+        "buildCmd": "pnpm generate",
+        "installCmd": "pnpm install"
+      },
       "linkScan": {
         "branch": "main",
         "urlPrefix": "/zh",
@@ -192,6 +205,22 @@
         "jsonldArchiveDir": ".geo/jsonld",
         "pageEntryPattern": "^packages/website/(?:app/)?pages/(?:zh|en)/.*\\.vue$",
         "pageExcludePattern": "\\["
+      }
+    },
+    {
+      "id": "UnifiedBus-docs",
+      "name": "UnifiedBus-docs",
+      "repo": "https://atomgit.com/unifiedbus/docs",
+      "domain": "https://www.unifiedbus.com/zh/docs/",
+      "stack": "vitepress",
+      "robotsUrl": "https://www.unifiedbus.com/robots.txt",
+      "sitemapUrl": "https://www.unifiedbus.com/zh/docs/sitemap.xml",
+      "llmsUrl": "https://www.unifiedbus.com/zh/docs/llms.txt",
+      "repoInfo": {
+        "packageName": "unifiedbus-docs",
+        "publicDir": ".vitepress/public",
+        "srcDir": "docs",
+        "pageEntryPattern": "^docs/[/^/]+.md$"
       }
     },
     {

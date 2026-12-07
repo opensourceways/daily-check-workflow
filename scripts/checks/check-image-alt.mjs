@@ -1,6 +1,7 @@
 import { loadProjects, filterProjects } from '../lib/config.mjs';
 import { fetchText } from '../lib/http.mjs';
 import { extractAllImages } from '../lib/html.mjs';
+import { BAD_ALT } from '../lib/page-checks.mjs';
 import { writeStats, now } from '../lib/report.mjs';
 
 const siteArg = process.argv.find((a) => a.startsWith('--site='));
@@ -8,8 +9,6 @@ const siteId = siteArg ? siteArg.split('=')[1] : null;
 
 const projects = await loadProjects();
 const targets = filterProjects(projects, siteId);
-
-const BAD_ALT = ['图片', 'image', 'photo', 'img', '截图', 'screenshot', '未命名', 'untitled'];
 
 const results = [];
 

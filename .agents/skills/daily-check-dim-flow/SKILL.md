@@ -11,7 +11,7 @@ description: 为 daily-check-workflow 仓库的某个维度（tdk/sitemap/robots
 ## 仓库结构
 
 - `projects.config.json`：项目清单。关键字段：`id`、`name`、`repo`（gitcode URL，可解析出 AtomGit owner/repo）、`domain/domainAlias`、`sitemapUrl/sitemapAliasUrl`、`robotsUrl/robotsAliasUrl`（robots 维度：仅两者齐备的项目做主域/alias 一致性检查）、`llmsUrl`、`newVersions`（docs 站版本过滤）、`tdkWhitelist`（TDK 维度页面级跳过白名单：路径前缀（`/` 开头）或正则条目数组（正则测完整 URL 与 pathname 任一命中），与 CLI `--tdk-whitelist=` 取并集，命中页面不参与 TDK 判重/缺失，JSON-LD 不受影响；openEuler-portal 已配 `^/(?:zh|en)/(?:sig|blog|news)/[^/]+$`）、`linkScan`（失效链接维度：`branch`/`urlPrefix`/`excludeFiles`/`excludeDomains`/`excludeUrls`，仅配置的 4 个 portal 项目扫描）。
-- `scripts/lib/`：`config.mjs`（loadProjects/filterProjects）、`http.mjs`（fetchText）、`sitemap.mjs`（parseSitemap，含 index 子 sitemap）、`html.mjs`（extractTitle/extractMeta，引号感知）、`robots.mjs`（parseRobots 分组 + 禁整站/路径格式/Content-Signal 比对）、`report.mjs`（writeStats/now）、`atomgit.mjs`（API 客户端 + parseOwnerRepo）、`link-scan.mjs`（死链检测支撑：clone 源码仓 + URL 提取/清洗/变量过滤 + HEAD/GET 并发探测，check-links 专用）。
+- `scripts/lib/`：`config.mjs`（loadProjects/filterProjects）、`http.mjs`（fetchText）、`sitemap.mjs`（parseSitemap，含 index 子 sitemap）、`html.mjs`（extractTitle/extractMeta，引号感知；`extractMainText`/`htmlToText` 正文文本化）、`robots.mjs`（parseRobots 分组 + 禁整站/路径格式/Content-Signal 比对）、`report.mjs`（writeStats/now）、`atomgit.mjs`（API 客户端 + parseOwnerRepo）、`link-scan.mjs`（死链检测支撑：clone 源码仓 + URL 提取/清洗/变量过滤 + HEAD/GET 并发探测，check-links 专用）、`prepare-repo.sh`（analyzeRepo 源码仓持久缓存同步：blobless clone / 目标分支增量 fetch + 强对齐 origin，缓存根 `/tmp/.cache/geo-bot/projects/`，机器接口 `--print-plan`/`--print-dest-root`）、`page-hash.mjs`+`page-hash-worker.mjs`（dist 全部 HTML main 文本 MD5，worker_threads 分片并发，check-repo-changes 专用）。
 - `scripts/config/check-rules.json`：可调规则（含 `robots.contentSignalExpected` 期望值、`links` 死链探测参数 `workers/timeoutSeconds/delaySeconds`；改规范口径只改这里，勿改脚本）。
 - `scripts/checks/check-<dim>-*.mjs` / `<dim>-spec-check.mjs`：维度脚本；根 `package.json` 加 `check:<x>` 短命令。
 - 产物三件套：`scheduled-reports/<dim>/<YYYY-MM-DD>/`（给人看的 md 报告，按日期分目录、目录内文件名不带维度/日期前缀，进 git，由 Action 回写）、`scripts/stats/<dim>-stats.json`（给机器，不进 git 也勿依赖同日多次跑）、控制台日志。`manual-review/issues/` 仅存历史平铺报告与人工核查快照（2026-10-13 及以前），不再新增。
@@ -29,6 +29,7 @@ description: 为 daily-check-workflow 仓库的某个维度（tdk/sitemap/robots
 | JSON-LD 规范 | check-tdk-jsonld.mjs --dims=jsonld | tdk-jsonld-check.yml（与 TDK 合并执行，原每日 json-ld-check.yml 已删） | `[GEO JSON-LD]` | 周一 03:30（原每日 06:00） | 双报告 brief/full |
 | Issue 看板（非检查维度，只读汇总不提单） | collect-issues-dashboard.mjs | issues-dashboard.yml | 采集所有 `[GEO *]` 前缀 | 每日 06:00 | dashboard/issues-dashboard.md（未关闭 issue 状态 + 关联 PR，每次全量重生成，已关闭的自动移除） |
 | 失效链接（死链） | check-links.mjs | link-check.yml | `[GEO Link Check]` | 周一 06:30 | 双报告 brief/full |
+| 构建产物内容指纹增量检测（非独立检查口径，2026-12-03 由 deps 图反查重构；12-04 接单页检查；12-07 接台账提单） | check-repo-changes.mjs | repo-changes-check.yml（**self-hosted `portal-x86`**，本机构建+回写 `baselines/` 与 scheduled-reports/incremental，首个非 ubuntu-latest 维度） | `[GEO Incremental TDK]`、`[GEO Incremental JSON-LD]`（滚动台账单，open **不**拦截扫描——区别于模板"有 open 即跳过"） | 每日 07:00 | 单一版正文嵌台账 + 汇总 report.md |
 
 ## 模板参考实现（TDK 重复维度）
 
@@ -75,7 +76,7 @@ description: 为 daily-check-workflow 仓库的某个维度（tdk/sitemap/robots
 - `on`: `schedule` cron（**cron 只在默认分支 main 生效**，结构已合入 main，定时任务已启用）+ `workflow_dispatch` inputs：`site`（可空）、`dry_run`（boolean）、`force_check`（boolean，强制执行：跳过查重拦截，有问题更新原 issue、无问题评论 /close；run 步骤按 `${{ inputs.force_check }}` 追加 `--force`）。
 - `permissions: contents: write`（要把 brief/full/汇总报告 commit 回本仓库，issue 链接才能解析）；`concurrency: group: <dim>-check`。
 - commit 步骤 `git add` 的目录**必须先判断存在**：`for d in ...; do if [ -e "$d" ]; then git add "$d"; fi; done`——维度可单选（如 tdk-jsonld 的 `--dims=jsonld`）或该维度目录从未在分支上提交过时，直接 `git add <缺失目录>` 会 `fatal: pathspec did not match any files` 使步骤失败（`git add --ignore-errors` 也挡不住，实测 exit 128）；且 Actions 默认 `bash -e`，勿用 `[ -e ] && git add` 短路写法（条件为假时该命令行 exit 1 会中断整步）。
-- Job：`runs-on: ubuntu-latest`（纯网络抓取够用；只有需要构建被检项目的检查才用 self-hosted `portal-x86`）；setup-node 20；
+- Job：`runs-on: ubuntu-latest`（纯网络抓取够用；只有需要构建被检项目的检查才用 self-hosted `portal-x86`，首例 repo-changes-check.yml——持久 blobless 缓存 + 本机构建，缓存根被冲掉时脚本自动走首克隆路径、语义不变）；setup-node 20；
   步骤 = 跑脚本（env `ATOMGIT_TOKEN: ${{ secrets.ATOMGIT_TOKEN }}`；例外：link-check 用独立 secret `HSJ_ATOMGIT_TOKEN`（HSJ 账号）映射到同名 env 提单，见 measures/11-broken-link/工具与脚本.md）→ `git add scheduled-reports/<dim>` → 有变更才 commit + `git pull --rebase` + push（identity 用 github-actions[bot]）。
 
 ## AtomGit API 要点（v5，base https://api.atomgit.com）
