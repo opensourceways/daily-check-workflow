@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T07:08:58.107Z",
-  "sourceCommit": "edb4af0362dcea89e4f4b5ffcf86fc9a5480875e",
+  "updatedAt": "2026-12-07T09:19:18.019Z",
+  "sourceCommit": "82a1d69553a28b350670faa756a340f1acd3280d",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -2812,10 +2812,10 @@
       "commit": "edb4af0362dcea89e4f4b5ffcf86fc9a5480875e"
     },
     "/zh/sig/sig-list/": {
-      "md5": "dcbb9de7e94bebff1ed2d656888ae81c",
+      "md5": "fae24e0a6805c390368cb608ea8a0f50",
       "firstSeen": "2026-12-07T07:08:58.107Z",
-      "lastChanged": "2026-12-07T07:08:58.107Z",
-      "commit": "edb4af0362dcea89e4f4b5ffcf86fc9a5480875e"
+      "lastChanged": "2026-12-07T09:19:18.019Z",
+      "commit": "82a1d69553a28b350670faa756a340f1acd3280d"
     },
     "/zh/summit/devday2022/": {
       "md5": "77ded20b93383a44f1d725c009436792",
