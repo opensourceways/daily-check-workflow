@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `scripts/checks/collect-issues-dashboard.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-06T14:59:38.171Z
+> 生成时间：2026-12-07T18:04:13.885Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -11,13 +11,14 @@
 |------|------------------|-----------|-----------|
 | openEuler 官网（openEuler-portal） | 4 | 1 | 3 |
 | openEuler 文档（openEuler-docs） | 1 | 1 | 0 |
-| openGauss 官网（openGauss-portal） | 3 | 0 | 3 |
+| openGauss 官网（openGauss-portal） | 1 | 0 | 1 |
 | openGauss 文档（openGauss-docs） | 4 | 0 | 4 |
 | MindSpore 官网（MindSpore-portal） | 5 | 1 | 4 |
 | MindSpore 文档（MindSpore-docs） | 2 | 0 | 2 |
 | openUBMC 官网（openUBMC-portal） | 15 | 0 | 15 |
 | openUBMC 文档（openUBMC-docs） | 4 | 0 | 4 |
 | UnifiedBus（UnifiedBus） | 3 | 0 | 3 |
+| UnifiedBus-docs（UnifiedBus-docs） | 3 | 0 | 3 |
 | HiFloat（HiFloat） | 5 | 0 | 5 |
 
 ## openEuler 官网（openEuler-portal）
@@ -39,9 +40,7 @@
 
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
-| HTML Semantic | [#455](https://atomgit.com/opengauss/website/issues/455) openGauss 官网（openGauss-portal）：抽样页面 HTML 语义化检查发现 25 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
-| Link Check | [#464](https://atomgit.com/opengauss/website/issues/464) openGauss 官网（openGauss-portal）：发现 111 个失效链接 | open（未关闭） | — | 2026-11-03 | 2026-11-03 |
-| TDK Duplicate | [#477](https://atomgit.com/opengauss/website/issues/477) openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-11-20 | 2026-11-20 |
+| TDK Duplicate | [#1](https://atomgit.com/jwzmiao/opengauss-website/issues/1) openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-12-07 | 2026-12-07 |
 
 ## openGauss 文档（openGauss-docs）
 
@@ -105,6 +104,14 @@
 | HTML Semantic | [#118](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/118) UnifiedBus（UnifiedBus）：抽样页面 HTML 语义化检查发现 9 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
 | Sitemap | [#128](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/128) UnifiedBus（UnifiedBus）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） | open（未关闭） | — | 2026-11-12 | 2026-11-12 |
 | TDK Duplicate | [#122](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/122) UnifiedBus（UnifiedBus）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-11-02 | 2026-11-02 |
+
+## UnifiedBus-docs（UnifiedBus-docs）
+
+| 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
+|------|-------|------|---------|----------|----------|
+| llms.txt | [#11](https://atomgit.com/unifiedbus/docs/issues/11) UnifiedBus-docs（UnifiedBus-docs）：llms.txt 规范问题（1 项） | open（未关闭） | — | 2026-12-08 | 2026-12-08 |
+| Sitemap | [#10](https://atomgit.com/unifiedbus/docs/issues/10) UnifiedBus-docs（UnifiedBus-docs）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） | open（未关闭） | — | 2026-12-07 | 2026-12-07 |
+| TDK Duplicate | [#9](https://atomgit.com/unifiedbus/docs/issues/9) UnifiedBus-docs（UnifiedBus-docs）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-12-07 | 2026-12-07 |
 
 ## HiFloat（HiFloat）
 
