@@ -14,6 +14,8 @@
 //      失败保持原 head、下次自动重试
 //   6) runPageChecks：对 added+changed 增量页读 dist HTML，跑现有维度口径的单页投影检查
 //      （lib/page-checks.mjs：tdk 缺失/jsonld 单页/a-tag/image-alt/structure；--checks 选维、--max-checks 上限）
+//      + 跨页判重（lib/tdk-dup.mjs 与全量 TDK 维度同源：非空值分组、canonical 豁免、tdkWhitelist 剔除；
+//      title/description 重复=error 入台账，keywords=warn；增量页仅携带自己命中的重复组）
 //
 // 与旧版（deps 图反查）的差异：不再解析 .geo dump / git log 改动文件——构建产物即真值，
 // 框架无关（vitepress/nuxt 同路径），无 v8 格式与构建端 node 版本耦合，也不依赖站方 dump 插件质量。
@@ -30,6 +32,7 @@ import { writeStats, now } from '../lib/report.mjs';
 import { loadProjects, findProject } from '../lib/config.mjs';
 import { hashDist } from '../lib/page-hash.mjs';
 import { checkPageHtml, PAGE_CHECK_DIMS } from '../lib/page-checks.mjs';
+import { buildTdkWhitelistMatchers, buildFieldMaps, splitDuplicateGroups, TDK_FIELDS, DUP_ISSUE_FIELDS } from '../lib/tdk-dup.mjs';
 import { parseOwnerRepo, findIssuesByTitlePrefix, reconcileIssue, closeIssueCommentBody, hasToken } from '../lib/atomgit.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -260,7 +263,7 @@ function issueBodyFor(dim, project, ledger) {
   lines.push('');
   lines.push('## 处理说明');
   lines.push(dim === 'tdk'
-    ? '- 为上述页面补齐 `<title>` 与 `<meta name="description">`（构建产物口径，源码侧即模板/page meta 配置）'
+    ? '- 缺失类问题：为上述页面补齐 `<title>` 与 `<meta name="description">`；跨页重复类问题：使重复的 title/description 恢复页面间互异（构建产物口径，源码侧即模板/page meta 配置）'
     : '- 修复上述页面 JSON-LD 的语法错误 / `@context` 异常（硬性项口径与 [GEO JSON-LD] 维度一致）');
   lines.push('- 告警级明细（Google 必填属性、重复块、链接文案/alt/结构类）不计入本台账，见当日汇总报告：[report.md](' + reportUrlFor('report.md') + ')');
   lines.push('- issue 未关闭期间同台账内容有更新会直接刷新本单正文；误报请评论说明后关闭');
@@ -361,9 +364,43 @@ function printList(label, items, pick) {
   if (items.length > 6) console.log(`     … 其余 ${items.length - 6} 个见 stats json`);
 }
 
+// ── 跨页判重（全量产物分组，口径与 [GEO TDK Duplicate] 同源，实现收敛在 lib/tdk-dup.mjs）──
+// 增量页只"携带"自己命中的重复组：title/description 重复=error（入台账提单），keywords=warn；
+// canonical 豁免组与项目 tdkWhitelist 命中页按原口径剔除。分组基于 dist 全部页面（判重是整体语义）。
+function buildDupIndex(project, hashed) {
+  const matchers = buildTdkWhitelistMatchers(project.tdkWhitelist || []);
+  const pages = [];
+  for (const [route, p] of hashed.pages) {
+    if (matchers.some((m) => m.match(route))) continue;
+    pages.push({ route, title: p.title, description: p.description, keywords: p.keywords, canonical: p.canonical });
+  }
+  const maps = buildFieldMaps(pages);
+  const map = new Map(); // route -> issues[]
+  let groups = 0;
+  let exempted = 0;
+  for (const field of TDK_FIELDS) {
+    const split = splitDuplicateGroups(maps.get(field));
+    exempted += split.exempted.length;
+    const level = DUP_ISSUE_FIELDS.includes(field) ? 'error' : 'warn';
+    for (const [value, members] of split.duplicates) {
+      groups++;
+      const brief = value.length > 60 ? `${value.slice(0, 60)}…` : value;
+      for (const m of members) {
+        const others = members.filter((x) => x.route !== m.route).map((x) => x.route);
+        const list = others.slice(0, 3).join('、') + (others.length > 3 ? ` 等 ${others.length} 页` : '');
+        const arr = map.get(m.route) || [];
+        arr.push({ dim: 'tdk', level, detail: `${field} 跨页重复（与 ${list}）："${cell(brief)}"` });
+        map.set(m.route, arr);
+      }
+    }
+  }
+  return { map, groups, exempted, excluded: hashed.pages.size - pages.length };
+}
+
 // ── 增量页单页检查（现有维度口径的单页投影，判定收敛在 lib/page-checks.mjs）──
 // 输入 = 基线比对出的 added+changed 页面（removed 无产物页，仅计数供核对）；读本地 dist HTML。
-async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
+// dupIndex（buildDupIndex.map）命中的重复组问题一并并入（dims 含 tdk 时）。
+async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks, dupIndex) {
   const targets = [
     ...cmp.added.map((a) => ({ ...a, kind: 'added' })),
     ...cmp.changed.map((c) => ({ ...c, kind: 'changed' })),
@@ -372,6 +409,7 @@ async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
   const pages = [];
   let errorPages = 0;
   let warnPages = 0;
+  let dupHits = 0;
   for (const t of truncated ? targets.slice(0, maxChecks) : targets) {
     const file = t.file ?? hashed.pages.get(t.route)?.file;
     let html;
@@ -381,7 +419,12 @@ async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
       pages.push({ route: t.route, kind: t.kind, error: 'dist 文件不可读' });
       continue;
     }
-    const { issues, metrics } = checkPageHtml(html, t.route, dims);
+    const { issues: base, metrics } = checkPageHtml(html, t.route, dims);
+    const issues = [...base];
+    if (dims.includes('tdk') && dupIndex?.has(t.route)) {
+      issues.push(...dupIndex.get(t.route));
+      dupHits++;
+    }
     if (issues.some((i) => i.level === 'error')) errorPages++;
     else if (issues.length) warnPages++;
     const page = { route: t.route, kind: t.kind, file, issueCount: issues.length };
@@ -397,6 +440,7 @@ async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
     skippedByCap: truncated ? targets.length - maxChecks : 0,
     errorPages,
     warnPages,
+    dupHits,
     cleanPages: pages.length - errorPages - warnPages,
     removedCount: cmp.removed.length,
     pages,
@@ -415,7 +459,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     oldHead: state[id]?.head || null, newHead: null,
     distFiles: null, hashMs: null, hashWorkers: null, noMain: null, dupRoutes: null,
     added: null, changed: null, removed: null, sameCount: null, baselineInit: false,
-    pageChecks: null, buildMs: null, status: '', error: null,
+    pageChecks: null, dupGroups: null, dupExempted: null, dupWhitelistExcluded: null, buildMs: null, status: '', error: null,
   };
   const prevHead = rec.oldHead || null;
 
@@ -508,7 +552,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     console.log(`   !! ${rec.error}`);
     return rec;
   }
-  const hashed = await hashDist(distDir, { conc: opts.conc });
+  const hashed = await hashDist(distDir, { conc: opts.conc, domain: project.domain || '' });
   rec.distFiles = hashed.files;
   rec.hashMs = hashed.ms;
   rec.hashWorkers = hashed.workers;
@@ -547,11 +591,18 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     if (cmp.added.length || cmp.changed.length || cmp.removed.length) {
       saveBaseline(id, buildBaseline(base.pages, hashed.pages, cmp, rec.newHead));
     }
-    // 6) 增量页单页检查（added+changed；removed 仅计数供核对）
+    // 6) 增量页单页检查（added+changed；removed 仅计数供核对）；跨页判重基于全量产物分组
     if (opts.checks.length && (cmp.added.length || cmp.changed.length)) {
-      rec.pageChecks = await runPageChecks(project, distDir, cmp, hashed, opts.checks, opts.maxChecks);
+      const dupIndex = opts.checks.includes('tdk') ? buildDupIndex(project, hashed) : null;
+      if (dupIndex) {
+        rec.dupGroups = dupIndex.groups;
+        rec.dupExempted = dupIndex.exempted;
+        rec.dupWhitelistExcluded = dupIndex.excluded;
+      }
+      rec.pageChecks = await runPageChecks(project, distDir, cmp, hashed, opts.checks, opts.maxChecks, dupIndex?.map);
       const pc = rec.pageChecks;
       console.log(`   页级检查：${pc.checked} 页（${dimsDesc()}）· 错误 ${pc.errorPages} · 告警 ${pc.warnPages} · 干净 ${pc.cleanPages}${pc.skippedByCap ? ` · 超上限未检 ${pc.skippedByCap}` : ''}${pc.removedCount ? ` · 另有移除页 ${pc.removedCount}（无产物，供死链/重定向核对）` : ''}`);
+      if (dupIndex) console.log(`   跨页判重：全量分组重复组 ${dupIndex.groups}（canonical 豁免 ${dupIndex.exempted}，白名单剔除 ${dupIndex.excluded}）· 增量页命中 ${pc.dupHits}`);
       const problemPages = pc.pages.filter((p) => p.issues?.length);
       for (const p of problemPages.slice(0, 8)) {
         const errs = p.issues.filter((i) => i.level === 'error');
