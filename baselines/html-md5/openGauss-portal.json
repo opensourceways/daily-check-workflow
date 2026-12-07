@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T11:12:49.711Z",
-  "sourceCommit": "82a1d69553a28b350670faa756a340f1acd3280d",
+  "updatedAt": "2026-12-07T12:00:22.607Z",
+  "sourceCommit": "280e7b610c2aa8e905d3b6738a3fd13222f06024",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -7246,16 +7246,16 @@
       "commit": "edb4af0362dcea89e4f4b5ffcf86fc9a5480875e"
     },
     "/zh/sig/apply/": {
-      "md5": "79a08af888c2a2631a81ee9076820177",
+      "md5": "f22b059313b16b49d3af84ae87b98684",
       "firstSeen": "2026-12-07T07:08:58.107Z",
-      "lastChanged": "2026-12-07T07:08:58.107Z",
-      "commit": "edb4af0362dcea89e4f4b5ffcf86fc9a5480875e"
+      "lastChanged": "2026-12-07T12:00:22.607Z",
+      "commit": "280e7b610c2aa8e905d3b6738a3fd13222f06024"
     },
     "/zh/sig/role-description/": {
-      "md5": "da77d9440951b849c9cbade9b739e323",
+      "md5": "7b847fcc5bf2da06bb4867721a4a3e95",
       "firstSeen": "2026-12-07T07:08:58.107Z",
-      "lastChanged": "2026-12-07T07:08:58.107Z",
-      "commit": "edb4af0362dcea89e4f4b5ffcf86fc9a5480875e"
+      "lastChanged": "2026-12-07T12:00:22.607Z",
+      "commit": "280e7b610c2aa8e905d3b6738a3fd13222f06024"
     },
     "/zh/sig/sig-list/": {
       "md5": "fae24e0a6805c390368cb608ea8a0f50",
