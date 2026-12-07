@@ -477,7 +477,9 @@ async function analyzeProject(planRow, destRoot, state, projects) {
       (existsSync(resolve(dest, 'pnpm-lock.yaml')) ? 'pnpm install'
         : existsSync(resolve(dest, 'yarn.lock')) ? 'yarn install'
           : existsSync(resolve(dest, 'package-lock.json')) ? 'npm ci' : 'npm install');
-    const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1' };
+    // PATH 注入项目 node_modules/.bin：buildCmd 可能直接调裸 bin（如 vitepress build app），
+    // 不经 pnpm run/exec 时 shell 里没有项目本地 bin 目录（runner 实测 /bin/sh: vitepress: not found）
+    const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', PATH: `${resolve(dest, 'node_modules', '.bin')}:${process.env.PATH}` };
     const runCmd = (cmd) => spawnSync(cmd, { cwd: dest, shell: true, stdio: 'inherit', env: buildEnv }).status;
 
     const t0 = Date.now();
