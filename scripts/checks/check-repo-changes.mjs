@@ -524,7 +524,9 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     // PATH 注入项目 node_modules/.bin：buildCmd 可能直接调裸 bin（如 vitepress build app），
     // 不经 pnpm run/exec 时 shell 里没有项目本地 bin 目录（runner 实测 /bin/sh: vitepress: not found）
     const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', PATH: `${resolve(dest, 'node_modules', '.bin')}:${process.env.PATH}` };
-    const runCmd = (cmd) => spawnSync(cmd, { cwd: dest, shell: true, stdio: 'inherit', env: buildEnv }).status;
+    // stdio: stdout 透传（Action 日志可查进度），stderr 丢弃——站点构建的 engines 警告/
+    // sass deprecated 等噪声量大（runlog 实测），失败判定看 exit code，错误尾部由本脚本转述
+    const runCmd = (cmd) => spawnSync(cmd, { cwd: dest, shell: true, stdio: ['ignore', 'inherit', 'ignore'], env: buildEnv }).status;
 
     const t0 = Date.now();
     if (runCmd(installCmd) !== 0) {
