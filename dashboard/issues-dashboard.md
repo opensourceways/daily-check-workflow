@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `scripts/checks/collect-issues-dashboard.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-07T18:04:13.885Z
+> 生成时间：2026-12-08T17:31:12.484Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -11,7 +11,7 @@
 |------|------------------|-----------|-----------|
 | openEuler 官网（openEuler-portal） | 4 | 1 | 3 |
 | openEuler 文档（openEuler-docs） | 1 | 1 | 0 |
-| openGauss 官网（openGauss-portal） | 1 | 0 | 1 |
+| openGauss 官网（openGauss-portal） | 2 | 0 | 2 |
 | openGauss 文档（openGauss-docs） | 4 | 0 | 4 |
 | MindSpore 官网（MindSpore-portal） | 5 | 1 | 4 |
 | MindSpore 文档（MindSpore-docs） | 2 | 0 | 2 |
@@ -40,6 +40,7 @@
 
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
+| Link Check | [#2](https://atomgit.com/jwzmiao/opengauss-website/issues/2) openGauss 官网（openGauss-portal）：发现 26 个失效链接（404） | open（未关闭） | — | 2026-12-08 | 2026-12-08 |
 | TDK Duplicate | [#1](https://atomgit.com/jwzmiao/opengauss-website/issues/1) openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-12-07 | 2026-12-07 |
 
 ## openGauss 文档（openGauss-docs）
