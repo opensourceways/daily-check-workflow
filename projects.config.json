@@ -16,6 +16,10 @@
         "^/(?:zh|en)/sig/[^/]+$",
         "^/(?:zh|en)/(?:blog|news)/(?:[^/]+/)*[^/]*$"
       ],
+      "incrementalCheck": {
+        "buildCmd": "vitepress build app",
+        "installCmd": "pnpm install"
+      },
       "linkScan": {
         "branch": "master",
         "urlPrefix": "/zh",
@@ -121,6 +125,10 @@
         "^/courses/detail(/en)?/?",
         "^/(?:docs|view)"
       ],
+      "incrementalCheck": {
+        "buildCmd": "pnpm --filter website generate",
+        "installCmd": "pnpm install"
+      },
       "linkScan": {
         "branch": "master",
         "urlPrefix": "",
