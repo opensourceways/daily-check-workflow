@@ -1,7 +1,7 @@
 # 开发者 Issue 闭环看板
 
 > 本文件由 `scripts/checks/collect-developer-issues.mjs` 自动生成（GitHub Action 定时执行，默认每 3 小时：北京时间 07 / 10 / 13 / 16 / 19 / 22 点），请勿手动编辑。
-> 生成时间：2026-12-09T07:21:19.489Z
+> 生成时间：2026-12-09T22:55:55.442Z
 > 统计窗口：**2026-11-01**（北京时间当日 00:00）起创建的 issue；窗口起点与 SLA 阈值在 `scripts/config/issue-sla.json` 配置。
 > 仓库范围：`scripts/config/services.json`（源自 项目信息.xlsx）；github.com 仓库走 GitHub API，gitcode / gitee / atomgit 仓库按 AtomGit 同名镜像采集。
 > 关键词划归：标题/正文命中 `scripts/config/issue-routing.json` 规则的 issue（如 [GEO *] / 【GEO】）计入规则指定的责任人，不再计入原仓库责任人。
@@ -11,12 +11,12 @@
 
 | 责任人 | 仓库 | 窗口内 issue | 未关闭 | 已闭环 | 闭环率（≥80%） | 响应≤24h² | 平均响应 | 超时未响应 | 闭环≤120h³ | 平均闭环 | 超时未闭环 | 综合 |
 |------|------|------|------|------|------|------|------|------|------|------|------|------|
-| 黄世俊<br>[@HuangSJ-TY](https://github.com/HuangSJ-TY) · [@persimmonzzz](https://atomgit.com/persimmonzzz) | 6 | 58 | 14 | 44 | 76%（44/58）❌ | 88%（23/26） | 11.3h | 6 | 86%（38/44） | 3.0d | 7 | ❌ |
-| 黄泽麟<br>[@cctvcat](https://github.com/cctvcat) · [@cctvcat](https://atomgit.com/cctvcat) | 6 | 42 | 11 | 31 | 74%（31/42）❌ | 100%（13/13） | 2.1h | 10 | 87%（27/31） | 47.0h | 3 | ❌ |
+| 黄世俊<br>[@HuangSJ-TY](https://github.com/HuangSJ-TY) · [@persimmonzzz](https://atomgit.com/persimmonzzz) | 6 | 58 | 12 | 46 | 79%（46/58）❌ | 88%（23/26） | 11.3h | 6 | 87%（40/46） | 3.0d | 7 | ❌ |
 | 吴培聪<br>[@piecong](https://github.com/piecong) · [@piecong](https://atomgit.com/piecong) | 3 | 18 | 9 | 9 | 50%（9/18）❌ | 100%（8/8） | 0.0h | 5 | 100%（9/9） | 9.2h | 7 | ❌ |
-| 张峻玮<br>[@zjwmiao](https://github.com/zjwmiao) · [@jwzmiao](https://atomgit.com/jwzmiao) | 5（🔄7） | 72 | 26 | 46 | 64%（46/72）❌ | 71%（5/7） | 2.7d | 23 | 78%（36/46） | 3.4d | 21 | ❌ |
-| 刘勇<br>[@liuy2000139](https://github.com/liuy2000139) · [@liuyong2000139](https://atomgit.com/liuyong2000139) | 7 | 95 | 18 | 77 | 81%（77/95）✅ | 94%（47/50） | 9.6h | 10 | 92%（71/77） | 32.0h | 9 | 🟡 |
-| 周琪<br>[@sky-winter](https://github.com/sky-winter) · [@sky-winter](https://atomgit.com/sky-winter) | 6 | 77 | 9 | 68 | 88%（68/77）✅ | 86%（19/22） | 11.0h | 6 | 91%（62/68） | 2.7d | 5 | 🟡 |
+| 张峻玮<br>[@zjwmiao](https://github.com/zjwmiao) · [@jwzmiao](https://atomgit.com/jwzmiao) | 5（🔄7） | 77 | 25 | 52 | 68%（52/77）❌ | 71%（5/7） | 2.7d | 23 | 81%（42/52） | 3.1d | 21 | ❌ |
+| 黄泽麟<br>[@cctvcat](https://github.com/cctvcat) · [@cctvcat](https://atomgit.com/cctvcat) | 6 | 44 | 8 | 36 | 82%（36/44）✅ | 100%（13/13） | 2.1h | 6 | 86%（31/36） | 2.2d | 4 | 🟡 |
+| 刘勇<br>[@liuy2000139](https://github.com/liuy2000139) · [@liuyong2000139](https://atomgit.com/liuyong2000139) | 7 | 95 | 18 | 77 | 81%（77/95）✅ | 94%（47/50） | 9.6h | 12 | 92%（71/77） | 32.0h | 9 | 🟡 |
+| 周琪<br>[@sky-winter](https://github.com/sky-winter) · [@sky-winter](https://atomgit.com/sky-winter) | 6 | 77 | 8 | 69 | 90%（69/77）✅ | 86%（19/22） | 11.0h | 6 | 91%（63/69） | 2.7d | 5 | 🟡 |
 | 龚壮邦<br>[@gzbang](https://github.com/gzbang) · [@gzbang](https://atomgit.com/gzbang) | 0 | 0 | 0 | 0 | — | — | — | 0 | — | — | 0 | — |
 | 贾森森<br>[@wuming230](https://github.com/wuming230) · [@jiasensen](https://atomgit.com/jiasensen) | 0 | 0 | 0 | 0 | — | — | — | 0 | — | — | 0 | — |
 
@@ -35,15 +35,15 @@
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) [GEO TDK Duplicate] openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) [GEO Link Check] openEuler 官网（openEuler-portal）：发现 638 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#386](https://atomgit.com/openeuler/openEuler-portal/issues/386) AI chatbot | 未关闭 | 2026-11-10 | 2026-11-12 | @persimmonzzz | 45.2h | 开启 28.8d | 🔴 响应超24h；超120h未闭环 |
-| [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) [GEO llms.txt] openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 27.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) [GEO HTML Semantic] openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 27.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#393](https://atomgit.com/openeuler/openEuler-portal/issues/393) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-18 | —（未响应） | — | — | 开启 20.9d | 🔴 超24h未响应；超120h未闭环 |
-| [#394](https://atomgit.com/openeuler/openEuler-portal/issues/394) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 19.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#401](https://atomgit.com/openeuler/openEuler-portal/issues/401) 运营可自助修改预览 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#412](https://atomgit.com/openeuler/openEuler-portal/issues/412) 设计元旦节日官网banner | 未关闭 | 2026-12-07 | 2026-12-07 | @persimmonzzz | 1.6h | 开启 45.3h | 🟢 |
+| [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) [GEO TDK Duplicate] openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) [GEO Link Check] openEuler 官网（openEuler-portal）：发现 638 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.3d | 🔴 超24h未响应；超120h未闭环 |
+| [#386](https://atomgit.com/openeuler/openEuler-portal/issues/386) AI chatbot | 未关闭 | 2026-11-10 | 2026-11-12 | @persimmonzzz | 45.2h | 开启 29.4d | 🔴 响应超24h；超120h未闭环 |
+| [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) [GEO llms.txt] openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 28.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) [GEO HTML Semantic] openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 28.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#393](https://atomgit.com/openeuler/openEuler-portal/issues/393) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-18 | —（未响应） | — | — | 开启 21.6d | 🔴 超24h未响应；超120h未闭环 |
+| [#394](https://atomgit.com/openeuler/openEuler-portal/issues/394) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#401](https://atomgit.com/openeuler/openEuler-portal/issues/401) 运营可自助修改预览 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.9d | 🔴 超24h未响应；超120h未闭环 |
+| [#412](https://atomgit.com/openeuler/openEuler-portal/issues/412) 设计元旦节日官网banner | 未关闭 | 2026-12-07 | 2026-12-07 | @persimmonzzz | 1.6h | 开启 2.5d | 🟢 |
 | [#374](https://atomgit.com/openeuler/openEuler-portal/issues/374) CVE-2026-118764 | 已闭环 | 2026-11-01 | 2026-11-02 | @persimmonzzz | 35.8h | 18.3d | 🔴 响应超24h；闭环超120h |
 | [#375](https://atomgit.com/openeuler/openEuler-portal/issues/375) 十月json提交 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 1.1h | ✅ |
 | [#376](https://atomgit.com/openeuler/openEuler-portal/issues/376) @opendesign-plus/components和@opensig/opendesign升级 | 已闭环 | 2026-11-02 | 2026-11-02 | @sky-winter | 0.0h | 31.0h | ✅ |
@@ -81,9 +81,9 @@
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#149](https://atomgit.com/openeuler/easy-software/issues/149) 【Easysoftware-test】 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#150](https://atomgit.com/openeuler/easy-software/issues/150) 【Easysoftware-test】测试 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.1d | 🔴 超24h未响应；超120h未闭环 |
-| [#151](https://atomgit.com/openeuler/easy-software/issues/151) 【EasysoftwareTest】【RPM】redis-7.2.14-1.oe2403sp4 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.1d | 🔴 超24h未响应；超120h未闭环 |
+| [#149](https://atomgit.com/openeuler/easy-software/issues/149) 【Easysoftware-test】 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#150](https://atomgit.com/openeuler/easy-software/issues/150) 【Easysoftware-test】测试 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#151](https://atomgit.com/openeuler/easy-software/issues/151) 【EasysoftwareTest】【RPM】redis-7.2.14-1.oe2403sp4 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.7d | 🔴 超24h未响应；超120h未闭环 |
 | [#146](https://atomgit.com/openeuler/easy-software/issues/146) 开源软件升级 | 已闭环 | 2026-11-05 | —（未响应） | — | — | 28.1h | ✅ |
 | [#147](https://atomgit.com/openeuler/easy-software/issues/147) OpenStack 对应的url修改 | 已闭环 | 2026-11-09 | —（未响应） | — | — | 7.7h | ✅ |
 | [#148](https://atomgit.com/openeuler/easy-software/issues/148) nss 评分模块修改 | 已闭环 | 2026-11-13 | —（未响应） | — | — | 0.4h | ✅ |
@@ -96,10 +96,10 @@
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#210](https://github.com/opensourceways/software-package-website/issues/210) CVE-2026-144407 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
-| [#211](https://github.com/opensourceways/software-package-website/issues/211) CVE-2026-144408 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
-| [#212](https://github.com/opensourceways/software-package-website/issues/212) CVE-2026-144406 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
+| [#210](https://github.com/opensourceways/software-package-website/issues/210) CVE-2026-144407 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 3.1d | 🟢 |
+| [#211](https://github.com/opensourceways/software-package-website/issues/211) CVE-2026-144408 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 3.1d | 🟢 |
 | [#208](https://github.com/opensourceways/software-package-website/issues/208) [任务]: 开放原子logo替换 | 已闭环 | 2026-12-04 | —（未响应） | — | — | 2.8d | ✅ |
+| [#212](https://github.com/opensourceways/software-package-website/issues/212) CVE-2026-144406 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 3.0d | ✅ |
 
 ### openEuler lfs大文件服务（opensourceways/lfs-website · github）
 
@@ -107,8 +107,8 @@
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#110](https://github.com/opensourceways/lfs-website/issues/110) CVE-2026-144407 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
-| [#112](https://github.com/opensourceways/lfs-website/issues/112) CVE-2026-144406 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
+| [#110](https://github.com/opensourceways/lfs-website/issues/110) CVE-2026-144407 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 3.1d | 🟢 |
+| [#112](https://github.com/opensourceways/lfs-website/issues/112) CVE-2026-144406 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 3.1d | 🟢 |
 | [#108](https://github.com/opensourceways/lfs-website/issues/108) [任务]: 更新开放原子国际开源基金会 | 已闭环 | 2026-12-04 | —（未响应） | — | — | 2.7d | ✅ |
 | [#111](https://github.com/opensourceways/lfs-website/issues/111) CVE-2026-144408 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 2.0d | ✅ |
 
@@ -124,105 +124,14 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#194](https://github.com/opensourceways/meeting-website/issues/194) CVE-2026-144406 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
 | [#185](https://github.com/opensourceways/meeting-website/issues/185) [任务]: 主题固定light，不随外部变化 | 已闭环 | 2026-11-06 | 2026-11-06 | @HuangSJ-TY | 0.0h | 6.8d | 🔴 闭环超120h |
 | [#188](https://github.com/opensourceways/meeting-website/issues/188) CVE-2026-128071 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 3.0d | ✅ |
 | [#190](https://github.com/opensourceways/meeting-website/issues/190) CVE-2026-128076 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 3.0d | ✅ |
 | [#189](https://github.com/opensourceways/meeting-website/issues/189) CVE-2026-128075 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 3.0d | ✅ |
 | [#191](https://github.com/opensourceways/meeting-website/issues/191) [任务]: 修复首页日历列表在部份屏幕宽度下抖动的问题 | 已闭环 | 2026-11-26 | 2026-11-26 | @HuangSJ-TY | 0.0h | 5.7d | 🔴 闭环超120h |
 | [#193](https://github.com/opensourceways/meeting-website/issues/193) CVE-2026-144408 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 23.9h | ✅ |
+| [#194](https://github.com/opensourceways/meeting-website/issues/194) CVE-2026-144406 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 3.0d | ✅ |
 | [#195](https://github.com/opensourceways/meeting-website/issues/195) CVE-2026-144407 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 2.0d | ✅ |
-
-## 黄泽麟
-
-> 平台账号：GitHub [@cctvcat](https://github.com/cctvcat) · AtomGit [@cctvcat](https://atomgit.com/cctvcat)（ID 在 scripts/config/developers.json 维护，未配置时首次响应按降级口径）
-
-### openEuler 文档（openeuler/docs-website · atomgit）
-
-> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json） ｜ 🔄 1 条 issue 已按关键词划归他人（🔄→ 责任人），不计入本仓责任人指标
-
-| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
-|------|------|----------|----------|--------|----------|----------------|-----|
-| [#83](https://atomgit.com/openeuler/docs-website/issues/83) docs-ci增加对跨目录资源引用的检查 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 2.6h | 5.6h | ✅ |
-| [#84](https://atomgit.com/openeuler/docs-website/issues/84) 构建内存不够 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 0.0h | 0.6h | ✅ |
-| [#85](https://atomgit.com/openeuler/docs-website/issues/85) [GEO Sitemap] openEuler 文档（openEuler-docs）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 已闭环 | 2026-11-12 | 2026-11-20 | @jwzmiao | 7.8d | 7.8d | 🔴 响应超24h；闭环超120h |
-| [#86](https://atomgit.com/openeuler/docs-website/issues/86) 更新停维版本 | 已闭环 | 2026-11-13 | 2026-11-13 | @cctvcat | 0.7h | 14.0d | 🔴 闭环超120h |
-| [#87](https://atomgit.com/openeuler/docs-website/issues/87) 从官网的构建产物获取导航数据 | 已闭环 | 2026-11-20 | —（未响应） | — | — | 12.9d | 🔴 闭环超120h |
-| [#88](https://atomgit.com/openeuler/docs-website/issues/88) docs-ci支持单仓库配置、支持frontmatter-check | 已闭环 | 2026-11-26 | —（未响应） | — | — | 22.2h | ✅ |
-| [#89](https://atomgit.com/openeuler/docs-website/issues/89) 文档组件落地 | 已闭环 | 2026-11-27 | 2026-11-27 | @cctvcat | 0.6h | 3.0d | ✅ |
-| [#90](https://atomgit.com/openeuler/docs-website/issues/90) 修复构建拉取源失败的问题、优化单篇文档显示 | 已闭环 | 2026-11-30 | —（未响应） | — | — | 0.1h | ✅ |
-| [#91](https://atomgit.com/openeuler/docs-website/issues/91) 所有菜单没有子节点时不显示一键展开收起图标 | 已闭环 | 2026-12-01 | —（未响应） | — | — | 10.0h | ✅ |
-| [#92](https://atomgit.com/openeuler/docs-website/issues/92) 构建拉取依赖失败 | 已闭环 | 2026-12-02 | —（未响应） | — | — | 0.5h | ✅ |
-
-### openEuler 文档插件（opensourceways/vscode-doc-tools · github）
-
-> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
-
-| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
-|------|------|----------|----------|--------|----------|----------------|-----|
-| [#188](https://github.com/opensourceways/vscode-doc-tools/issues/188) CVE-2026-137196 | 未关闭 | 2026-12-01 | —（未响应） | — | — | 开启 7.5d | 🔴 超24h未响应；超120h未闭环 |
-| [#189](https://github.com/opensourceways/vscode-doc-tools/issues/189) CVE-2026-144291 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#190](https://github.com/opensourceways/vscode-doc-tools/issues/190) CVE-2026-144407 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#191](https://github.com/opensourceways/vscode-doc-tools/issues/191) CVE-2026-144408 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#183](https://github.com/opensourceways/vscode-doc-tools/issues/183) CVE-2026-118773 | 已闭环 | 2026-10-31 | —（未响应） | — | — | 48.0h | ✅ |
-| [#184](https://github.com/opensourceways/vscode-doc-tools/issues/184) [任务]: 优化对L+数字形式的锚点判断 | 已闭环 | 2026-11-02 | 2026-11-03 | @cctvcat | 22.7h | 22.7h | ✅ |
-| [#186](https://github.com/opensourceways/vscode-doc-tools/issues/186) [任务]: release: 0.1.26 | 已闭环 | 2026-11-04 | 2026-11-04 | @cctvcat | 0.0h | 9.0d | 🔴 闭环超120h |
-| [#192](https://github.com/opensourceways/vscode-doc-tools/issues/192) CVE-2026-144406 | 已闭环 | 2026-12-06 | —（未响应） | — | — | 2.0d | ✅ |
-
-### openGauss 文档（opengauss/docs-website · atomgit）
-
-> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
-
-| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
-|------|------|----------|----------|--------|----------|----------------|-----|
-| [#43](https://atomgit.com/opengauss/docs-website/issues/43) [任务]: 停维标签与官网同步 | 已闭环 | 2026-11-11 | —（未响应） | — | — | 6.4d | 🔴 闭环超120h |
-| [#44](https://atomgit.com/opengauss/docs-website/issues/44) [任务]: 导航峰会链接替换 | 已闭环 | 2026-11-24 | —（未响应） | — | — | 0.1h | ✅ |
-| [#45](https://atomgit.com/opengauss/docs-website/issues/45) [任务]:文档组件落地 | 已闭环 | 2026-11-27 | 2026-11-27 | @cctvcat | 0.6h | 2.8d | ✅ |
-| [#46](https://atomgit.com/opengauss/docs-website/issues/46) [任务]: 优化单篇文档显示 | 已闭环 | 2026-11-30 | —（未响应） | — | — | 0.7h | ✅ |
-| [#47](https://atomgit.com/opengauss/docs-website/issues/47) [任务]: cookie提示对齐新版文档站OCookieNotice组件 | 已闭环 | 2026-12-08 | —（未响应） | — | — | 1.6h | ✅ |
-
-### MindSpore 官网（mindspore/mindspore-portal · atomgit）
-
-> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json） ｜ 🔄 4 条 issue 已按关键词划归他人（🔄→ 责任人），不计入本仓责任人指标
-
-| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
-|------|------|----------|----------|--------|----------|----------------|-----|
-| [#317](https://atomgit.com/mindspore/mindspore-portal/issues/317) [GEO Link Check] MindSpore 官网（MindSpore-portal）：发现 962 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#322](https://atomgit.com/mindspore/mindspore-portal/issues/322) [GEO Sitemap] MindSpore 官网（MindSpore-portal）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-13 | —（未响应） | — | — | 开启 25.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#331](https://atomgit.com/mindspore/mindspore-portal/issues/331) [任务]: 落地页脚组件 | 未关闭 | 2026-11-30 | 2026-11-30 | @cctvcat | 0.0h | 开启 9.2d | 🔴 超120h未闭环 |
-| [#332](https://atomgit.com/mindspore/mindspore-portal/issues/332) [任务]: gitcode action门禁流程 | 未关闭 | 2026-12-02 | —（未响应） | — | — | 开启 6.9d | 🔴 超24h未响应；超120h未闭环 |
-| [#334](https://atomgit.com/mindspore/mindspore-portal/issues/334) CVE-2026-144292 | 未关闭 | 2026-12-05 | —（未响应） | — | — | 开启 4.5d | 🔴 超24h未响应 |
-| [#335](https://atomgit.com/mindspore/mindspore-portal/issues/335) CVE-2026-140391 | 未关闭 | 2026-12-05 | —（未响应） | — | — | 开启 4.5d | 🔴 超24h未响应 |
-| [#336](https://atomgit.com/mindspore/mindspore-portal/issues/336) CVE-2026-144406 | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#337](https://atomgit.com/mindspore/mindspore-portal/issues/337) CVE-2026-144407 | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#338](https://atomgit.com/mindspore/mindspore-portal/issues/338) CVE-2026-144408 | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#315](https://atomgit.com/mindspore/mindspore-portal/issues/315) [GEO TDK Duplicate] MindSpore 官网（MindSpore-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 16.9d | 🔴 闭环超120h |
-| [#316](https://atomgit.com/mindspore/mindspore-portal/issues/316) [任务]: 优化新闻博客相关代码 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 0.4h | ✅ |
-| [#318](https://atomgit.com/mindspore/mindspore-portal/issues/318) [任务]: 优化首页zone英文版本的的内容 | 已闭环 | 2026-11-04 | 2026-11-04 | @cctvcat | 0.2h | 5.9h | ✅ |
-| [#319](https://atomgit.com/mindspore/mindspore-portal/issues/319) [任务]:限制对社区规则制度相关的文件修改 | 已闭环 | 2026-11-04 | —（未响应） | — | — | 21.6h | ✅ |
-| [#320](https://atomgit.com/mindspore/mindspore-portal/issues/320) [缺陷]:nuxtlink点击跳转同一个项目里的页面链接title没有变化 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 0.3h | 27.5h | ✅ |
-| [#321](https://atomgit.com/mindspore/mindspore-portal/issues/321) [任务]: 搜索结果页组件落地 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 0.0h | 2.7d | ✅ |
-| [#323](https://atomgit.com/mindspore/mindspore-portal/issues/323) [任务]:优化搜索页面 | 已闭环 | 2026-11-16 | —（未响应） | — | — | 1.0h | ✅ |
-| [#324](https://atomgit.com/mindspore/mindspore-portal/issues/324) [任务]: 移除pangu相关内容 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 0.6h | ✅ |
-| [#325](https://atomgit.com/mindspore/mindspore-portal/issues/325) [任务]: 首页热点与动态 tab 调整，DeepSeek 移至第三位 | 已闭环 | 2026-11-19 | —（未响应） | — | — | 0.4h | ✅ |
-| [#326](https://atomgit.com/mindspore/mindspore-portal/issues/326) [任务]: 批量替换多个英文页面title的品牌后缀 | 已闭环 | 2026-11-20 | —（未响应） | — | — | 7.6h | ✅ |
-| [#327](https://atomgit.com/mindspore/mindspore-portal/issues/327) [GEO TDK Duplicate] MindSpore 官网（MindSpore-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-20 | 2026-11-20 | @jwzmiao | 0.3h | 0.3h | ✅ |
-| [#328](https://atomgit.com/mindspore/mindspore-portal/issues/328) [任务]: 社区动态楼层组件落地 | 已闭环 | 2026-11-23 | —（未响应） | — | — | 6.3h | ✅ |
-| [#329](https://atomgit.com/mindspore/mindspore-portal/issues/329) [任务]: 文档全景页加速引擎卡片并入核心框架 | 已闭环 | 2026-11-25 | 2026-11-25 | @cctvcat | 0.0h | 5.4h | ✅ |
-| [#330](https://atomgit.com/mindspore/mindspore-portal/issues/330) [任务]: 修复全站语言切换失效及知识地图卡片箭头错位 | 已闭环 | 2026-11-25 | 2026-11-25 | @cctvcat | 0.0h | 2.5h | ✅ |
-| [#333](https://atomgit.com/mindspore/mindspore-portal/issues/333) [任务]: 修改ds专区卡片 | 已闭环 | 2026-12-04 | —（未响应） | — | — | 0.8h | ✅ |
-
-### MindSpore 文档（mindspore/website-docs · atomgit）
-
-> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
-
-_统计窗口内无 issue。_
-
-### 基础设施服务 vLLM看板（opensourceways/vLLM-dashboard-website · github）
-
-> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
-
-_统计窗口内无 issue。_
 
 ## 吴培聪
 
@@ -234,15 +143,15 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#55](https://atomgit.com/hifloat/hifloat-portal/issues/55) 【测试载体】页脚版权行补充组织名（zh/en 双语同步） | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#56](https://atomgit.com/hifloat/hifloat-portal/issues/56) feat: [任务]:卡片样式修改 | 未关闭 | 2026-11-02 | 2026-11-02 | @piecong | 0.1h | 开启 37.2d | 🔴 超120h未闭环 |
-| [#57](https://atomgit.com/hifloat/hifloat-portal/issues/57) feat: [任务]:下拉列表样式修改 | 未关闭 | 2026-11-02 | 2026-11-02 | @piecong | 0.2h | 开启 37.1d | 🔴 超120h未闭环 |
-| [#58](https://atomgit.com/hifloat/hifloat-portal/issues/58) feat: [任务]:下拉弹框暗色模式颜色不正确 | 未关闭 | 2026-11-02 | 2026-11-02 | @piecong | 0.0h | 开启 37.0d | 🔴 超120h未闭环 |
-| [#59](https://atomgit.com/hifloat/hifloat-portal/issues/59) [GEO TDK Duplicate] HiFloat（HiFloat）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#61](https://atomgit.com/hifloat/hifloat-portal/issues/61) 页脚相关链接分组优化（标题国际化 + 新增开源仓库入口）——组织 fork 交接链路验证轮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 35.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#66](https://atomgit.com/hifloat/hifloat-portal/issues/66) [smoke] 门户首页概念 DEMO（ux-design 收尾轮） | 未关闭 | 2026-11-26 | —（未响应） | — | — | 开启 13.0d | 🔴 超24h未响应；超120h未闭环 |
-| [#67](https://atomgit.com/hifloat/hifloat-portal/issues/67) [任务]: 页脚相关链接分组优化（标题国际化 + 新增开源仓库入口） | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 44.0h | 🔴 超24h未响应 |
-| [#68](https://atomgit.com/hifloat/hifloat-portal/issues/68) 页脚「关于我们」分组新增团队博客入口（验证自动化交付链路） | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 43.9h | 🔴 超24h未响应 |
+| [#55](https://atomgit.com/hifloat/hifloat-portal/issues/55) 【测试载体】页脚版权行补充组织名（zh/en 双语同步） | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.9d | 🔴 超24h未响应；超120h未闭环 |
+| [#56](https://atomgit.com/hifloat/hifloat-portal/issues/56) feat: [任务]:卡片样式修改 | 未关闭 | 2026-11-02 | 2026-11-02 | @piecong | 0.1h | 开启 37.8d | 🔴 超120h未闭环 |
+| [#57](https://atomgit.com/hifloat/hifloat-portal/issues/57) feat: [任务]:下拉列表样式修改 | 未关闭 | 2026-11-02 | 2026-11-02 | @piecong | 0.2h | 开启 37.8d | 🔴 超120h未闭环 |
+| [#58](https://atomgit.com/hifloat/hifloat-portal/issues/58) feat: [任务]:下拉弹框暗色模式颜色不正确 | 未关闭 | 2026-11-02 | 2026-11-02 | @piecong | 0.0h | 开启 37.6d | 🔴 超120h未闭环 |
+| [#59](https://atomgit.com/hifloat/hifloat-portal/issues/59) [GEO TDK Duplicate] HiFloat（HiFloat）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#61](https://atomgit.com/hifloat/hifloat-portal/issues/61) 页脚相关链接分组优化（标题国际化 + 新增开源仓库入口）——组织 fork 交接链路验证轮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#66](https://atomgit.com/hifloat/hifloat-portal/issues/66) [smoke] 门户首页概念 DEMO（ux-design 收尾轮） | 未关闭 | 2026-11-26 | —（未响应） | — | — | 开启 13.7d | 🔴 超24h未响应；超120h未闭环 |
+| [#67](https://atomgit.com/hifloat/hifloat-portal/issues/67) [任务]: 页脚相关链接分组优化（标题国际化 + 新增开源仓库入口） | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
+| [#68](https://atomgit.com/hifloat/hifloat-portal/issues/68) 页脚「关于我们」分组新增团队博客入口（验证自动化交付链路） | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
 | [#60](https://atomgit.com/hifloat/hifloat-portal/issues/60) feat: [任务]:调整标题顺序 | 已闭环 | 2026-11-03 | 2026-11-03 | @piecong | 0.0h | 2.2h | ✅ |
 | [#62](https://atomgit.com/hifloat/hifloat-portal/issues/62) [smoke] README 顶部加注释（implement 冒烟） | 已闭环 | 2026-11-25 | —（未响应） | — | — | 12.6h | ✅ |
 | [#63](https://atomgit.com/hifloat/hifloat-portal/issues/63) [smoke] 首页「本周热门」栏目需求梳理（requirement 冒烟） | 已闭环 | 2026-11-25 | —（未响应） | — | — | 12.6h | ✅ |
@@ -255,7 +164,7 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#9](https://atomgit.com/hifloat/resources/issues/9) 删除和回退这个提交的修改 | 未关闭 | 2026-11-03 | 2026-11-03 | @piecong | 0.0h | 开启 35.8d | 🔴 超120h未闭环 |
+| [#9](https://atomgit.com/hifloat/resources/issues/9) 删除和回退这个提交的修改 | 未关闭 | 2026-11-03 | 2026-11-03 | @piecong | 0.0h | 开启 36.4d | 🔴 超120h未闭环 |
 | [#10](https://atomgit.com/hifloat/resources/issues/10) 解决合并冲突 | 已闭环 | 2026-11-04 | 2026-11-04 | @piecong | 0.0h | 2.2h | ✅ |
 | [#11](https://atomgit.com/hifloat/resources/issues/11) 文档格式显示异常修改 | 已闭环 | 2026-11-04 | 2026-11-04 | @piecong | 0.0h | 14.5h | ✅ |
 
@@ -278,12 +187,12 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#154](https://github.com/opensourceways/message-manager-website/issues/154) [任务]: 基金会更名、更换logo | 未关闭 | 2026-12-04 | —（未响应） | — | — | 开启 5.0d | 🔴 超24h未响应；超120h未闭环 |
-| [#157](https://github.com/opensourceways/message-manager-website/issues/157) CVE-2026-144407 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#158](https://github.com/opensourceways/message-manager-website/issues/158) CVE-2026-144408 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#159](https://github.com/opensourceways/message-manager-website/issues/159) CVE-2026-144406 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
+| [#154](https://github.com/opensourceways/message-manager-website/issues/154) [任务]: 基金会更名、更换logo | 未关闭 | 2026-12-04 | —（未响应） | — | — | 开启 5.7d | 🔴 超24h未响应；超120h未闭环 |
+| [#157](https://github.com/opensourceways/message-manager-website/issues/157) CVE-2026-144407 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
+| [#158](https://github.com/opensourceways/message-manager-website/issues/158) CVE-2026-144408 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
 | [#150](https://github.com/opensourceways/message-manager-website/issues/150) [安全整改] message-manager-website（黄世俊）— 已确认漏洞 1 条（致命0/高危0/中危1） | 已闭环 | 2026-11-12 | —（未响应） | — | — | 11.7d | 🔴 闭环超120h |
 | [#151](https://github.com/opensourceways/message-manager-website/issues/151) [任务]: 修复axios cve | 已闭环 | 2026-11-19 | —（未响应） | — | — | 14.8d | 🔴 闭环超120h |
+| [#159](https://github.com/opensourceways/message-manager-website/issues/159) CVE-2026-144406 | 已闭环 | 2026-12-06 | —（未响应） | — | — | 3.0d | ✅ |
 
 ### openEuler 贡献看板（openeuler/opendesign-datastat · atomgit）
 
@@ -300,12 +209,12 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#464](https://atomgit.com/opengauss/website/issues/464) [GEO Link Check] openGauss 官网（openGauss-portal）：发现 111 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#477](https://atomgit.com/opengauss/website/issues/477) [GEO TDK Duplicate] openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-20 | —（未响应） | — | — | 开启 19.0d | 🔴 超24h未响应；超120h未闭环 |
-| [#478](https://atomgit.com/opengauss/website/issues/478) [任务]: 删除重复的用户案例文章 | 未关闭 | 2026-11-23 | 2026-11-23 | @jwzmiao | 0.0h | 开启 16.0d | 🔴 超120h未闭环 |
-| [#488](https://atomgit.com/opengauss/website/issues/488) [任务]: FE Pipeline 门禁流水线引入（审计锚点） | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.0d | 🔴 超24h未响应；超120h未闭环 |
-| [#495](https://atomgit.com/opengauss/website/issues/495) [任务]: 修复测试基建并统一 agent 技能载体 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 23.5h | 🟢 |
-| [#501](https://atomgit.com/opengauss/website/issues/501) [任务]:新增官网元旦节日banner图 | 未关闭 | 2026-12-09 | —（未响应） | — | — | 开启 4.4h | 🟢 |
+| [#464](https://atomgit.com/opengauss/website/issues/464) [GEO Link Check] openGauss 官网（openGauss-portal）：发现 111 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#477](https://atomgit.com/opengauss/website/issues/477) [GEO TDK Duplicate] openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-20 | —（未响应） | — | — | 开启 19.6d | 🔴 超24h未响应；超120h未闭环 |
+| [#478](https://atomgit.com/opengauss/website/issues/478) [任务]: 删除重复的用户案例文章 | 未关闭 | 2026-11-23 | 2026-11-23 | @jwzmiao | 0.0h | 开启 16.6d | 🔴 超120h未闭环 |
+| [#488](https://atomgit.com/opengauss/website/issues/488) [任务]: FE Pipeline 门禁流水线引入（审计锚点） | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.6d | 🔴 超24h未响应；超120h未闭环 |
+| [#495](https://atomgit.com/opengauss/website/issues/495) [任务]: 修复测试基建并统一 agent 技能载体 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 39.1h | 🔴 超24h未响应 |
+| [#501](https://atomgit.com/opengauss/website/issues/501) [任务]:新增官网元旦节日banner图 | 未关闭 | 2026-12-09 | —（未响应） | — | — | 开启 20.0h | 🟢 |
 | [#461](https://atomgit.com/opengauss/website/issues/461) [任务]: 更新发行版认证列表 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 1.0h | ✅ |
 | [#462](https://atomgit.com/opengauss/website/issues/462) [GEO TDK Duplicate] openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 15.7d | 🔴 闭环超120h |
 | [#463](https://atomgit.com/opengauss/website/issues/463) [任务]: 替换栅格系统变量 | 已闭环 | 2026-11-02 | 2026-11-02 | @jwzmiao | 0.0h | 3.0d | ✅ |
@@ -342,6 +251,11 @@ _统计窗口内无 issue。_
 | [#499](https://atomgit.com/opengauss/website/issues/499) [任务]: 升级插件依赖 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.1h | ✅ |
 | [#500](https://atomgit.com/opengauss/website/issues/500) [任务]: 修复编辑模式问题 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.0h | ✅ |
 | [#502](https://atomgit.com/opengauss/website/issues/502) [任务]: 修复分论坛不能点击 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.1h | ✅ |
+| [#503](https://atomgit.com/opengauss/website/issues/503) [任务]: 修复峰会日程卡片深色模式视觉问题 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.9h | ✅ |
+| [#504](https://atomgit.com/opengauss/website/issues/504) [任务]: 峰会共建单位楼层新增支持单位 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.3h | ✅ |
+| [#505](https://atomgit.com/opengauss/website/issues/505) [任务]: 修复峰会部分视觉检视问题 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.3h | ✅ |
+| [#506](https://atomgit.com/opengauss/website/issues/506) [任务]: 新增支持单位、修复峰会页面banner深色模式下偏暗 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 1.0h | ✅ |
+| [#507](https://atomgit.com/opengauss/website/issues/507) [任务]: 议程卡片背景蒙版缩放与卡片高度解耦、新增峰会嘉宾 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 0.1h | ✅ |
 
 ### openGauss 博客（opengauss/blog · atomgit）
 
@@ -355,10 +269,10 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#738](https://github.com/opensourceways/datastat-manage-website/issues/738) CI执行时间说明 P90 与实际取数口径（平均）不符 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#740](https://github.com/opensourceways/datastat-manage-website/issues/740) 蓝区自助诊断页支持 CodeHub（codehub.devcloud.*）链接 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#741](https://github.com/opensourceways/datastat-manage-website/issues/741) 脱敏蓝区诊断页 CodeHub 示例与测试用例（内网地址不入公开仓） | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#745](https://github.com/opensourceways/datastat-manage-website/issues/745) 问数历史记录：无法查看完整答案 + 记录可能因 U+0000 报错 | 未关闭 | 2026-11-06 | —（未响应） | — | — | 开启 33.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#738](https://github.com/opensourceways/datastat-manage-website/issues/738) CI执行时间说明 P90 与实际取数口径（平均）不符 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#740](https://github.com/opensourceways/datastat-manage-website/issues/740) 蓝区自助诊断页支持 CodeHub（codehub.devcloud.*）链接 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#741](https://github.com/opensourceways/datastat-manage-website/issues/741) 脱敏蓝区诊断页 CodeHub 示例与测试用例（内网地址不入公开仓） | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#745](https://github.com/opensourceways/datastat-manage-website/issues/745) 问数历史记录：无法查看完整答案 + 记录可能因 U+0000 报错 | 未关闭 | 2026-11-06 | —（未响应） | — | — | 开启 33.8d | 🔴 超24h未响应；超120h未闭环 |
 | [#754](https://github.com/opensourceways/datastat-manage-website/issues/754) [安全整改] datastat-manage-website — 已确认漏洞 2 条（致命0/高危1/中危1） | 已闭环 | 2026-11-12 | —（未响应） | — | — | 7.9d | 🔴 闭环超120h |
 
 ### openEuler 官网（openeuler/openEuler-portal · atomgit）
@@ -367,10 +281,10 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) [GEO TDK Duplicate] openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) [GEO Link Check] openEuler 官网（openEuler-portal）：发现 638 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) [GEO llms.txt] openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 27.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) [GEO HTML Semantic] openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 27.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) [GEO TDK Duplicate] openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) [GEO Link Check] openEuler 官网（openEuler-portal）：发现 638 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.3d | 🔴 超24h未响应；超120h未闭环 |
+| [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) [GEO llms.txt] openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 28.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) [GEO HTML Semantic] openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 28.4d | 🔴 超24h未响应；超120h未闭环 |
 | [#383](https://atomgit.com/openeuler/openEuler-portal/issues/383) [GEO JSON-LD] openEuler 官网（openEuler-portal）：JSON-LD 规范问题（2 类） 🔄→张峻玮 | 已闭环 | 2026-11-09 | 2026-11-20 | @jwzmiao | 10.9d | 10.9d | 🔴 响应超24h；闭环超120h |
 
 ### openEuler 文档（openeuler/docs-website · atomgit）
@@ -387,8 +301,8 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#317](https://atomgit.com/mindspore/mindspore-portal/issues/317) [GEO Link Check] MindSpore 官网（MindSpore-portal）：发现 962 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#322](https://atomgit.com/mindspore/mindspore-portal/issues/322) [GEO Sitemap] MindSpore 官网（MindSpore-portal）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-13 | —（未响应） | — | — | 开启 25.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#317](https://atomgit.com/mindspore/mindspore-portal/issues/317) [GEO Link Check] MindSpore 官网（MindSpore-portal）：发现 962 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#322](https://atomgit.com/mindspore/mindspore-portal/issues/322) [GEO Sitemap] MindSpore 官网（MindSpore-portal）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-13 | —（未响应） | — | — | 开启 26.4d | 🔴 超24h未响应；超120h未闭环 |
 | [#315](https://atomgit.com/mindspore/mindspore-portal/issues/315) [GEO TDK Duplicate] MindSpore 官网（MindSpore-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 16.9d | 🔴 闭环超120h |
 | [#327](https://atomgit.com/mindspore/mindspore-portal/issues/327) [GEO TDK Duplicate] MindSpore 官网（MindSpore-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-20 | 2026-11-20 | @jwzmiao | 0.3h | 0.3h | ✅ |
 
@@ -398,8 +312,8 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#330](https://atomgit.com/openUBMC/website/issues/330) [GEO Link Check] openUBMC 官网（openUBMC-portal）：发现 116 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#358](https://atomgit.com/openUBMC/website/issues/358) [GEO TDK Duplicate] openUBMC 官网（openUBMC-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#330](https://atomgit.com/openUBMC/website/issues/330) [GEO Link Check] openUBMC 官网（openUBMC-portal）：发现 116 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#358](https://atomgit.com/openUBMC/website/issues/358) [GEO TDK Duplicate] openUBMC 官网（openUBMC-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.9d | 🔴 超24h未响应；超120h未闭环 |
 | [#329](https://atomgit.com/openUBMC/website/issues/329) [GEO TDK Duplicate] openUBMC 官网（openUBMC-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 24.0d | 🔴 闭环超120h |
 
 ### openUBMC 文档（openUBMC/docs-website · atomgit）
@@ -408,7 +322,7 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#28](https://atomgit.com/openUBMC/docs-website/issues/28) [GEO TDK Duplicate] openUBMC 文档（openUBMC-docs）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#28](https://atomgit.com/openUBMC/docs-website/issues/28) [GEO TDK Duplicate] openUBMC 文档（openUBMC-docs）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
 
 ### UnifiedBus 官网（unifiedbus/UnifiedBus-portal · atomgit）
 
@@ -416,8 +330,8 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#122](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/122) [GEO TDK Duplicate] UnifiedBus（UnifiedBus）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#128](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/128) [GEO Sitemap] UnifiedBus（UnifiedBus）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-12 | —（未响应） | — | — | 开启 26.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#122](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/122) [GEO TDK Duplicate] UnifiedBus（UnifiedBus）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#128](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/128) [GEO Sitemap] UnifiedBus（UnifiedBus）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-12 | —（未响应） | — | — | 开启 27.4d | 🔴 超24h未响应；超120h未闭环 |
 
 ### HiFloat 官网（hifloat/hifloat-portal · atomgit）
 
@@ -425,7 +339,100 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#59](https://atomgit.com/hifloat/hifloat-portal/issues/59) [GEO TDK Duplicate] HiFloat（HiFloat）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#59](https://atomgit.com/hifloat/hifloat-portal/issues/59) [GEO TDK Duplicate] HiFloat（HiFloat）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+
+## 黄泽麟
+
+> 平台账号：GitHub [@cctvcat](https://github.com/cctvcat) · AtomGit [@cctvcat](https://atomgit.com/cctvcat)（ID 在 scripts/config/developers.json 维护，未配置时首次响应按降级口径）
+
+### openEuler 文档（openeuler/docs-website · atomgit）
+
+> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json） ｜ 🔄 1 条 issue 已按关键词划归他人（🔄→ 责任人），不计入本仓责任人指标
+
+| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
+|------|------|----------|----------|--------|----------|----------------|-----|
+| [#83](https://atomgit.com/openeuler/docs-website/issues/83) docs-ci增加对跨目录资源引用的检查 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 2.6h | 5.6h | ✅ |
+| [#84](https://atomgit.com/openeuler/docs-website/issues/84) 构建内存不够 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 0.0h | 0.6h | ✅ |
+| [#85](https://atomgit.com/openeuler/docs-website/issues/85) [GEO Sitemap] openEuler 文档（openEuler-docs）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 已闭环 | 2026-11-12 | 2026-11-20 | @jwzmiao | 7.8d | 7.8d | 🔴 响应超24h；闭环超120h |
+| [#86](https://atomgit.com/openeuler/docs-website/issues/86) 更新停维版本 | 已闭环 | 2026-11-13 | 2026-11-13 | @cctvcat | 0.7h | 14.0d | 🔴 闭环超120h |
+| [#87](https://atomgit.com/openeuler/docs-website/issues/87) 从官网的构建产物获取导航数据 | 已闭环 | 2026-11-20 | —（未响应） | — | — | 12.9d | 🔴 闭环超120h |
+| [#88](https://atomgit.com/openeuler/docs-website/issues/88) docs-ci支持单仓库配置、支持frontmatter-check | 已闭环 | 2026-11-26 | —（未响应） | — | — | 22.2h | ✅ |
+| [#89](https://atomgit.com/openeuler/docs-website/issues/89) 文档组件落地 | 已闭环 | 2026-11-27 | 2026-11-27 | @cctvcat | 0.6h | 3.0d | ✅ |
+| [#90](https://atomgit.com/openeuler/docs-website/issues/90) 修复构建拉取源失败的问题、优化单篇文档显示 | 已闭环 | 2026-11-30 | —（未响应） | — | — | 0.1h | ✅ |
+| [#91](https://atomgit.com/openeuler/docs-website/issues/91) 所有菜单没有子节点时不显示一键展开收起图标 | 已闭环 | 2026-12-01 | —（未响应） | — | — | 10.0h | ✅ |
+| [#92](https://atomgit.com/openeuler/docs-website/issues/92) 构建拉取依赖失败 | 已闭环 | 2026-12-02 | —（未响应） | — | — | 0.5h | ✅ |
+| [#93](https://atomgit.com/openeuler/docs-website/issues/93) 优化链接检查中的锚点判断、优化对公式块识别避免引起MD056误报 | 已闭环 | 2026-12-09 | —（未响应） | — | — | 1.3h | ✅ |
+
+### openEuler 文档插件（opensourceways/vscode-doc-tools · github）
+
+> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
+
+| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
+|------|------|----------|----------|--------|----------|----------------|-----|
+| [#183](https://github.com/opensourceways/vscode-doc-tools/issues/183) CVE-2026-118773 | 已闭环 | 2026-10-31 | —（未响应） | — | — | 48.0h | ✅ |
+| [#184](https://github.com/opensourceways/vscode-doc-tools/issues/184) [任务]: 优化对L+数字形式的锚点判断 | 已闭环 | 2026-11-02 | 2026-11-03 | @cctvcat | 22.7h | 22.7h | ✅ |
+| [#186](https://github.com/opensourceways/vscode-doc-tools/issues/186) [任务]: release: 0.1.26 | 已闭环 | 2026-11-04 | 2026-11-04 | @cctvcat | 0.0h | 9.0d | 🔴 闭环超120h |
+| [#188](https://github.com/opensourceways/vscode-doc-tools/issues/188) CVE-2026-137196 | 已闭环 | 2026-12-01 | —（未响应） | — | — | 8.0d | 🔴 闭环超120h |
+| [#189](https://github.com/opensourceways/vscode-doc-tools/issues/189) CVE-2026-144291 | 已闭环 | 2026-12-06 | —（未响应） | — | — | 3.0d | ✅ |
+| [#190](https://github.com/opensourceways/vscode-doc-tools/issues/190) CVE-2026-144407 | 已闭环 | 2026-12-06 | —（未响应） | — | — | 3.0d | ✅ |
+| [#192](https://github.com/opensourceways/vscode-doc-tools/issues/192) CVE-2026-144406 | 已闭环 | 2026-12-06 | —（未响应） | — | — | 2.0d | ✅ |
+| [#191](https://github.com/opensourceways/vscode-doc-tools/issues/191) CVE-2026-144408 | 已闭环 | 2026-12-06 | —（未响应） | — | — | 3.0d | ✅ |
+
+### openGauss 文档（opengauss/docs-website · atomgit）
+
+> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
+
+| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
+|------|------|----------|----------|--------|----------|----------------|-----|
+| [#43](https://atomgit.com/opengauss/docs-website/issues/43) [任务]: 停维标签与官网同步 | 已闭环 | 2026-11-11 | —（未响应） | — | — | 6.4d | 🔴 闭环超120h |
+| [#44](https://atomgit.com/opengauss/docs-website/issues/44) [任务]: 导航峰会链接替换 | 已闭环 | 2026-11-24 | —（未响应） | — | — | 0.1h | ✅ |
+| [#45](https://atomgit.com/opengauss/docs-website/issues/45) [任务]:文档组件落地 | 已闭环 | 2026-11-27 | 2026-11-27 | @cctvcat | 0.6h | 2.8d | ✅ |
+| [#46](https://atomgit.com/opengauss/docs-website/issues/46) [任务]: 优化单篇文档显示 | 已闭环 | 2026-11-30 | —（未响应） | — | — | 0.7h | ✅ |
+| [#47](https://atomgit.com/opengauss/docs-website/issues/47) [任务]: cookie提示对齐新版文档站OCookieNotice组件 | 已闭环 | 2026-12-08 | —（未响应） | — | — | 1.6h | ✅ |
+
+### MindSpore 官网（mindspore/mindspore-portal · atomgit）
+
+> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json） ｜ 🔄 4 条 issue 已按关键词划归他人（🔄→ 责任人），不计入本仓责任人指标
+
+| Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
+|------|------|----------|----------|--------|----------|----------------|-----|
+| [#317](https://atomgit.com/mindspore/mindspore-portal/issues/317) [GEO Link Check] MindSpore 官网（MindSpore-portal）：发现 962 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#322](https://atomgit.com/mindspore/mindspore-portal/issues/322) [GEO Sitemap] MindSpore 官网（MindSpore-portal）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-13 | —（未响应） | — | — | 开启 26.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#331](https://atomgit.com/mindspore/mindspore-portal/issues/331) [任务]: 落地页脚组件 | 未关闭 | 2026-11-30 | 2026-11-30 | @cctvcat | 0.0h | 开启 9.9d | 🔴 超120h未闭环 |
+| [#332](https://atomgit.com/mindspore/mindspore-portal/issues/332) [任务]: gitcode action门禁流程 | 未关闭 | 2026-12-02 | —（未响应） | — | — | 开启 7.6d | 🔴 超24h未响应；超120h未闭环 |
+| [#334](https://atomgit.com/mindspore/mindspore-portal/issues/334) CVE-2026-144292 | 未关闭 | 2026-12-05 | —（未响应） | — | — | 开启 5.1d | 🔴 超24h未响应；超120h未闭环 |
+| [#335](https://atomgit.com/mindspore/mindspore-portal/issues/335) CVE-2026-140391 | 未关闭 | 2026-12-05 | —（未响应） | — | — | 开启 5.1d | 🔴 超24h未响应；超120h未闭环 |
+| [#336](https://atomgit.com/mindspore/mindspore-portal/issues/336) CVE-2026-144406 | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
+| [#337](https://atomgit.com/mindspore/mindspore-portal/issues/337) CVE-2026-144407 | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
+| [#338](https://atomgit.com/mindspore/mindspore-portal/issues/338) CVE-2026-144408 | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
+| [#339](https://atomgit.com/mindspore/mindspore-portal/issues/339) [任务]: 设计社区官网元旦banner图 | 未关闭 | 2026-12-09 | —（未响应） | — | — | 开启 13.7h | 🟢 |
+| [#315](https://atomgit.com/mindspore/mindspore-portal/issues/315) [GEO TDK Duplicate] MindSpore 官网（MindSpore-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 16.9d | 🔴 闭环超120h |
+| [#316](https://atomgit.com/mindspore/mindspore-portal/issues/316) [任务]: 优化新闻博客相关代码 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 0.4h | ✅ |
+| [#318](https://atomgit.com/mindspore/mindspore-portal/issues/318) [任务]: 优化首页zone英文版本的的内容 | 已闭环 | 2026-11-04 | 2026-11-04 | @cctvcat | 0.2h | 5.9h | ✅ |
+| [#319](https://atomgit.com/mindspore/mindspore-portal/issues/319) [任务]:限制对社区规则制度相关的文件修改 | 已闭环 | 2026-11-04 | —（未响应） | — | — | 21.6h | ✅ |
+| [#320](https://atomgit.com/mindspore/mindspore-portal/issues/320) [缺陷]:nuxtlink点击跳转同一个项目里的页面链接title没有变化 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 0.3h | 27.5h | ✅ |
+| [#321](https://atomgit.com/mindspore/mindspore-portal/issues/321) [任务]: 搜索结果页组件落地 | 已闭环 | 2026-11-10 | 2026-11-10 | @cctvcat | 0.0h | 2.7d | ✅ |
+| [#323](https://atomgit.com/mindspore/mindspore-portal/issues/323) [任务]:优化搜索页面 | 已闭环 | 2026-11-16 | —（未响应） | — | — | 1.0h | ✅ |
+| [#324](https://atomgit.com/mindspore/mindspore-portal/issues/324) [任务]: 移除pangu相关内容 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 0.6h | ✅ |
+| [#325](https://atomgit.com/mindspore/mindspore-portal/issues/325) [任务]: 首页热点与动态 tab 调整，DeepSeek 移至第三位 | 已闭环 | 2026-11-19 | —（未响应） | — | — | 0.4h | ✅ |
+| [#326](https://atomgit.com/mindspore/mindspore-portal/issues/326) [任务]: 批量替换多个英文页面title的品牌后缀 | 已闭环 | 2026-11-20 | —（未响应） | — | — | 7.6h | ✅ |
+| [#327](https://atomgit.com/mindspore/mindspore-portal/issues/327) [GEO TDK Duplicate] MindSpore 官网（MindSpore-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-20 | 2026-11-20 | @jwzmiao | 0.3h | 0.3h | ✅ |
+| [#328](https://atomgit.com/mindspore/mindspore-portal/issues/328) [任务]: 社区动态楼层组件落地 | 已闭环 | 2026-11-23 | —（未响应） | — | — | 6.3h | ✅ |
+| [#329](https://atomgit.com/mindspore/mindspore-portal/issues/329) [任务]: 文档全景页加速引擎卡片并入核心框架 | 已闭环 | 2026-11-25 | 2026-11-25 | @cctvcat | 0.0h | 5.4h | ✅ |
+| [#330](https://atomgit.com/mindspore/mindspore-portal/issues/330) [任务]: 修复全站语言切换失效及知识地图卡片箭头错位 | 已闭环 | 2026-11-25 | 2026-11-25 | @cctvcat | 0.0h | 2.5h | ✅ |
+| [#333](https://atomgit.com/mindspore/mindspore-portal/issues/333) [任务]: 修改ds专区卡片 | 已闭环 | 2026-12-04 | —（未响应） | — | — | 0.8h | ✅ |
+
+### MindSpore 文档（mindspore/website-docs · atomgit）
+
+> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
+
+_统计窗口内无 issue。_
+
+### 基础设施服务 vLLM看板（opensourceways/vLLM-dashboard-website · github）
+
+> 首次响应口径：责任人账号首条回复（归因模式，其自建 issue 的本人操作评论如 /accept 也计为响应；ID 见 scripts/config/developers.json）
+
+_统计窗口内无 issue。_
 
 ## 刘勇
 
@@ -459,19 +466,19 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#330](https://atomgit.com/openUBMC/website/issues/330) [GEO Link Check] openUBMC 官网（openUBMC-portal）：发现 116 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#340](https://atomgit.com/openUBMC/website/issues/340) [LinkChecker][openUBMC] 1 broken link(s) with HTTP 404 (2026-11-16) | 未关闭 | 2026-11-16 | 2026-11-17 | @liuyong2000139 | 15.1h | 开启 22.9d | 🔴 超120h未闭环 |
-| [#352](https://atomgit.com/openUBMC/website/issues/352) [LinkChecker][openUBMC] 1 broken link(s) with HTTP 404 (2026-11-23) | 未关闭 | 2026-11-23 | 2026-11-24 | @liuyong2000139 | 13.5h | 开启 15.8d | 🔴 超120h未闭环 |
-| [#358](https://atomgit.com/openUBMC/website/issues/358) [GEO TDK Duplicate] openUBMC 官网（openUBMC-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#359](https://atomgit.com/openUBMC/website/issues/359) [任务]: 修复多个页面 meta description 重复问题 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#362](https://atomgit.com/openUBMC/website/issues/362) [LinkChecker][openUBMC] 1 broken link(s) with HTTP 404 (2026-11-30) | 未关闭 | 2026-11-30 | —（未响应） | — | — | 开启 8.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#366](https://atomgit.com/openUBMC/website/issues/366) 测试面整改：恢复 17 个无法运行的测试文件，新增构建产物检查命令 | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.1d | 🔴 超24h未响应；超120h未闭环 |
-| [#367](https://atomgit.com/openUBMC/website/issues/367) 技能载体统一到 .agents/skills 并登记 skills-lock.json | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.1d | 🔴 超24h未响应；超120h未闭环 |
-| [#369](https://atomgit.com/openUBMC/website/issues/369) [需求]: openUBMC白皮书需要区分版本 | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 5.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#376](https://atomgit.com/openUBMC/website/issues/376) [LinkChecker][openUBMC] 4 broken link(s) with HTTP 404 (2026-12-07) | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 43.0h | 🔴 超24h未响应 |
-| [#377](https://atomgit.com/openUBMC/website/issues/377) [任务]:运营可自助修改 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 27.7h | 🔴 超24h未响应 |
-| [#378](https://atomgit.com/openUBMC/website/issues/378) [任务]: 修复搜索建议被OTab遮挡的问题 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 23.1h | 🟢 |
-| [#380](https://atomgit.com/openUBMC/website/issues/380) [任务]: FE Pipeline 门禁流水线引入（审计锚点） | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 18.7h | 🟢 |
+| [#330](https://atomgit.com/openUBMC/website/issues/330) [GEO Link Check] openUBMC 官网（openUBMC-portal）：发现 116 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.2d | 🔴 超24h未响应；超120h未闭环 |
+| [#340](https://atomgit.com/openUBMC/website/issues/340) [LinkChecker][openUBMC] 1 broken link(s) with HTTP 404 (2026-11-16) | 未关闭 | 2026-11-16 | 2026-11-17 | @liuyong2000139 | 15.1h | 开启 23.5d | 🔴 超120h未闭环 |
+| [#352](https://atomgit.com/openUBMC/website/issues/352) [LinkChecker][openUBMC] 1 broken link(s) with HTTP 404 (2026-11-23) | 未关闭 | 2026-11-23 | 2026-11-24 | @liuyong2000139 | 13.5h | 开启 16.5d | 🔴 超120h未闭环 |
+| [#358](https://atomgit.com/openUBMC/website/issues/358) [GEO TDK Duplicate] openUBMC 官网（openUBMC-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.9d | 🔴 超24h未响应；超120h未闭环 |
+| [#359](https://atomgit.com/openUBMC/website/issues/359) [任务]: 修复多个页面 meta description 重复问题 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.9d | 🔴 超24h未响应；超120h未闭环 |
+| [#362](https://atomgit.com/openUBMC/website/issues/362) [LinkChecker][openUBMC] 1 broken link(s) with HTTP 404 (2026-11-30) | 未关闭 | 2026-11-30 | —（未响应） | — | — | 开启 9.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#366](https://atomgit.com/openUBMC/website/issues/366) 测试面整改：恢复 17 个无法运行的测试文件，新增构建产物检查命令 | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#367](https://atomgit.com/openUBMC/website/issues/367) 技能载体统一到 .agents/skills 并登记 skills-lock.json | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#369](https://atomgit.com/openUBMC/website/issues/369) [需求]: openUBMC白皮书需要区分版本 | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#376](https://atomgit.com/openUBMC/website/issues/376) [LinkChecker][openUBMC] 4 broken link(s) with HTTP 404 (2026-12-07) | 未关闭 | 2026-12-07 | —（未响应） | — | — | 开启 2.4d | 🔴 超24h未响应 |
+| [#377](https://atomgit.com/openUBMC/website/issues/377) [任务]:运营可自助修改 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 43.2h | 🔴 超24h未响应 |
+| [#378](https://atomgit.com/openUBMC/website/issues/378) [任务]: 修复搜索建议被OTab遮挡的问题 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 38.7h | 🔴 超24h未响应 |
+| [#380](https://atomgit.com/openUBMC/website/issues/380) [任务]: FE Pipeline 门禁流水线引入（审计锚点） | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 34.3h | 🔴 超24h未响应 |
 | [#329](https://atomgit.com/openUBMC/website/issues/329) [GEO TDK Duplicate] openUBMC 官网（openUBMC-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 24.0d | 🔴 闭环超120h |
 | [#331](https://atomgit.com/openUBMC/website/issues/331) [任务]: 新增2026年度openUBMC社区贡献之星评选公告 | 已闭环 | 2026-11-03 | 2026-11-03 | @liuyong2000139 | 0.7h | 6.1h | ✅ |
 | [#332](https://atomgit.com/openUBMC/website/issues/332) [任务]:贡献之星banner上线 | 已闭环 | 2026-11-03 | 2026-11-03 | @liuyong2000139 | 2.8h | 6.6h | ✅ |
@@ -518,14 +525,14 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#28](https://atomgit.com/openUBMC/docs-website/issues/28) [GEO TDK Duplicate] openUBMC 文档（openUBMC-docs）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#33](https://atomgit.com/openUBMC/docs-website/issues/33) 技能载体统一到 .agents/skills 并登记 skills-lock.json | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#34](https://atomgit.com/openUBMC/docs-website/issues/34) 测试面整改：恢复无法运行的测试文件，补测试规范与自检用例 | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.1d | 🔴 超24h未响应；超120h未闭环 |
-| [#35](https://atomgit.com/openUBMC/docs-website/issues/35) CVE-2026-144406 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 2.6d | 🟢 |
-| [#36](https://atomgit.com/openUBMC/docs-website/issues/36) CVE-2026-144408 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 2.6d | 🟢 |
-| [#37](https://atomgit.com/openUBMC/docs-website/issues/37) CVE-2026-144407 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 2.6d | 🟢 |
-| [#38](https://atomgit.com/openUBMC/docs-website/issues/38) CVE-2026-144409 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 2.6d | 🟢 |
-| [#39](https://atomgit.com/openUBMC/docs-website/issues/39) [任务]: 修复md渲染内容重复的问题 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 29.1h | 🔴 超24h未响应 |
+| [#28](https://atomgit.com/openUBMC/docs-website/issues/28) [GEO TDK Duplicate] openUBMC 文档（openUBMC-docs）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#33](https://atomgit.com/openUBMC/docs-website/issues/33) 技能载体统一到 .agents/skills 并登记 skills-lock.json | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.9d | 🔴 超24h未响应；超120h未闭环 |
+| [#34](https://atomgit.com/openUBMC/docs-website/issues/34) 测试面整改：恢复无法运行的测试文件，补测试规范与自检用例 | 未关闭 | 2026-12-03 | —（未响应） | — | — | 开启 6.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#35](https://atomgit.com/openUBMC/docs-website/issues/35) CVE-2026-144406 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 3.2d | 🟢 |
+| [#36](https://atomgit.com/openUBMC/docs-website/issues/36) CVE-2026-144408 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 3.2d | 🟢 |
+| [#37](https://atomgit.com/openUBMC/docs-website/issues/37) CVE-2026-144407 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 3.2d | 🟢 |
+| [#38](https://atomgit.com/openUBMC/docs-website/issues/38) CVE-2026-144409 | 未关闭 | 2026-12-07 | 2026-12-07 | @liuyong2000139 | 13.6h | 开启 3.2d | 🟢 |
+| [#39](https://atomgit.com/openUBMC/docs-website/issues/39) [任务]: 修复md渲染内容重复的问题 | 未关闭 | 2026-12-08 | —（未响应） | — | — | 开启 44.6h | 🔴 超24h未响应 |
 | [#29](https://atomgit.com/openUBMC/docs-website/issues/29) [任务]: openUBMC文档缺少jsonld配置，需补充 | 已闭环 | 2026-11-14 | —（未响应） | — | — | 4.7d | ✅ |
 | [#30](https://atomgit.com/openUBMC/docs-website/issues/30) [任务]:页脚模板落地 | 已闭环 | 2026-11-26 | 2026-11-26 | @liuyong2000139 | 0.4h | 4.0h | ✅ |
 | [#31](https://atomgit.com/openUBMC/docs-website/issues/31) [任务]: 搜索结果模板落地 | 已闭环 | 2026-11-26 | 2026-11-26 | @liuyong2000139 | 0.4h | 2.3h | ✅ |
@@ -537,8 +544,8 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#122](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/122) [GEO TDK Duplicate] UnifiedBus（UnifiedBus）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#128](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/128) [GEO Sitemap] UnifiedBus（UnifiedBus）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-12 | —（未响应） | — | — | 开启 26.8d | 🔴 超24h未响应；超120h未闭环 |
+| [#122](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/122) [GEO TDK Duplicate] UnifiedBus（UnifiedBus）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#128](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/128) [GEO Sitemap] UnifiedBus（UnifiedBus）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） 🔄→张峻玮 | 未关闭 | 2026-11-12 | —（未响应） | — | — | 开启 27.4d | 🔴 超24h未响应；超120h未闭环 |
 | [#123](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/123) [需求]: 限制对社区规则制度相关的文件修改 | 已闭环 | 2026-11-03 | 2026-11-03 | @liuyong2000139 | 0.1h | 0.6h | ✅ |
 | [#124](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/124) CVE-2026-119200 | 已闭环 | 2026-11-05 | 2026-11-05 | @liuyong2000139 | 6.1h | 2.0d | ✅ |
 | [#125](https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/125) [任务]: openeuler summit 2026 banner | 已闭环 | 2026-11-05 | 2026-11-05 | @liuyong2000139 | 0.6h | 7.2d | 🔴 闭环超120h |
@@ -591,15 +598,15 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) [GEO TDK Duplicate] openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 36.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) [GEO Link Check] openEuler 官网（openEuler-portal）：发现 638 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 36.6d | 🔴 超24h未响应；超120h未闭环 |
-| [#386](https://atomgit.com/openeuler/openEuler-portal/issues/386) AI chatbot | 未关闭 | 2026-11-10 | 2026-11-12 | @persimmonzzz | 45.2h | 开启 28.8d | 🔴 响应超24h；超120h未闭环 |
-| [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) [GEO llms.txt] openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 27.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) [GEO HTML Semantic] openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 27.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#393](https://atomgit.com/openeuler/openEuler-portal/issues/393) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-18 | —（未响应） | — | — | 开启 20.9d | 🔴 超24h未响应；超120h未闭环 |
-| [#394](https://atomgit.com/openeuler/openEuler-portal/issues/394) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 19.8d | 🔴 超24h未响应；超120h未闭环 |
-| [#401](https://atomgit.com/openeuler/openEuler-portal/issues/401) 运营可自助修改预览 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.2d | 🔴 超24h未响应；超120h未闭环 |
-| [#412](https://atomgit.com/openeuler/openEuler-portal/issues/412) 设计元旦节日官网banner | 未关闭 | 2026-12-07 | 2026-12-07 | @persimmonzzz | 1.6h | 开启 45.3h | 🟢 |
+| [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) [GEO TDK Duplicate] openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 🔄→张峻玮 | 未关闭 | 2026-11-02 | —（未响应） | — | — | 开启 37.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) [GEO Link Check] openEuler 官网（openEuler-portal）：发现 638 个失效链接 🔄→张峻玮 | 未关闭 | 2026-11-03 | —（未响应） | — | — | 开启 37.3d | 🔴 超24h未响应；超120h未闭环 |
+| [#386](https://atomgit.com/openeuler/openEuler-portal/issues/386) AI chatbot | 未关闭 | 2026-11-10 | 2026-11-12 | @persimmonzzz | 45.2h | 开启 29.4d | 🔴 响应超24h；超120h未闭环 |
+| [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) [GEO llms.txt] openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 28.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) [GEO HTML Semantic] openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 🔄→张峻玮 | 未关闭 | 2026-11-11 | —（未响应） | — | — | 开启 28.4d | 🔴 超24h未响应；超120h未闭环 |
+| [#393](https://atomgit.com/openeuler/openEuler-portal/issues/393) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-18 | —（未响应） | — | — | 开启 21.6d | 🔴 超24h未响应；超120h未闭环 |
+| [#394](https://atomgit.com/openeuler/openEuler-portal/issues/394) 【需求】官网新增算力卡与模型适配信息页面 | 未关闭 | 2026-11-19 | —（未响应） | — | — | 开启 20.5d | 🔴 超24h未响应；超120h未闭环 |
+| [#401](https://atomgit.com/openeuler/openEuler-portal/issues/401) 运营可自助修改预览 | 未关闭 | 2026-11-27 | —（未响应） | — | — | 开启 12.9d | 🔴 超24h未响应；超120h未闭环 |
+| [#412](https://atomgit.com/openeuler/openEuler-portal/issues/412) 设计元旦节日官网banner | 未关闭 | 2026-12-07 | 2026-12-07 | @persimmonzzz | 1.6h | 开启 2.5d | 🟢 |
 | [#374](https://atomgit.com/openeuler/openEuler-portal/issues/374) CVE-2026-118764 | 已闭环 | 2026-11-01 | 2026-11-02 | @persimmonzzz | 35.8h | 18.3d | 🔴 响应超24h；闭环超120h |
 | [#375](https://atomgit.com/openeuler/openEuler-portal/issues/375) 十月json提交 | 已闭环 | 2026-11-02 | —（未响应） | — | — | 1.1h | ✅ |
 | [#376](https://atomgit.com/openeuler/openEuler-portal/issues/376) @opendesign-plus/components和@opensig/opendesign升级 | 已闭环 | 2026-11-02 | 2026-11-02 | @sky-winter | 0.0h | 31.0h | ✅ |
@@ -637,8 +644,8 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#214](https://github.com/opensourceways/oneid-workbench-website/issues/214) CVE-2026-144407 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
-| [#215](https://github.com/opensourceways/oneid-workbench-website/issues/215) CVE-2026-144408 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 2.5d | 🔴 超24h未响应 |
+| [#214](https://github.com/opensourceways/oneid-workbench-website/issues/214) CVE-2026-144407 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
+| [#215](https://github.com/opensourceways/oneid-workbench-website/issues/215) CVE-2026-144408 | 未关闭 | 2026-12-06 | —（未响应） | — | — | 开启 3.1d | 🔴 超24h未响应 |
 | [#197](https://github.com/opensourceways/oneid-workbench-website/issues/197) [任务]: 组件升级以及样式修改 | 已闭环 | 2026-11-03 | —（未响应） | — | — | 4.0h | ✅ |
 | [#198](https://github.com/opensourceways/oneid-workbench-website/issues/198) [任务]: 将release分支合回main分支 | 已闭环 | 2026-11-03 | —（未响应） | — | — | 0.2h | ✅ |
 | [#200](https://github.com/opensourceways/oneid-workbench-website/issues/200) [任务]: 会议问题修改 | 已闭环 | 2026-11-09 | —（未响应） | — | — | 3.6d | ✅ |
@@ -658,13 +665,13 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#194](https://github.com/opensourceways/meeting-website/issues/194) CVE-2026-144406 | 未关闭 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 开启 2.5d | 🟢 |
 | [#185](https://github.com/opensourceways/meeting-website/issues/185) [任务]: 主题固定light，不随外部变化 | 已闭环 | 2026-11-06 | 2026-11-06 | @HuangSJ-TY | 0.0h | 6.8d | 🔴 闭环超120h |
 | [#188](https://github.com/opensourceways/meeting-website/issues/188) CVE-2026-128071 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 3.0d | ✅ |
 | [#190](https://github.com/opensourceways/meeting-website/issues/190) CVE-2026-128076 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 3.0d | ✅ |
 | [#189](https://github.com/opensourceways/meeting-website/issues/189) CVE-2026-128075 | 已闭环 | 2026-11-17 | —（未响应） | — | — | 3.0d | ✅ |
 | [#191](https://github.com/opensourceways/meeting-website/issues/191) [任务]: 修复首页日历列表在部份屏幕宽度下抖动的问题 | 已闭环 | 2026-11-26 | 2026-11-26 | @HuangSJ-TY | 0.0h | 5.7d | 🔴 闭环超120h |
 | [#193](https://github.com/opensourceways/meeting-website/issues/193) CVE-2026-144408 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 23.9h | ✅ |
+| [#194](https://github.com/opensourceways/meeting-website/issues/194) CVE-2026-144406 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 3.0d | ✅ |
 | [#195](https://github.com/opensourceways/meeting-website/issues/195) CVE-2026-144407 | 已闭环 | 2026-12-06 | 2026-12-07 | @HuangSJ-TY | 14.2h | 2.0d | ✅ |
 
 ### 基础设施服务 华为账号（opensourceways/hwid-website · github）
@@ -706,7 +713,7 @@ _统计窗口内无 issue。_
 
 | Issue | 状态 | 创建时间 | 首次响应 | 响应人 | 响应时长 | 闭环时长 / 龄期 | SLA |
 |------|------|----------|----------|--------|----------|----------------|-----|
-| [#59](https://github.com/opensourceways/discourse-fully/issues/59) [任务]: 页头对齐样式修改 | 未关闭 | 2026-11-23 | —（未响应） | — | — | 开启 16.0d | 🔴 超24h未响应；超120h未闭环 |
+| [#59](https://github.com/opensourceways/discourse-fully/issues/59) [任务]: 页头对齐样式修改 | 未关闭 | 2026-11-23 | —（未响应） | — | — | 开启 16.6d | 🔴 超24h未响应；超120h未闭环 |
 
 ## 龚壮邦
 
