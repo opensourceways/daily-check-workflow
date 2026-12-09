@@ -16,6 +16,7 @@
         "^/(?:zh|en)/sig/[^/]+$",
         "^/(?:zh|en)/(?:blog|news)/(?:[^/]+/)*[^/]*$"
       ],
+      "distDir": "app/.vitepress/dist",
       "incrementalCheck": {
         "buildCmd": "vitepress build app",
         "installCmd": "pnpm install"
@@ -125,6 +126,7 @@
         "^/courses/detail(/en)?/?",
         "^/(?:docs|view)"
       ],
+      "distDir": "packages/website/.output/public",
       "incrementalCheck": {
         "buildCmd": "pnpm --filter website generate",
         "installCmd": "pnpm install"
