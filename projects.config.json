@@ -68,7 +68,7 @@
       "llmsUrl": "https://opengauss.org/llms.txt",
       "rootDir": "app",
       "distDir": "app/.vitepress/dist",
-      "analyzeRepo": {
+      "incrementalCheck": {
         "buildCmd": "vitepress build app",
         "installCmd": "pnpm install"
       },
@@ -158,7 +158,7 @@
       "llmsUrl": "https://www.openubmc.cn/llms.txt",
       "branch": "main",
       "distDir": "packages/website/dist",
-      "analyzeRepo": {
+      "incrementalCheck": {
         "buildCmd": "pnpm generate",
         "installCmd": "pnpm install"
       },

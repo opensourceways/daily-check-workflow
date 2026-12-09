@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-repo-changes.mjs — analyzeRepo 项目「构建产物内容指纹」增量页面检测（现有维度增量检查的调度前置）
+// check-repo-changes.mjs — incrementalCheck 项目「构建产物内容指纹」增量页面检测（现有维度增量检查的调度前置）
 //
 // 每项目流程（缓存根 = prepare-repo.sh --print-dest-root，默认 /tmp/.cache/geo-bot/projects）：
 //   1) 未克隆 → prepare-repo.sh 首次 blobless clone（按存在最新提交处理）
@@ -73,7 +73,7 @@ for (const a of process.argv.slice(2)) {
 const short = (h) => (h ? h.slice(0, 10) : '—');
 const dimsDesc = () => opts.checks.join('/');
 const modeDesc = [
-  opts.site ? `--site=${opts.site}` : 'analyzeRepo 全部项目',
+  opts.site ? `--site=${opts.site}` : 'incrementalCheck 全部项目',
   opts.noBuild && '--no-build',
   opts.forceBuild && '--force-build',
   opts.skipBuild && '--skip-build',
@@ -453,7 +453,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
   const [id, url, cfgBranch] = planRow;
   const dest = resolve(destRoot, id);
   const project = findProject(projects, id) || { id };
-  const ar = typeof project.analyzeRepo === 'object' && project.analyzeRepo ? project.analyzeRepo : {};
+  const ar = typeof project.incrementalCheck === 'object' && project.incrementalCheck ? project.incrementalCheck : {};
   const rec = {
     id, dest, branch: cfgBranch || '', firstClone: false, hasNew: null, pendingRetry: false,
     oldHead: state[id]?.head || null, newHead: null,
@@ -513,7 +513,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     const buildCmd = ar.buildCmd;
     if (!buildCmd) {
       rec.status = 'error';
-      rec.error = '未配置 analyzeRepo.buildCmd（openGauss 仓自带 build 含 git fetch --unshallow 不可用，需与站方确认后写入 projects.config.json）';
+      rec.error = '未配置 incrementalCheck.buildCmd（openGauss 仓自带 build 含 git fetch --unshallow 不可用，需与站方确认后写入 projects.config.json）';
       console.log(`   !! ${rec.error}`);
       return rec;
     }
@@ -627,7 +627,7 @@ console.log(`GEO 构建产物内容指纹增量检测 | ${now()} | ${modeDesc}`)
 const destRoot = shSync(['--print-dest-root']).trim();
 const planLines = shSync(opts.site ? ['--print-plan', opts.site] : ['--print-plan']).trim().split('\n').filter(Boolean);
 if (!planLines.length) {
-  console.log('无可分析项目（analyzeRepo 未配置？）');
+  console.log('无可分析项目（incrementalCheck 未配置？）');
   process.exit(0);
 }
 const projects = await loadProjects();

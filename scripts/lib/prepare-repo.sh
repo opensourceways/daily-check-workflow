@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# prepare-repo.sh — 项目源码仓本机同步（analyzeRepo 项目本机构建/分析构建结果的前置准备，如 openGauss-portal）
+# prepare-repo.sh — 项目源码仓本机同步（incrementalCheck 项目本机构建/分析构建结果的前置准备，如 openGauss-portal）
 #
 # 行为（destination 默认 /tmp/.cache/geo-bot/projects/<项目id>/，可用 DAILY_CHECK_REPOS 环境变量覆盖）：
 #   - 本机不存在 → blobless clone（git clone --filter=blob:none：只拉 commit/tree 元数据、blob 按需取；
@@ -16,7 +16,7 @@
 #   - 单项目失败不中断其余，末尾汇总；退出码 0=全部成功 / 1=有失败 / 2=id 未登记等配置问题
 #
 # 用法：
-#   scripts/lib/prepare-repo.sh                      # 同步全部 analyzeRepo 项目（默认）
+#   scripts/lib/prepare-repo.sh                      # 同步全部 incrementalCheck 项目（默认）
 #   scripts/lib/prepare-repo.sh openGauss-portal     # 指定项目（可多个，id 大小写不敏感）
 #   scripts/lib/prepare-repo.sh --all                # 全部已登记项目
 #   scripts/lib/prepare-repo.sh --print-plan [id...] # 只输出计划不执行：id<TAB>镜像URL<TAB>branch（供 check-repo-changes 等机器调用）
@@ -25,7 +25,7 @@
 set -u -o pipefail
 
 usage() {
-  echo "用法: $0 [项目id... | --all | --print-plan [id...] | --print-dest-root]   （无参数=同步全部 analyzeRepo 项目）"
+  echo "用法: $0 [项目id... | --all | --print-plan [id...] | --print-dest-root]   （无参数=同步全部 incrementalCheck 项目）"
 }
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -39,7 +39,7 @@ for cmd in git node; do
 done
 [ -f "$CONFIG" ] || { echo "错误: 未找到 $CONFIG"; exit 1; }
 
-mode="analyze"
+mode="incremental"
 print_plan=0
 ids=()
 for arg in "$@"; do
@@ -92,10 +92,10 @@ function atomGitMirror(repoUrl) {
 
 const mode = process.env.PICK_MODE;
 let picked = [];
-if (mode === "analyze") {
-  picked = projects.filter((p) => !!p.analyzeRepo);
+if (mode === "incremental") {
+  picked = projects.filter((p) => !!p.incrementalCheck);
   if (!picked.length) {
-    console.error("projects.config.json 中没有 analyzeRepo 项目（可显式传项目 id 或 --all）");
+    console.error("projects.config.json 中没有 incrementalCheck 项目（可显式传项目 id 或 --all）");
     process.exit(1);
   }
 } else if (mode === "all") {
@@ -112,8 +112,8 @@ if (mode === "analyze") {
   }
 }
 for (const p of picked) {
-  // branch：顶层 branch 优先；analyzeRepo 对象形态可覆盖（两者皆无 = 远端默认分支）
-  const branch = (p.analyzeRepo && typeof p.analyzeRepo === "object" && p.analyzeRepo.branch) || p.branch || "";
+  // branch：顶层 branch 优先；incrementalCheck 对象形态可覆盖（两者皆无 = 远端默认分支）
+  const branch = (p.incrementalCheck && typeof p.incrementalCheck === "object" && p.incrementalCheck.branch) || p.branch || "";
   console.log(`${p.id}\t${atomGitMirror(p.repo)}\t${branch}`);
 }
 NODE_EOF

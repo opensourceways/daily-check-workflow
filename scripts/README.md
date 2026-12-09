@@ -28,7 +28,7 @@ node scripts/checks/check-sitemap.mjs --site=openEuler-portal  # 检查单个项
 | check-image-alt.mjs | 图片 alt 语义 | scripts/stats/image-alt-stats.json |
 | semantic-spec-check.mjs | HTML 语义化规范抽查（以 measures/10「检查细节」为核心 + 06/07/08 附加项；`--submit-issues` 支持提单，前缀 `[GEO HTML Semantic]`，brief/full 双报告） | scheduled-reports/semantic/`<date>`/ + scripts/stats/semantic-spec-stats.json |
 | check-links.mjs | 失效链接（死链）检测：clone 各项目 AtomGit 镜像源码仓（浅克隆）→ 扫描源码文件提取 URL → 唯一去重后 HEAD/GET 并发探测；`--submit-issues` 支持提单，前缀 `[GEO Link Check]`，brief/full 双报告（记录全部失效状态；提单口径仅 `links.issueStatuses`，默认仅 404） | scheduled-reports/links/`<date>`/ + scripts/stats/link-stats.json |
-| check-repo-changes.mjs | **构建产物内容指纹增量检测**（analyzeRepo 项目，见「构建产物内容指纹增量检测」节）：上游 tip 检测（ls-remote，增量秒级）→ 有新提交即本机构建 → dist 全部 HTML 的 `<main>` 文本 MD5（worker_threads 并发）→ 与 `baselines/html-md5` 基线比对 → added/changed/removed 增量页面；本轮不提单 | baselines/html-md5/`<id>`.json（进 git，Action 回写）+ scripts/stats/repo-changes-stats.json + scripts/stats/repo-changes-state.json |
+| check-repo-changes.mjs | **构建产物内容指纹增量检测**（incrementalCheck 项目，见「构建产物内容指纹增量检测」节）：上游 tip 检测（ls-remote，增量秒级）→ 有新提交即本机构建 → dist 全部 HTML 的 `<main>` 文本 MD5（worker_threads 并发）→ 与 `baselines/html-md5` 基线比对 → added/changed/removed 增量页面；本轮不提单 | baselines/html-md5/`<id>`.json（进 git，Action 回写）+ scripts/stats/repo-changes-stats.json + scripts/stats/repo-changes-state.json |
 | fetch-prs.mjs | 各仓库 issue/PR 汇总 | scripts/stats/pr-summary.json |
 | collect-issues-dashboard.mjs | GEO issue 看板采集：拉取各项目 AtomGit 仓库未关闭 `[GEO *]` issue 及关联 PR 状态，全量重生成看板（已关闭/移除的 issue 自动从记录去掉）；由 issues-dashboard.yml 每日执行；`--site=ID` 单项目模式保留其余分区 | dashboard/issues-dashboard.md + scripts/stats/issues-dashboard.json |
 | collect-developer-issues.mjs | **开发者 issue 闭环看板采集**（与 GEO 看板相互独立，面向全部 issue）：按 scripts/config/services.json 的服务/责任人清单拉取统计窗口内创建的全部 issue（github.com 仓库走 GitHub API，gitcode/gitee/atomgit 仓库走 AtomGit 同名镜像），计算闭环率 / 首次响应 / 闭环时长三项 SLA 并按责任人聚合全量重生成看板；由 developer-issues-dashboard.yml 定时执行（默认每 12 小时）；`--since=YYYY-MM-DD` / `--developer=姓名` / `--service=id` 过滤 | dashboard/developer-issues-dashboard.md + scripts/stats/developer-issues.json |
@@ -52,7 +52,7 @@ node scripts/checks/check-sitemap.mjs --site=openEuler-portal  # 检查单个项
     │   ├── github.mjs   # GitHub REST API（issue 列表/评论，开发者 issue 闭环看板用）
     │   ├── atomgit.mjs  # AtomGit API v5 + 提单流程公共实现（查重 precheckExistingIssues——默认命中即整项跳过，可选 scanOnExisting 改为"仍扫描归档、仅拦写回"；新建/更新/评论 /close 写回 reconcileIssue，供 --submit-issues/--force 模式）
     │   ├── link-scan.mjs # 死链检测支撑库：clone 源码仓（AtomGit 镜像，浅克隆+重试）→ 源码 URL 提取/清洗/变量过滤 → HEAD/GET 并发探测（check-links 用）
-    │   ├── prepare-repo.sh # 项目源码仓本机同步（analyzeRepo 项目本机构建分析的前置，见「项目源码仓本机同步」节）
+    │   ├── prepare-repo.sh # 项目源码仓本机同步（incrementalCheck 项目本机构建分析的前置，见「项目源码仓本机同步」节）
     │   └── report.mjs   # 统计输出
     ├── checks/          # 检查脚本
     ├── pr-gate-checks/  # PR 门禁静态文件检查（自包含，可复制到待检项目根运行）
@@ -101,10 +101,10 @@ manual-review/       # 人工核查记录与复盘（issues/ 下为接入自动�
 
 ## 项目源码仓本机同步（scripts/lib/prepare-repo.sh）
 
-供需要**在本机构建项目并分析构建结果**的维度使用（`analyzeRepo` 项目，如 openGauss-portal）：把项目源码仓持久缓存到 `/tmp/.cache/geo-bot/projects/<项目id>/`（可用环境变量 `DAILY_CHECK_REPOS` 覆盖根目录）。
+供需要**在本机构建项目并分析构建结果**的维度使用（`incrementalCheck` 项目，如 openGauss-portal）：把项目源码仓持久缓存到 `/tmp/.cache/geo-bot/projects/<项目id>/`（可用环境变量 `DAILY_CHECK_REPOS` 覆盖根目录）。
 
 ```bash
-bash scripts/lib/prepare-repo.sh                  # 同步全部 analyzeRepo 项目（默认）
+bash scripts/lib/prepare-repo.sh                  # 同步全部 incrementalCheck 项目（默认）
 bash scripts/lib/prepare-repo.sh openGauss-portal # 指定项目（可多个，id 大小写不敏感）
 bash scripts/lib/prepare-repo.sh --all            # 全部已登记项目
 bash scripts/lib/prepare-repo.sh --print-plan     # 只打印计划不执行：id<TAB>镜像URL<TAB>branch（供脚本机器调用；--print-dest-root 打印缓存根）
@@ -117,10 +117,10 @@ bash scripts/lib/prepare-repo.sh --print-plan     # 只打印计划不执行：i
 
 ## 构建产物内容指纹增量检测（check-repo-changes.mjs）
 
-`analyzeRepo` 项目的**变更驱动增量检查调度**：上游一有新提交即构建，对构建产物每个 HTML 取 `<main>` 纯文本 MD5 指纹，与上一次构建的指纹基线比对，得出 **added / changed / removed** 增量页面集合——后续只对这批页面跑现有维度的页面级检查（对象是本机构建产物，与线上部署时序解耦）。2026-12-03 重构：弃用旧版"git 改动文件 × `.geo` dump deps 图反查"——产物即真值（文件改动未必改变渲染结果、deps 漏报直接变成不可见），且框架无关、无 v8 格式与构建端 node 版本耦合、不依赖站方 dump 插件质量。
+`incrementalCheck` 项目的**变更驱动增量检查调度**：上游一有新提交即构建，对构建产物每个 HTML 取 `<main>` 纯文本 MD5 指纹，与上一次构建的指纹基线比对，得出 **added / changed / removed** 增量页面集合——后续只对这批页面跑现有维度的页面级检查（对象是本机构建产物，与线上部署时序解耦）。2026-12-03 重构：弃用旧版"git 改动文件 × `.geo` dump deps 图反查"——产物即真值（文件改动未必改变渲染结果、deps 漏报直接变成不可见），且框架无关、无 v8 格式与构建端 node 版本耦合、不依赖站方 dump 插件质量。
 
 ```bash
-node scripts/checks/check-repo-changes.mjs                 # 全部 analyzeRepo 项目
+node scripts/checks/check-repo-changes.mjs                 # 全部 incrementalCheck 项目
 node scripts/checks/check-repo-changes.mjs --site=HiFloat  # 单项目
 node scripts/checks/check-repo-changes.mjs --no-build      # 只同步+新提交检测（不构建、不推进 head）
 node scripts/checks/check-repo-changes.mjs --force-build   # 无新提交也构建重算（调试/重建基线）
