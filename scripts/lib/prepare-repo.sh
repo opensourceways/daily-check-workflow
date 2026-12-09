@@ -11,6 +11,10 @@
 # 约定：
 #   - 仓库地址唯一数据源为根 projects.config.json 的 repo；gitcode 匿名 git 传输 401 不可用，
 #     一律按 owner/repo 改写为 AtomGit 同名镜像（与 link-scan.mjs 的 atomGitMirrorUrl 同口径）
+#   - 凭证：默认匿名（公开仓）；clone/fetch 匿名失败且配置 ATOMGIT_TOKEN 时按
+#     「token 作用户名」「oauth2:token」两种样式降级重试（与 link-scan.mjs 同口径；重试成功后
+#     缓存仓 origin 保留含 token 的 URL 以便后续 ls-remote/fetch 直连，报错输出统一脱敏，
+#     缓存目录勿带出机器/提交）
 #   - GIT_LFS_SKIP_SMUDGE=1 跳过 LFS smudge（镜像仓 LFS 对象拉不到，见 link-scan.mjs 注释）；
 #     确需真实 LFS 文件时在仓内自行 git lfs pull
 #   - 单项目失败不中断其余，末尾汇总；退出码 0=全部成功 / 1=有失败 / 2=id 未登记等配置问题
@@ -129,6 +133,45 @@ if ((print_plan)); then
 fi
 
 # ── 逐项目克隆/更新 ──
+
+# ATOMGIT_TOKEN 凭证降级（与 link-scan.mjs 同口径：Gitea 系格式未定死，两种都试）：
+# user 样式 = token 作用户名；oauth2 样式 = oauth2:token。仅在匿名失败且配置了 token 时使用。
+token_url() { # $1=基础URL $2=样式 user|oauth2
+  local t="${ATOMGIT_TOKEN:-}"
+  [ -n "$t" ] || return 1
+  case "$2" in
+    user) printf '%s' "${1/https:\/\//https://${t}@}" ;;
+    oauth2) printf '%s' "${1/https:\/\//https://oauth2:${t}@}" ;;
+    *) return 1 ;;
+  esac
+}
+
+# 凭证 URL 的 git 报错会回显带 token 的地址，统一脱敏后再透出
+redact() { sed -E 's#(https://)[^@/[:space:]]+@#\1***@#g'; }
+
+clone_repo() { # $1=id $2=url $3=branch $4=dest；返回 0=成功
+  if git clone --filter=blob:none ${3:+--branch "$3"} "$2" "$4"; then
+    return 0
+  fi
+  rm -rf "$4"
+  if [ -z "${ATOMGIT_TOKEN:-}" ]; then
+    echo "   !! $1 clone 失败（匿名不可读；若为受限仓请设置 ATOMGIT_TOKEN）"
+    return 1
+  fi
+  local style u
+  for style in user oauth2; do
+    u="$(token_url "$2" "$style")" || return 1
+    echo "   匿名 clone 失败，按 ATOMGIT_TOKEN（${style} 样式）重试…"
+    if git clone --filter=blob:none ${3:+--branch "$3"} "$u" "$4" 2>&1 | redact; then
+      echo "   ✅ ${style} 样式凭证 clone 成功（注意：缓存仓 origin 保留了含 token 的 URL，勿把缓存目录带出机器/提交）"
+      return 0
+    fi
+    rm -rf "$4"
+  done
+  echo "   !! $1 clone 失败（匿名与两种 token 样式均不可读）"
+  return 1
+}
+
 sync_one() {
   local id="$1" url="$2" branch="$3"
   local dest="$DEST_ROOT/$id"
@@ -144,8 +187,28 @@ sync_one() {
     fi
     echo "── ${id}: 更新已有仓库 ${dest} (origin/${branch})"
     if ! git -C "$dest" fetch --filter=blob:none --quiet origin "$branch"; then
-      echo "   !! ${id} fetch 失败"
-      return 1
+      # 匿名 fetch 失败：受限仓场景按 token 样式重试（origin 已含凭证则原样再试一次）
+      local origin_url u style ok=0
+      origin_url="$(git -C "$dest" remote get-url origin)"
+      if [[ "$origin_url" == *@* ]]; then
+        git -C "$dest" fetch --filter=blob:none --quiet origin "$branch" 2>&1 | redact && ok=1
+      elif [ -n "${ATOMGIT_TOKEN:-}" ]; then
+        for style in user oauth2; do
+          u="$(token_url "$origin_url" "$style")" || break
+          echo "   匿名 fetch 失败，按 ATOMGIT_TOKEN（${style} 样式）重试…"
+          git -C "$dest" remote set-url origin "$u"
+          if git -C "$dest" fetch --filter=blob:none --quiet origin "$branch" 2>&1 | redact; then
+            ok=1
+            echo "   ✅ ${style} 样式凭证可用（origin 保留含 token 的 URL，勿把缓存目录带出机器/提交）"
+            break
+          fi
+          git -C "$dest" remote set-url origin "$origin_url"
+        done
+      fi
+      if [ "$ok" != 1 ]; then
+        echo "   !! ${id} fetch 失败"
+        return 1
+      fi
     fi
     # dirty 判定只看已跟踪文件（dump/dist/node_modules 等 untracked 产物属正常，不算改动、也不丢弃）
     if [ -n "$(git -C "$dest" status --porcelain --untracked-files=no 2>/dev/null)" ]; then
@@ -166,12 +229,7 @@ sync_one() {
 
   echo "── ${id}: blobless clone ${url}${branch:+ (branch ${branch})} → ${dest}"
   mkdir -p "$DEST_ROOT" || return 1
-  if ! git clone --filter=blob:none ${branch:+--branch "$branch"} "$url" "$dest"; then
-    echo "   !! ${id} clone 失败"
-    rm -rf "$dest" # 清理半成品，避免下次被误判为已存在仓库
-    return 1
-  fi
-  return 0
+  clone_repo "$id" "$url" "$branch" "$dest"
 }
 
 total=0
