@@ -129,7 +129,7 @@
       "distDir": "packages/website/.output/public",
       "incrementalCheck": {
         "buildCmd": "pnpm --filter website generate",
-        "installCmd": "pnpm install"
+        "installCmd": "corepack pnpm@10.12.1 install"
       },
       "linkScan": {
         "branch": "master",

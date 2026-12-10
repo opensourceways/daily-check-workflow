@@ -523,22 +523,33 @@ async function analyzeProject(planRow, destRoot, state, projects) {
           : existsSync(resolve(dest, 'package-lock.json')) ? 'npm ci' : 'npm install');
     // PATH 注入项目 node_modules/.bin：buildCmd 可能直接调裸 bin（如 vitepress build app），
     // 不经 pnpm run/exec 时 shell 里没有项目本地 bin 目录（runner 实测 /bin/sh: vitepress: not found）
-    const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', PATH: `${resolve(dest, 'node_modules', '.bin')}:${process.env.PATH}` };
-    // stdio: stdout 透传（Action 日志可查进度），stderr 丢弃——站点构建的 engines 警告/
+    // COREPACK_ENABLE_DOWNLOAD_PROMPT=0：installCmd 经 corepack 跑非缓存版本 pnpm 时，CI 非交互
+    //   环境会卡在首下载确认（stderr 关闭 → 直接失败），置 0 允许静默下载；
+    // COREPACK_NPM_REGISTRY 指 npmmirror：portal-x86 直连 registry.npmjs.org 拉 tarball 不稳定（实测 ECONNRESET）
+    const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', COREPACK_ENABLE_DOWNLOAD_PROMPT: '0', COREPACK_NPM_REGISTRY: 'https://registry.npmmirror.com', PATH: `${resolve(dest, 'node_modules', '.bin')}:${process.env.PATH}` };
+    // stdio: stdout 透传（Action 日志可查进度），stderr 收集不回显——站点构建的 engines 警告/
     // sass deprecated 等噪声量大（runlog 实测），失败判定看 exit code，错误尾部由本脚本转述
-    const runCmd = (cmd) => spawnSync(cmd, { cwd: dest, shell: true, stdio: ['ignore', 'inherit', 'ignore'], env: buildEnv }).status;
+    const runCmd = (cmd) => {
+      const r = spawnSync(cmd, { cwd: dest, shell: true, stdio: ['ignore', 'inherit', 'pipe'], env: buildEnv });
+      const tail = (r.stderr?.toString() ?? '').trim().split('\n').filter(Boolean).slice(-15).map((l) => `   | ${l}`).join('\n');
+      return { status: r.status, tail };
+    };
 
     const t0 = Date.now();
-    if (runCmd(installCmd) !== 0) {
+    const install = runCmd(installCmd);
+    if (install.status !== 0) {
       rec.status = 'error';
       rec.error = `install 失败: ${installCmd}（head 未推进，下次自动重试）`;
       console.log(`   !! ${rec.error}`);
+      if (install.tail) console.log(`   stderr 尾部：\n${install.tail}`);
       return rec;
     }
-    if (runCmd(buildCmd) !== 0) {
+    const build = runCmd(buildCmd);
+    if (build.status !== 0) {
       rec.status = 'error';
       rec.error = `构建失败: ${buildCmd}（head 未推进，下次自动重试）`;
       console.log(`   !! ${rec.error}`);
+      if (build.tail) console.log(`   stderr 尾部：\n${build.tail}`);
       return rec;
     }
     rec.buildMs = Date.now() - t0;
