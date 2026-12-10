@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:04:41.167Z",
+  "updatedAt": "2026-12-10T09:10:17.439Z",
   "dims": {
     "tdk": {
       "/geo-test/": {
@@ -10,6 +10,14 @@
         ],
         "since": "2026-12-10T09:04:41.166Z",
         "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      },
+      "/summit/summit2024/achievement-privacy/": {
+        "details": [
+          "title 跨页重复（与 /summit/summit2025/privacy/、/summit/summit2025/legal/）：\"昇思AI框架峰会2025隐私政策 \\| 峰会 \\| 昇思MindSpore社区\"",
+          "description 跨页重复（与 /summit/summit2025/privacy/、/summit/summit2025/legal/）：\"昇思人工智能框架峰会2025隐私政策，详细说明华为如何收集、使用、披露和保护参会者个人信息，涵盖报名、签到、摄影摄像等场…\""
+        ],
+        "since": "2026-12-10T09:10:17.439Z",
+        "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
       },
       "/summit/summit2025/legal/": {
         "details": [
