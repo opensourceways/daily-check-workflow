@@ -115,7 +115,7 @@
     {
       "id": "MindSpore-portal",
       "name": "MindSpore 官网",
-      "repo": "https://gitcode.com/jwzmiao/mindspore-portal",
+      "repo": "https://gitcode.com/mindspore/mindspore-portal",
       "domain": "https://www.mindspore.cn",
       "stack": "nuxt",
       "robotsUrl": "https://www.mindspore.cn/robots.txt",
@@ -128,7 +128,6 @@
       ],
       "distDir": "packages/website/.output/public",
       "incrementalCheck": {
-        "branch": "geo-incremental-test",
         "buildCmd": "corepack pnpm@10.12.1 --filter website generate",
         "installCmd": "corepack pnpm@10.12.1 install"
       },
