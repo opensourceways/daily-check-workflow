@@ -186,6 +186,17 @@ sync_one() {
       fi
     fi
     echo "── ${id}: 更新已有仓库 ${dest} (origin/${branch})"
+    # config repo 与缓存 origin 指向不同仓（换源：项目迁仓、或测试重定向到 fork）→ 先切 URL 再 fetch；
+    # 否则 fetch 打在旧仓，新仓独有分支必报 "couldn't find remote ref"。
+    # 归一化比较（origin 可能带 token 凭证、带 .git 尾缀），换源后 fetch 的匿名失败仍走下方 token 降级重试
+    local origin_norm url_norm
+    origin_norm="$(git -C "$dest" remote get-url origin 2>/dev/null || true)"
+    origin_norm="${origin_norm#*://}"; origin_norm="${origin_norm#*@}"; origin_norm="${origin_norm%.git}"
+    url_norm="${url#*://}"; url_norm="${url_norm#*@}"; url_norm="${url_norm%.git}"
+    if [ -n "$origin_norm" ] && [ -n "$url_norm" ] && [ "$origin_norm" != "$url_norm" ]; then
+      echo "   config 已换源 → set-url：${origin_norm} ⇒ ${url_norm}（含凭证的原 origin 不回显）"
+      git -C "$dest" remote set-url origin "$url"
+    fi
     if ! git -C "$dest" fetch --filter=blob:none --quiet origin "$branch"; then
       # 匿名 fetch 失败：受限仓场景按 token 样式重试（origin 已含凭证则原样再试一次）
       local origin_url u style ok=0
