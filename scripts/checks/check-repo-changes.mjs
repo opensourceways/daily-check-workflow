@@ -286,8 +286,10 @@ async function submitLedgerIssues(project, id, rec) {
   if (dirty) saveLedger(id, ledger);
   rec.ledgerCounts = Object.fromEntries(SUBMIT_DIMS.map((d) => [d, Object.keys(ledger.dims[d]).length]));
   const target = parseOwnerRepo(project.repo);
-  // verifiedClean：本轮构建+指纹+单页检查正常完成（analyzed）才允许得出"台账已清空→可关"的结论
-  const verifiedClean = rec.status === 'analyzed';
+  // verifiedClean：本函数仅在「构建+指纹+单页检查全部成功执行到步骤 7」路径被调用（任一步失败都已提前 return，
+  // 且 --skip-build/--no-build 走不到这里），故本轮得出"台账空=无问题"结论是可靠的。
+  // ⚠️ 不可写 rec.status === 'analyzed'——status 在 analyzeProject 末尾才置，早于此调用（历史 bug，R3 实测暴露）。
+  const verifiedClean = true;
   rec.issueActions = {};
   for (const dim of SUBMIT_DIMS) {
     const logPrefix = `[incremental:${dim}] ${id}`;
