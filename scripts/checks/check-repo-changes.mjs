@@ -179,6 +179,7 @@ function saveBaseline(id, base) {
 // ── 问题台账：baselines/incremental-issues/<id>.json（进 git，issue 滚动更新的依据）──
 // 结构 { version, updatedAt, dims: { tdk: { [route]: { details[], since, commit } }, jsonld: {...} } }
 // 入/销账规则：增量页本轮 error → 记账（保留原 since，刷新 commit）；本轮复检无 error → 销账；
+// removed 页（产物中已消失）→ 销账（页面本体已移除，问题不复存在；路由若回归再按增量重检入账）；
 // 页不可读/未进增量集 → 不动（无法判定，防误销）。台账非空=有 issue；清空=可 /close。
 
 function ledgerFile(id) {
@@ -207,7 +208,7 @@ function saveLedger(id, ledger) {
   writeFileSync(ledgerFile(id), `${JSON.stringify(ledger, null, 2)}\n`, 'utf8');
 }
 
-function applyLedgerUpdate(ledger, pc, commit) {
+function applyLedgerUpdate(ledger, pc, commit, removedRoutes) {
   let dirty = false;
   const ts = now();
   for (const p of pc.pages) {
@@ -222,6 +223,15 @@ function applyLedgerUpdate(ledger, pc, commit) {
         }
       } else if (old) {
         delete ledger.dims[dim][p.route];
+        dirty = true;
+      }
+    }
+  }
+  // removed 页销账：产物中已无此路由，问题随页面本体消失，直接清账（下轮若回归且仍 error 会重新入账）
+  for (const route of removedRoutes || []) {
+    for (const dim of SUBMIT_DIMS) {
+      if (ledger.dims[dim][route]) {
+        delete ledger.dims[dim][route];
         dirty = true;
       }
     }
@@ -272,7 +282,7 @@ function issueBodyFor(dim, project, ledger) {
 
 async function submitLedgerIssues(project, id, rec) {
   const ledger = loadLedger(id);
-  const dirty = applyLedgerUpdate(ledger, rec.pageChecks, rec.newHead);
+  const dirty = applyLedgerUpdate(ledger, rec.pageChecks, rec.newHead, (rec.removed || []).map((x) => x.route));
   if (dirty) saveLedger(id, ledger);
   rec.ledgerCounts = Object.fromEntries(SUBMIT_DIMS.map((d) => [d, Object.keys(ledger.dims[d]).length]));
   const target = parseOwnerRepo(project.repo);
