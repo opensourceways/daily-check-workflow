@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-10T09:10:17.366Z",
-  "sourceCommit": "af1f4718d863c103e8e8c8202fdd9d2d56897450",
+  "updatedAt": "2026-12-10T09:18:06.397Z",
+  "sourceCommit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc",
   "pages": {
     "/": {
       "md5": "ec69955a5cddfa12f5d8140298803dce",
@@ -3598,22 +3598,22 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/evangelist-2025-06/": {
-      "md5": "67cab4a1fee33b73b2e7d423d601c08f",
+      "md5": "7ba53cb1681656d3246e3076bf0ccbe5",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/gosim-hangzhou-2025-aikg/": {
-      "md5": "e3088611a96a34ec19d0f9ede5acd233",
+      "md5": "efcd98bf157bf59cd08a49c9746fa192",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/gosim-hangzhou-2025-sglang/": {
-      "md5": "dd6b8e6baad266fde0c16dd2ea08ba40",
+      "md5": "a71f433e75c610c45c3082ccb691506e",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/mindspore-developer-day-2025/": {
       "md5": "d488f945e31fa86d343bf42d7dbb6dc4",
@@ -3622,16 +3622,16 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/mindspore-internship-2025-09/": {
-      "md5": "1fded159152b2d5d81c3130fdd718d33",
+      "md5": "15e083baef5298b818d7c12fe43bb563",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/mindspore-internship/": {
-      "md5": "efa027f717e9f813c6af46312f19c1ca",
+      "md5": "fb7099330f931151a51a65436fd20dcf",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/mindspore-quantum-2025-10/": {
       "md5": "f2a5d3dc1facf6498bb3a8e76737e0a9",
@@ -3646,16 +3646,16 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/msg-shanghai-2024-11/": {
-      "md5": "39f89fd269623f070ea2fa3f39cc44e4",
+      "md5": "6991f6c87b5655c5835ebdf2a7ed92a7",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/saudi-china-opensource-exchange-2025/": {
-      "md5": "490153399ff1a69a4758afb903928300",
+      "md5": "aa76c607778cb3f07f37bb0db08c1c66",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/activities/zh/summit-2023/": {
       "md5": "0c15c3846151a884b8bb7ed37e0885a7",
@@ -3860,12 +3860,6 @@
       "firstSeen": "2026-12-10T02:41:37.492Z",
       "lastChanged": "2026-12-10T02:41:37.492Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
-    },
-    "/geo-test/": {
-      "md5": "a1e81faf200ff0c45582b087d2a36184",
-      "firstSeen": "2026-12-10T09:04:41.099Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
     },
     "/governance/": {
       "md5": "d364f9ef5d5546188405a26d5974a4fa",
@@ -4486,27 +4480,27 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/en/2973/": {
-      "md5": "f9d94a247d03c4e0a1bad86fe6db9b1b",
+      "md5": "d26326cc1e1ea6a2553a4a3fea5013ae",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T02:41:37.492Z",
+      "lastChanged": "2026-12-10T09:18:06.397Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/en/3013/": {
-      "md5": "7e7080fddea7d0308eec41dcd4f6da95",
+      "md5": "82862db927fb1486aedad89d2098a1ff",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T02:41:37.492Z",
+      "lastChanged": "2026-12-10T09:18:06.397Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/en/3018/": {
-      "md5": "2ab2fca9ad6c1d147c5a1e2a9933f4e7",
+      "md5": "21cdf9253c89f07ce14f7019774749d9",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T02:41:37.492Z",
+      "lastChanged": "2026-12-10T09:18:06.397Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/en/3285/": {
-      "md5": "e421e83cee8ea9b16e1defc945d02341",
+      "md5": "cc0929e73d28f84439e973968bc77abc",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T02:41:37.492Z",
+      "lastChanged": "2026-12-10T09:18:06.397Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/en/3412/": {
@@ -4534,10 +4528,10 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/1039/": {
-      "md5": "8387423d4be72877f805b72a03399997",
+      "md5": "79b3bc9d5bfa513d47ccae85667b2d99",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/1041/": {
       "md5": "05b6731d8145160d0881565f4da275ea",
@@ -9898,40 +9892,40 @@
       "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
     },
     "/news/zh/952/": {
-      "md5": "31bc3c9d421fe4b6f251b52c0374b826",
+      "md5": "d392514bcc93ebec8545752d74a63a17",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/964/": {
-      "md5": "def822fa6c7afbfae66aba71ff976232",
+      "md5": "9e0c23a8f014150abae4864ff6720842",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/965/": {
-      "md5": "e98007f678e8176a7fe3e542967315df",
+      "md5": "12bd6eff17d3ff5a1902d130f220ce67",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/966/": {
-      "md5": "f88bb43263fd3df0f586c50a89377684",
+      "md5": "b8f9d1e4845a565088f0666ddd911234",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/970/": {
-      "md5": "41448d8c67bc5b5597fee162c68b7a51",
+      "md5": "f89473df61b77d9929cc877194cd403e",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/975/": {
-      "md5": "7eae73d29b4905c690d63a34c97ae6bd",
+      "md5": "a588139f516a1b050038acc5908a4a10",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/news/zh/978/": {
       "md5": "12e082ff7f6a0337dd525d5965f91ec2",
@@ -10180,10 +10174,10 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/summit/summit2024/achievement-privacy/": {
-      "md5": "ace62b257ffadc34a8b4396e500569ac",
+      "md5": "438c9b4ec3b63fc0e59bf220ee2fb6eb",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/summit/summit2024/achievement/": {
       "md5": "ee7190a657fe78df268541a60824831c",
@@ -10198,10 +10192,10 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/summit/summit2025/legal/": {
-      "md5": "00c17c3b3b422adc3f21270822ee777f",
+      "md5": "7371e97f432ca937097fffe94c7e6981",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/summit/summit2025/privacy/": {
       "md5": "2f190320213a4080fb07f0cd9d3329cd",
@@ -10222,10 +10216,10 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/en/1077/": {
-      "md5": "0a814300f64cc0ecb5c7a64f4faf1045",
+      "md5": "e7c2a1a37efb8ede1eba7d344abce521",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/en/1386/": {
       "md5": "b1b4514e6a8b8b11e523b5a18a029617",
@@ -11056,21 +11050,21 @@
       "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
     },
     "/technology-blogs/en/3441/": {
-      "md5": "b5dec3ea02487b5beb2941c0b7622f5b",
+      "md5": "7ebd9a485a117685d7b459a8db9178ac",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/en/3442/": {
-      "md5": "8fe87e45ec3c1fa33e448d554a0eabc7",
+      "md5": "e709658b01dd24d2b0d53c6d3100c8ca",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/1040/": {
-      "md5": "107ba3272ce24acae7cee71c225d70fa",
+      "md5": "04a38fcefe4788b4d213c6cdfa9c2e44",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T02:41:37.492Z",
+      "lastChanged": "2026-12-10T09:18:06.397Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/1045/": {
@@ -13822,28 +13816,28 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/951/": {
-      "md5": "da6dc5d48da0a35a95e9b224f63fa05f",
+      "md5": "ca4fc5df84da9f5cf2228675f682b3c1",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/955/": {
-      "md5": "10566b2778c6018e851abdf2fd8a7f02",
+      "md5": "00be85c14560677ff55489a62f1e9501",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/957/": {
-      "md5": "6cf6ec07035b64219bb14770e50c42ea",
+      "md5": "4165dc542115d4185d5d3cd7354c7ae2",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/961/": {
-      "md5": "65c4fb01035fa174788d583ad481b02b",
+      "md5": "bb68e36008ca0579d5a0c68a7baf995b",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:04:41.099Z",
-      "commit": "c5ccf54bb4e6eb90f25c05c5d8f6a1c2b7c5f90a"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/technology-blogs/zh/971/": {
       "md5": "9f013e01b330e9bf7b7b5620c50e8326",
@@ -13882,10 +13876,10 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/": {
-      "md5": "3b427a528121297707c73a376d8a54f9",
+      "md5": "7587a4591787cf4d707229f338fce657",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/en/": {
       "md5": "7f51994de0f153c5c7a0c9aeffb97895",
@@ -13942,22 +13936,22 @@
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/en/3446/": {
-      "md5": "58367224b90e39e1b2fc9cd1f2beaee7",
+      "md5": "224901bd65a673708c69435c70084c8a",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/en/3602/": {
-      "md5": "c3d289134f069254d21a2aab34874275",
+      "md5": "821a84ceba2e522837af2c6e412b207f",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/en/3734/": {
-      "md5": "ca277a9bc4e5b13adf50ee2d95df026f",
+      "md5": "16ea845f85894b59dcc4c420ac5ecd85",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T09:10:17.366Z",
-      "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
+      "lastChanged": "2026-12-10T09:18:06.397Z",
+      "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/en/3817/": {
       "md5": "5153f3edfe6c7ebead4f0b9abe6fa90a",
@@ -13966,9 +13960,9 @@
       "commit": "af1f4718d863c103e8e8c8202fdd9d2d56897450"
     },
     "/version-updates/zh/1462/": {
-      "md5": "1736baaed9d0632ffc4dc8e5792aeb6a",
+      "md5": "0c0f073795496f601ad1b4189e92ca28",
       "firstSeen": "2026-12-10T02:41:37.492Z",
-      "lastChanged": "2026-12-10T02:41:37.492Z",
+      "lastChanged": "2026-12-10T09:18:06.397Z",
       "commit": "5cd68096c96e5ee7f4a34c3b76b20905c52660dc"
     },
     "/version-updates/zh/1721/": {
