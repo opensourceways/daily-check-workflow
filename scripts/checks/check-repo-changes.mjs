@@ -472,11 +472,25 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     console.log(`   首克隆完成（按存在最新提交处理）：tip ${short(rec.newHead)}`);
   } else {
     // 2) 轻量检测：远端 tip vs 本地 origin/<branch>
-    const b = cfgBranch || (() => {
+    const detectBranch = () => cfgBranch || (() => {
       const r = git(dest, ['symbolic-ref', '--quiet', '--short', 'HEAD']);
       return r.code === 0 ? r.out : '';
     })();
-    const remote = remoteTip(dest, b);
+    let b = detectBranch();
+    let remote = remoteTip(dest, b);
+    if (!remote.tip) {
+      // 探测失败常见于被检仓换源（config repo 已改、缓存 origin 仍指旧仓，分支在旧仓不存在）；
+      // 换源 set-url 本在同步步骤（检测之后）执行 → 先跑一次同步再重探测一次。
+      // try 包裹：分支真不存在时 prepare-repo 会非零退出，不重试同步则只回原错误
+      try {
+        console.log(`   ${b ? `origin/${b}` : '默认分支'} 探测失败，疑似 config repo 已换源而缓存 origin 未切，先同步换源再重探测`);
+        shSync([id], { inherit: true });
+        b = detectBranch();
+        remote = remoteTip(dest, b);
+      } catch (e) {
+        console.log(`   同步换源重试失败: ${e.message}`);
+      }
+    }
     if (!remote.tip) {
       rec.status = 'error';
       rec.error = `远端分支不存在或 ls-remote 失败: origin/${b || 'HEAD'}`;
