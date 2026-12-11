@@ -167,10 +167,10 @@
       "sitemapUrl": "https://www.openubmc.cn/sitemap.xml",
       "llmsUrl": "https://www.openubmc.cn/llms.txt",
       "branch": "main",
-      "distDir": "packages/website/dist",
+      "distDir": "packages/website/.output/public",
       "incrementalCheck": {
-        "buildCmd": "pnpm generate",
-        "installCmd": "pnpm install"
+        "buildCmd": "corepack pnpm@10.12.1 --filter website generate",
+        "installCmd": "corepack pnpm@10.12.1 install"
       },
       "linkScan": {
         "branch": "main",
@@ -249,7 +249,7 @@
       "llmsUrl": "https://hifloat.gccorg.com/llms.txt",
       "distDir": ".output/public",
       "incrementalCheck": {
-        "buildCmd": "pnpm generate",
+        "buildCmd": "pnpm merge && pnpm generate",
         "installCmd": "pnpm install"
       },
       "repoInfo": {
