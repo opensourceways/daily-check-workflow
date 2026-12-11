@@ -1,6 +1,6 @@
 name: Repo Changes Check
 
-# analyzeRepo 项目构建产物内容指纹增量检测：上游新提交检测（ls-remote，增量秒级）→ 本机构建
+# incrementalCheck 项目构建产物内容指纹增量检测：上游新提交检测（ls-remote，增量秒级）→ 本机构建
 # → dist 全部 HTML 内容指纹（正文+TDK+ld+json+a/img/heading 签名，worker 并发）→ 与
 # baselines/html-md5/<id>.json 比对出 added/changed/removed → 增量页单页检查（lib/page-checks）
 # → 问题台账（baselines/incremental-issues）滚动提单 [GEO Incremental TDK] / [GEO Incremental JSON-LD]。
@@ -14,7 +14,7 @@ on:
   workflow_dispatch:
     inputs:
       site:
-        description: "只分析指定项目 (projects.config.json 里的 id，留空则全部 analyzeRepo 项目)"
+        description: "只分析指定项目 (projects.config.json 里的 id，留空则全部 incrementalCheck 项目)"
         required: false
         default: ""
       force_build:
@@ -54,7 +54,9 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # node 22：openGauss 仓 intlify/vue-i18n 依赖要求 engines >=22.13（node 20 下
+          # pnpm 报 "9 packages want Node.js >=22.13.0"，vitepress build 有兼容风险）
+          node-version: 22
 
       - name: Ensure pnpm
         run: corepack enable || npm install -g pnpm

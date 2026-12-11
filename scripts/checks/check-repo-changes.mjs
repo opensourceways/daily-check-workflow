@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// check-repo-changes.mjs — analyzeRepo 项目「构建产物内容指纹」增量页面检测（现有维度增量检查的调度前置）
+// check-repo-changes.mjs — incrementalCheck 项目「构建产物内容指纹」增量页面检测（现有维度增量检查的调度前置）
 //
 // 每项目流程（缓存根 = prepare-repo.sh --print-dest-root，默认 /tmp/.cache/geo-bot/projects）：
 //   1) 未克隆 → prepare-repo.sh 首次 blobless clone（按存在最新提交处理）
@@ -14,6 +14,8 @@
 //      失败保持原 head、下次自动重试
 //   6) runPageChecks：对 added+changed 增量页读 dist HTML，跑现有维度口径的单页投影检查
 //      （lib/page-checks.mjs：tdk 缺失/jsonld 单页/a-tag/image-alt/structure；--checks 选维、--max-checks 上限）
+//      + 跨页判重（lib/tdk-dup.mjs 与全量 TDK 维度同源：非空值分组、canonical 豁免、tdkWhitelist 剔除；
+//      title/description 重复=error 入台账，keywords=warn；增量页仅携带自己命中的重复组）
 //
 // 与旧版（deps 图反查）的差异：不再解析 .geo dump / git log 改动文件——构建产物即真值，
 // 框架无关（vitepress/nuxt 同路径），无 v8 格式与构建端 node 版本耦合，也不依赖站方 dump 插件质量。
@@ -30,6 +32,7 @@ import { writeStats, now } from '../lib/report.mjs';
 import { loadProjects, findProject } from '../lib/config.mjs';
 import { hashDist } from '../lib/page-hash.mjs';
 import { checkPageHtml, PAGE_CHECK_DIMS } from '../lib/page-checks.mjs';
+import { buildTdkWhitelistMatchers, buildFieldMaps, splitDuplicateGroups, TDK_FIELDS, DUP_ISSUE_FIELDS } from '../lib/tdk-dup.mjs';
 import { parseOwnerRepo, findIssuesByTitlePrefix, reconcileIssue, closeIssueCommentBody, hasToken } from '../lib/atomgit.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -70,7 +73,7 @@ for (const a of process.argv.slice(2)) {
 const short = (h) => (h ? h.slice(0, 10) : '—');
 const dimsDesc = () => opts.checks.join('/');
 const modeDesc = [
-  opts.site ? `--site=${opts.site}` : 'analyzeRepo 全部项目',
+  opts.site ? `--site=${opts.site}` : 'incrementalCheck 全部项目',
   opts.noBuild && '--no-build',
   opts.forceBuild && '--force-build',
   opts.skipBuild && '--skip-build',
@@ -176,6 +179,7 @@ function saveBaseline(id, base) {
 // ── 问题台账：baselines/incremental-issues/<id>.json（进 git，issue 滚动更新的依据）──
 // 结构 { version, updatedAt, dims: { tdk: { [route]: { details[], since, commit } }, jsonld: {...} } }
 // 入/销账规则：增量页本轮 error → 记账（保留原 since，刷新 commit）；本轮复检无 error → 销账；
+// removed 页（产物中已消失）→ 销账（页面本体已移除，问题不复存在；路由若回归再按增量重检入账）；
 // 页不可读/未进增量集 → 不动（无法判定，防误销）。台账非空=有 issue；清空=可 /close。
 
 function ledgerFile(id) {
@@ -204,7 +208,7 @@ function saveLedger(id, ledger) {
   writeFileSync(ledgerFile(id), `${JSON.stringify(ledger, null, 2)}\n`, 'utf8');
 }
 
-function applyLedgerUpdate(ledger, pc, commit) {
+function applyLedgerUpdate(ledger, pc, commit, removedRoutes) {
   let dirty = false;
   const ts = now();
   for (const p of pc.pages) {
@@ -219,6 +223,15 @@ function applyLedgerUpdate(ledger, pc, commit) {
         }
       } else if (old) {
         delete ledger.dims[dim][p.route];
+        dirty = true;
+      }
+    }
+  }
+  // removed 页销账：产物中已无此路由，问题随页面本体消失，直接清账（下轮若回归且仍 error 会重新入账）
+  for (const route of removedRoutes || []) {
+    for (const dim of SUBMIT_DIMS) {
+      if (ledger.dims[dim][route]) {
+        delete ledger.dims[dim][route];
         dirty = true;
       }
     }
@@ -260,7 +273,7 @@ function issueBodyFor(dim, project, ledger) {
   lines.push('');
   lines.push('## 处理说明');
   lines.push(dim === 'tdk'
-    ? '- 为上述页面补齐 `<title>` 与 `<meta name="description">`（构建产物口径，源码侧即模板/page meta 配置）'
+    ? '- 缺失类问题：为上述页面补齐 `<title>` 与 `<meta name="description">`；跨页重复类问题：使重复的 title/description 恢复页面间互异（构建产物口径，源码侧即模板/page meta 配置）'
     : '- 修复上述页面 JSON-LD 的语法错误 / `@context` 异常（硬性项口径与 [GEO JSON-LD] 维度一致）');
   lines.push('- 告警级明细（Google 必填属性、重复块、链接文案/alt/结构类）不计入本台账，见当日汇总报告：[report.md](' + reportUrlFor('report.md') + ')');
   lines.push('- issue 未关闭期间同台账内容有更新会直接刷新本单正文；误报请评论说明后关闭');
@@ -269,12 +282,14 @@ function issueBodyFor(dim, project, ledger) {
 
 async function submitLedgerIssues(project, id, rec) {
   const ledger = loadLedger(id);
-  const dirty = applyLedgerUpdate(ledger, rec.pageChecks, rec.newHead);
+  const dirty = applyLedgerUpdate(ledger, rec.pageChecks, rec.newHead, (rec.removed || []).map((x) => x.route));
   if (dirty) saveLedger(id, ledger);
   rec.ledgerCounts = Object.fromEntries(SUBMIT_DIMS.map((d) => [d, Object.keys(ledger.dims[d]).length]));
   const target = parseOwnerRepo(project.repo);
-  // verifiedClean：本轮构建+指纹+单页检查正常完成（analyzed）才允许得出"台账已清空→可关"的结论
-  const verifiedClean = rec.status === 'analyzed';
+  // verifiedClean：本函数仅在「构建+指纹+单页检查全部成功执行到步骤 7」路径被调用（任一步失败都已提前 return，
+  // 且 --skip-build/--no-build 走不到这里），故本轮得出"台账空=无问题"结论是可靠的。
+  // ⚠️ 不可写 rec.status === 'analyzed'——status 在 analyzeProject 末尾才置，早于此调用（历史 bug，R3 实测暴露）。
+  const verifiedClean = true;
   rec.issueActions = {};
   for (const dim of SUBMIT_DIMS) {
     const logPrefix = `[incremental:${dim}] ${id}`;
@@ -361,9 +376,43 @@ function printList(label, items, pick) {
   if (items.length > 6) console.log(`     … 其余 ${items.length - 6} 个见 stats json`);
 }
 
+// ── 跨页判重（全量产物分组，口径与 [GEO TDK Duplicate] 同源，实现收敛在 lib/tdk-dup.mjs）──
+// 增量页只"携带"自己命中的重复组：title/description 重复=error（入台账提单），keywords=warn；
+// canonical 豁免组与项目 tdkWhitelist 命中页按原口径剔除。分组基于 dist 全部页面（判重是整体语义）。
+function buildDupIndex(project, hashed) {
+  const matchers = buildTdkWhitelistMatchers(project.tdkWhitelist || []);
+  const pages = [];
+  for (const [route, p] of hashed.pages) {
+    if (matchers.some((m) => m.match(route))) continue;
+    pages.push({ route, title: p.title, description: p.description, keywords: p.keywords, canonical: p.canonical });
+  }
+  const maps = buildFieldMaps(pages);
+  const map = new Map(); // route -> issues[]
+  let groups = 0;
+  let exempted = 0;
+  for (const field of TDK_FIELDS) {
+    const split = splitDuplicateGroups(maps.get(field));
+    exempted += split.exempted.length;
+    const level = DUP_ISSUE_FIELDS.includes(field) ? 'error' : 'warn';
+    for (const [value, members] of split.duplicates) {
+      groups++;
+      const brief = value.length > 60 ? `${value.slice(0, 60)}…` : value;
+      for (const m of members) {
+        const others = members.filter((x) => x.route !== m.route).map((x) => x.route);
+        const list = others.slice(0, 3).join('、') + (others.length > 3 ? ` 等 ${others.length} 页` : '');
+        const arr = map.get(m.route) || [];
+        arr.push({ dim: 'tdk', level, detail: `${field} 跨页重复（与 ${list}）："${cell(brief)}"` });
+        map.set(m.route, arr);
+      }
+    }
+  }
+  return { map, groups, exempted, excluded: hashed.pages.size - pages.length };
+}
+
 // ── 增量页单页检查（现有维度口径的单页投影，判定收敛在 lib/page-checks.mjs）──
 // 输入 = 基线比对出的 added+changed 页面（removed 无产物页，仅计数供核对）；读本地 dist HTML。
-async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
+// dupIndex（buildDupIndex.map）命中的重复组问题一并并入（dims 含 tdk 时）。
+async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks, dupIndex) {
   const targets = [
     ...cmp.added.map((a) => ({ ...a, kind: 'added' })),
     ...cmp.changed.map((c) => ({ ...c, kind: 'changed' })),
@@ -372,6 +421,7 @@ async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
   const pages = [];
   let errorPages = 0;
   let warnPages = 0;
+  let dupHits = 0;
   for (const t of truncated ? targets.slice(0, maxChecks) : targets) {
     const file = t.file ?? hashed.pages.get(t.route)?.file;
     let html;
@@ -381,7 +431,12 @@ async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
       pages.push({ route: t.route, kind: t.kind, error: 'dist 文件不可读' });
       continue;
     }
-    const { issues, metrics } = checkPageHtml(html, t.route, dims);
+    const { issues: base, metrics } = checkPageHtml(html, t.route, dims);
+    const issues = [...base];
+    if (dims.includes('tdk') && dupIndex?.has(t.route)) {
+      issues.push(...dupIndex.get(t.route));
+      dupHits++;
+    }
     if (issues.some((i) => i.level === 'error')) errorPages++;
     else if (issues.length) warnPages++;
     const page = { route: t.route, kind: t.kind, file, issueCount: issues.length };
@@ -397,6 +452,7 @@ async function runPageChecks(project, distDir, cmp, hashed, dims, maxChecks) {
     skippedByCap: truncated ? targets.length - maxChecks : 0,
     errorPages,
     warnPages,
+    dupHits,
     cleanPages: pages.length - errorPages - warnPages,
     removedCount: cmp.removed.length,
     pages,
@@ -409,13 +465,13 @@ async function analyzeProject(planRow, destRoot, state, projects) {
   const [id, url, cfgBranch] = planRow;
   const dest = resolve(destRoot, id);
   const project = findProject(projects, id) || { id };
-  const ar = typeof project.analyzeRepo === 'object' && project.analyzeRepo ? project.analyzeRepo : {};
+  const ar = typeof project.incrementalCheck === 'object' && project.incrementalCheck ? project.incrementalCheck : {};
   const rec = {
     id, dest, branch: cfgBranch || '', firstClone: false, hasNew: null, pendingRetry: false,
     oldHead: state[id]?.head || null, newHead: null,
     distFiles: null, hashMs: null, hashWorkers: null, noMain: null, dupRoutes: null,
     added: null, changed: null, removed: null, sameCount: null, baselineInit: false,
-    pageChecks: null, buildMs: null, status: '', error: null,
+    pageChecks: null, dupGroups: null, dupExempted: null, dupWhitelistExcluded: null, buildMs: null, status: '', error: null,
   };
   const prevHead = rec.oldHead || null;
 
@@ -428,11 +484,25 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     console.log(`   首克隆完成（按存在最新提交处理）：tip ${short(rec.newHead)}`);
   } else {
     // 2) 轻量检测：远端 tip vs 本地 origin/<branch>
-    const b = cfgBranch || (() => {
+    const detectBranch = () => cfgBranch || (() => {
       const r = git(dest, ['symbolic-ref', '--quiet', '--short', 'HEAD']);
       return r.code === 0 ? r.out : '';
     })();
-    const remote = remoteTip(dest, b);
+    let b = detectBranch();
+    let remote = remoteTip(dest, b);
+    if (!remote.tip) {
+      // 探测失败常见于被检仓换源（config repo 已改、缓存 origin 仍指旧仓，分支在旧仓不存在）；
+      // 换源 set-url 本在同步步骤（检测之后）执行 → 先跑一次同步再重探测一次。
+      // try 包裹：分支真不存在时 prepare-repo 会非零退出，不重试同步则只回原错误
+      try {
+        console.log(`   ${b ? `origin/${b}` : '默认分支'} 探测失败，疑似 config repo 已换源而缓存 origin 未切，先同步换源再重探测`);
+        shSync([id], { inherit: true });
+        b = detectBranch();
+        remote = remoteTip(dest, b);
+      } catch (e) {
+        console.log(`   同步换源重试失败: ${e.message}`);
+      }
+    }
     if (!remote.tip) {
       rec.status = 'error';
       rec.error = `远端分支不存在或 ls-remote 失败: origin/${b || 'HEAD'}`;
@@ -469,7 +539,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     const buildCmd = ar.buildCmd;
     if (!buildCmd) {
       rec.status = 'error';
-      rec.error = '未配置 analyzeRepo.buildCmd（openGauss 仓自带 build 含 git fetch --unshallow 不可用，需与站方确认后写入 projects.config.json）';
+      rec.error = '未配置 incrementalCheck.buildCmd（openGauss 仓自带 build 含 git fetch --unshallow 不可用，需与站方确认后写入 projects.config.json）';
       console.log(`   !! ${rec.error}`);
       return rec;
     }
@@ -477,20 +547,35 @@ async function analyzeProject(planRow, destRoot, state, projects) {
       (existsSync(resolve(dest, 'pnpm-lock.yaml')) ? 'pnpm install'
         : existsSync(resolve(dest, 'yarn.lock')) ? 'yarn install'
           : existsSync(resolve(dest, 'package-lock.json')) ? 'npm ci' : 'npm install');
-    const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1' };
-    const runCmd = (cmd) => spawnSync(cmd, { cwd: dest, shell: true, stdio: 'inherit', env: buildEnv }).status;
+    // PATH 注入项目 node_modules/.bin：buildCmd 可能直接调裸 bin（如 vitepress build app），
+    // 不经 pnpm run/exec 时 shell 里没有项目本地 bin 目录（runner 实测 /bin/sh: vitepress: not found）
+    // COREPACK_ENABLE_DOWNLOAD_PROMPT=0：installCmd 经 corepack 跑非缓存版本 pnpm 时，CI 非交互
+    //   环境会卡在首下载确认（stderr 关闭 → 直接失败），置 0 允许静默下载；
+    // COREPACK_NPM_REGISTRY 指 npmmirror：portal-x86 直连 registry.npmjs.org 拉 tarball 不稳定（实测 ECONNRESET）
+    const buildEnv = { ...process.env, GIT_LFS_SKIP_SMUDGE: '1', COREPACK_ENABLE_DOWNLOAD_PROMPT: '0', COREPACK_NPM_REGISTRY: 'https://registry.npmmirror.com', PATH: `${resolve(dest, 'node_modules', '.bin')}:${process.env.PATH}` };
+    // stdio: stdout 透传（Action 日志可查进度），stderr 收集不回显——站点构建的 engines 警告/
+    // sass deprecated 等噪声量大（runlog 实测），失败判定看 exit code，错误尾部由本脚本转述
+    const runCmd = (cmd) => {
+      const r = spawnSync(cmd, { cwd: dest, shell: true, stdio: ['ignore', 'inherit', 'pipe'], env: buildEnv });
+      const tail = (r.stderr?.toString() ?? '').trim().split('\n').filter(Boolean).slice(-15).map((l) => `   | ${l}`).join('\n');
+      return { status: r.status, tail };
+    };
 
     const t0 = Date.now();
-    if (runCmd(installCmd) !== 0) {
+    const install = runCmd(installCmd);
+    if (install.status !== 0) {
       rec.status = 'error';
       rec.error = `install 失败: ${installCmd}（head 未推进，下次自动重试）`;
       console.log(`   !! ${rec.error}`);
+      if (install.tail) console.log(`   stderr 尾部：\n${install.tail}`);
       return rec;
     }
-    if (runCmd(buildCmd) !== 0) {
+    const build = runCmd(buildCmd);
+    if (build.status !== 0) {
       rec.status = 'error';
       rec.error = `构建失败: ${buildCmd}（head 未推进，下次自动重试）`;
       console.log(`   !! ${rec.error}`);
+      if (build.tail) console.log(`   stderr 尾部：\n${build.tail}`);
       return rec;
     }
     rec.buildMs = Date.now() - t0;
@@ -506,7 +591,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     console.log(`   !! ${rec.error}`);
     return rec;
   }
-  const hashed = await hashDist(distDir, { conc: opts.conc });
+  const hashed = await hashDist(distDir, { conc: opts.conc, domain: project.domain || '' });
   rec.distFiles = hashed.files;
   rec.hashMs = hashed.ms;
   rec.hashWorkers = hashed.workers;
@@ -545,11 +630,18 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     if (cmp.added.length || cmp.changed.length || cmp.removed.length) {
       saveBaseline(id, buildBaseline(base.pages, hashed.pages, cmp, rec.newHead));
     }
-    // 6) 增量页单页检查（added+changed；removed 仅计数供核对）
+    // 6) 增量页单页检查（added+changed；removed 仅计数供核对）；跨页判重基于全量产物分组
     if (opts.checks.length && (cmp.added.length || cmp.changed.length)) {
-      rec.pageChecks = await runPageChecks(project, distDir, cmp, hashed, opts.checks, opts.maxChecks);
+      const dupIndex = opts.checks.includes('tdk') ? buildDupIndex(project, hashed) : null;
+      if (dupIndex) {
+        rec.dupGroups = dupIndex.groups;
+        rec.dupExempted = dupIndex.exempted;
+        rec.dupWhitelistExcluded = dupIndex.excluded;
+      }
+      rec.pageChecks = await runPageChecks(project, distDir, cmp, hashed, opts.checks, opts.maxChecks, dupIndex?.map);
       const pc = rec.pageChecks;
       console.log(`   页级检查：${pc.checked} 页（${dimsDesc()}）· 错误 ${pc.errorPages} · 告警 ${pc.warnPages} · 干净 ${pc.cleanPages}${pc.skippedByCap ? ` · 超上限未检 ${pc.skippedByCap}` : ''}${pc.removedCount ? ` · 另有移除页 ${pc.removedCount}（无产物，供死链/重定向核对）` : ''}`);
+      if (dupIndex) console.log(`   跨页判重：全量分组重复组 ${dupIndex.groups}（canonical 豁免 ${dupIndex.exempted}，白名单剔除 ${dupIndex.excluded}）· 增量页命中 ${pc.dupHits}`);
       const problemPages = pc.pages.filter((p) => p.issues?.length);
       for (const p of problemPages.slice(0, 8)) {
         const errs = p.issues.filter((i) => i.level === 'error');
@@ -572,7 +664,7 @@ console.log(`GEO 构建产物内容指纹增量检测 | ${now()} | ${modeDesc}`)
 const destRoot = shSync(['--print-dest-root']).trim();
 const planLines = shSync(opts.site ? ['--print-plan', opts.site] : ['--print-plan']).trim().split('\n').filter(Boolean);
 if (!planLines.length) {
-  console.log('无可分析项目（analyzeRepo 未配置？）');
+  console.log('无可分析项目（incrementalCheck 未配置？）');
   process.exit(0);
 }
 const projects = await loadProjects();

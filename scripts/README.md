@@ -28,7 +28,7 @@ node scripts/checks/check-sitemap.mjs --site=openEuler-portal  # 检查单个项
 | check-image-alt.mjs | 图片 alt 语义 | scripts/stats/image-alt-stats.json |
 | semantic-spec-check.mjs | HTML 语义化规范抽查（以 measures/10「检查细节」为核心 + 06/07/08 附加项；`--submit-issues` 支持提单，前缀 `[GEO HTML Semantic]`，brief/full 双报告） | scheduled-reports/semantic/`<date>`/ + scripts/stats/semantic-spec-stats.json |
 | check-links.mjs | 失效链接（死链）检测：clone 各项目 AtomGit 镜像源码仓（浅克隆）→ 扫描源码文件提取 URL → 唯一去重后 HEAD/GET 并发探测；`--submit-issues` 支持提单，前缀 `[GEO Link Check]`，brief/full 双报告（记录全部失效状态；提单口径仅 `links.issueStatuses`，默认仅 404） | scheduled-reports/links/`<date>`/ + scripts/stats/link-stats.json |
-| check-repo-changes.mjs | **构建产物内容指纹增量检测**（analyzeRepo 项目，见「构建产物内容指纹增量检测」节）：上游 tip 检测（ls-remote，增量秒级）→ 有新提交即本机构建 → dist 全部 HTML 的 `<main>` 文本 MD5（worker_threads 并发）→ 与 `baselines/html-md5` 基线比对 → added/changed/removed 增量页面；本轮不提单 | baselines/html-md5/`<id>`.json（进 git，Action 回写）+ scripts/stats/repo-changes-stats.json + scripts/stats/repo-changes-state.json |
+| check-repo-changes.mjs | **构建产物内容指纹增量检测**（incrementalCheck 项目，见「构建产物内容指纹增量检测」节）：上游 tip 检测（ls-remote，增量秒级）→ 有新提交即本机构建 → dist 全部 HTML 的 `<main>` 文本 MD5（worker_threads 并发）→ 与 `baselines/html-md5` 基线比对 → added/changed/removed 增量页面；本轮不提单 | baselines/html-md5/`<id>`.json（进 git，Action 回写）+ scripts/stats/repo-changes-stats.json + scripts/stats/repo-changes-state.json |
 | fetch-prs.mjs | 各仓库 issue/PR 汇总 | scripts/stats/pr-summary.json |
 | collect-issues-dashboard.mjs | GEO issue 看板采集：拉取各项目 AtomGit 仓库未关闭 `[GEO *]` issue 及关联 PR 状态，全量重生成看板（已关闭/移除的 issue 自动从记录去掉）；由 issues-dashboard.yml 每日执行；`--site=ID` 单项目模式保留其余分区 | dashboard/issues-dashboard.md + scripts/stats/issues-dashboard.json |
 | collect-developer-issues.mjs | **开发者 issue 闭环看板采集**（与 GEO 看板相互独立，面向全部 issue）：按 scripts/config/services.json 的服务/责任人清单拉取统计窗口内创建的全部 issue（github.com 仓库走 GitHub API，gitcode/gitee/atomgit 仓库走 AtomGit 同名镜像），计算闭环率 / 首次响应 / 闭环时长三项 SLA 并按责任人聚合全量重生成看板；由 developer-issues-dashboard.yml 定时执行（默认每 12 小时）；`--since=YYYY-MM-DD` / `--developer=姓名` / `--service=id` 过滤 | dashboard/developer-issues-dashboard.md + scripts/stats/developer-issues.json |
@@ -52,7 +52,7 @@ node scripts/checks/check-sitemap.mjs --site=openEuler-portal  # 检查单个项
     │   ├── github.mjs   # GitHub REST API（issue 列表/评论，开发者 issue 闭环看板用）
     │   ├── atomgit.mjs  # AtomGit API v5 + 提单流程公共实现（查重 precheckExistingIssues——默认命中即整项跳过，可选 scanOnExisting 改为"仍扫描归档、仅拦写回"；新建/更新/评论 /close 写回 reconcileIssue，供 --submit-issues/--force 模式）
     │   ├── link-scan.mjs # 死链检测支撑库：clone 源码仓（AtomGit 镜像，浅克隆+重试）→ 源码 URL 提取/清洗/变量过滤 → HEAD/GET 并发探测（check-links 用）
-    │   ├── prepare-repo.sh # 项目源码仓本机同步（analyzeRepo 项目本机构建分析的前置，见「项目源码仓本机同步」节）
+    │   ├── prepare-repo.sh # 项目源码仓本机同步（incrementalCheck 项目本机构建分析的前置，见「项目源码仓本机同步」节）
     │   └── report.mjs   # 统计输出
     ├── checks/          # 检查脚本
     ├── pr-gate-checks/  # PR 门禁静态文件检查（自包含，可复制到待检项目根运行）
@@ -101,10 +101,10 @@ manual-review/       # 人工核查记录与复盘（issues/ 下为接入自动�
 
 ## 项目源码仓本机同步（scripts/lib/prepare-repo.sh）
 
-供需要**在本机构建项目并分析构建结果**的维度使用（`analyzeRepo` 项目，如 openGauss-portal）：把项目源码仓持久缓存到 `/tmp/.cache/geo-bot/projects/<项目id>/`（可用环境变量 `DAILY_CHECK_REPOS` 覆盖根目录）。
+供需要**在本机构建项目并分析构建结果**的维度使用（`incrementalCheck` 项目，如 openGauss-portal）：把项目源码仓持久缓存到 `/tmp/.cache/geo-bot/projects/<项目id>/`（可用环境变量 `DAILY_CHECK_REPOS` 覆盖根目录）。
 
 ```bash
-bash scripts/lib/prepare-repo.sh                  # 同步全部 analyzeRepo 项目（默认）
+bash scripts/lib/prepare-repo.sh                  # 同步全部 incrementalCheck 项目（默认）
 bash scripts/lib/prepare-repo.sh openGauss-portal # 指定项目（可多个，id 大小写不敏感）
 bash scripts/lib/prepare-repo.sh --all            # 全部已登记项目
 bash scripts/lib/prepare-repo.sh --print-plan     # 只打印计划不执行：id<TAB>镜像URL<TAB>branch（供脚本机器调用；--print-dest-root 打印缓存根）
@@ -117,10 +117,10 @@ bash scripts/lib/prepare-repo.sh --print-plan     # 只打印计划不执行：i
 
 ## 构建产物内容指纹增量检测（check-repo-changes.mjs）
 
-`analyzeRepo` 项目的**变更驱动增量检查调度**：上游一有新提交即构建，对构建产物每个 HTML 取 `<main>` 纯文本 MD5 指纹，与上一次构建的指纹基线比对，得出 **added / changed / removed** 增量页面集合——后续只对这批页面跑现有维度的页面级检查（对象是本机构建产物，与线上部署时序解耦）。2026-12-03 重构：弃用旧版"git 改动文件 × `.geo` dump deps 图反查"——产物即真值（文件改动未必改变渲染结果、deps 漏报直接变成不可见），且框架无关、无 v8 格式与构建端 node 版本耦合、不依赖站方 dump 插件质量。
+`incrementalCheck` 项目的**变更驱动增量检查调度**：上游一有新提交即构建，对构建产物每个 HTML 取 `<main>` 纯文本 MD5 指纹，与上一次构建的指纹基线比对，得出 **added / changed / removed** 增量页面集合——后续只对这批页面跑现有维度的页面级检查（对象是本机构建产物，与线上部署时序解耦）。2026-12-03 重构：弃用旧版"git 改动文件 × `.geo` dump deps 图反查"——产物即真值（文件改动未必改变渲染结果、deps 漏报直接变成不可见），且框架无关、无 v8 格式与构建端 node 版本耦合、不依赖站方 dump 插件质量。
 
 ```bash
-node scripts/checks/check-repo-changes.mjs                 # 全部 analyzeRepo 项目
+node scripts/checks/check-repo-changes.mjs                 # 全部 incrementalCheck 项目
 node scripts/checks/check-repo-changes.mjs --site=HiFloat  # 单项目
 node scripts/checks/check-repo-changes.mjs --no-build      # 只同步+新提交检测（不构建、不推进 head）
 node scripts/checks/check-repo-changes.mjs --force-build   # 无新提交也构建重算（调试/重建基线）
@@ -131,13 +131,14 @@ node scripts/checks/check-repo-changes.mjs --submit-issues [--dry-run]  # 按台
 ```
 
 - **检测**（轻量，AtomGit 实测）：`ls-remote` 远端 tip vs `refs/remotes/origin/<branch>`，一致且与 state.head 齐平 → `no-change` 零成本结束（不触碰工作区）；不一致 → 构建。未克隆过 → 首克隆后按「存在最新提交」处理。
-- **构建**：工作区对齐复用 prepare-repo.sh（fetch+checkout，未提交改动全部丢弃）→ `installCmd`（缺省按 lockfile 推断）→ `buildCmd`（openGauss 现配 `vitepress build app`，Nuxt 现配 `pnpm generate`；⚠️ openGauss 自带 build 含 `git fetch --unshallow`，blobless 完整仓上 exit 128 必须绕开，最终口径待与站方核对）。
+- **构建**：工作区对齐复用 prepare-repo.sh（fetch+checkout，未提交改动全部丢弃；config repo 与缓存 origin 不一致时自动 set-url 换源，2026-12-10 加）→ `installCmd`（缺省按 lockfile 推断；CI 环境下 pnpm install 默认 `--frozen-lockfile`，lockfile 与生效 overrides/settings 不一致会**秒失败**且与 node_modules 是否已装无关——如 MindSpore 仓 overrides 迁移到 pnpm-workspace.yaml 不完整，pnpm 12 忽略 package.json `pnpm` 字段而 lockfile 记 5 条，故现配 `corepack pnpm@10.12.1 install` 钉到读 package.json overrides 的大版本；`buildCmd` 同钉该版本——pnpm 12 在 run 脚本前也做 deps/lockfile 同步校验，裸 `pnpm --filter ... generate` 同样被拦）→ `buildCmd`（openGauss 现配 `vitepress build app`，Nuxt 现配 `pnpm generate`；⚠️ openGauss 自带 build 含 `git fetch --unshallow`，blobless 完整仓上 exit 128 必须绕开，最终口径待与站方核对）。
 - **指纹**：`lib/page-hash.mjs` 遍历 distDir 全部 HTML → MD5 payload = **检查维度输入面的全集**（`lib/html.mjs`）：main 正文文本（无 main 全文兜底并计 `noMain`）+ title/description/keywords 值 + ld+json 块原文 + a 标签签名（href/rel/target/文案）+ img 签名（src/alt）+ h1-h6 计数，实体不解码（同模板写法跨构建恒定）。⚠️ 扩展契约：**新增单页检查维度必须同步扩 payload**，否则该维度变更对增量集不可见（title 移除、加无 alt 图、多 h1 均属"正文文本不变但检查结果变"，已实测三类注入全命中）；整页 HTML 不入 payload（chunk 哈希名等构建噪声会全页假差异）。**worker_threads 轮转分片并发**（`--conc` 默认 4，页面数 ≤240 或 conc=1 自动内联）。路由 key = 产物相对路径 `index.html` 归一（`/zh/foo/`，对齐 sitemap URL）；`foo.html` 与 `foo/index.html` 并存计 `dupRoutes` 供核对。实测 openGauss 1346 页 4 worker ~380ms、复跑 ~140-200ms，同 dist 零假差异。
 - **基线**：`baselines/html-md5/<项目id>.json` **进 git**（与 dashboard 产物同范式：脚本生成、Action commit 回写、勿手改）；每页记 `{md5, firstSeen, lastChanged, commit}`，pages 按路由排序保证 diff 稳定；removed 页面从基线剔除（历史靠 git log 追溯）。首轮无基线 → `baseline-init` 全量落盘、不计增量清单（避免全页 added 噪声）。runner /tmp 缓存被清只影响重建成本，不影响基线正确性（构建确定性）。
 - **状态与重试**：`scripts/stats/repo-changes-state.json` 记各项目 `head`，**构建+指纹+基线写回全部成功才推进**；任一步失败 head 不动 → 下次自动按「有提交待处理」重试；`--no-build`/`--skip-build` 不推进 head。
-- **增量页单页检查（已接）**：`runPageChecks` 对 added+changed 页读 dist HTML，跑 `lib/page-checks.mjs` 的现有维度口径单页投影——tdk 逐页缺失（title/description 缺=error、keywords=warn，对齐 check-tdk-jsonld 缺失判定）、jsonld 单页（语法/@context=error，无块/重复块/Google 必填/结构推荐=warn，复用 `createJsonLdAnalyzer` 单页实例）、a-tag / image-alt / structure（告警级，`BAD_LINK_TEXT`/`BAD_ALT` 清单收敛在 page-checks.mjs，check-a-tag / check-image-alt 轻量脚本反向引用）；`--checks=` 选维（传空关闭）、`--max-checks=` 增量页上限（默认 500，截断计数入 stats）。UBMC 实测：修复动作、三类注入（删 title/无 alt 图/多 h1）与站点固有 jsonld 问题均正确触发并与线上 issue 看板既有维度口径一致。removed 集合仅计数输出（无产物页），供死链/重定向核对。
-- **提单（已定口径，`--submit-issues`）**：双前缀 `[GEO Incremental TDK]` / `[GEO Incremental JSON-LD]`（**查重键，不可再变更**），每项目每维度最多挂 1 个 open issue。机制为**问题台账 + 滚动更新**（区别于其他维度"有 open 即跳过扫描"）：台账 `baselines/incremental-issues/<id>.json` 进 git，增量页 error 入/销账（页复检干净即销账；dist 不可读页不动）；`reconcileIssue` 按台账状态新建（created）/ 就地更新正文（updated，全量台账视图）/ 台账清空评论 `/close`（verifiedClean=本轮构建+检查正常完成）；`--dry-run` 只打印；同前缀多个 open 只更新第一个（reconcileIssue 内置）。触发口径=error 级（对齐原维度：tdk 缺失、jsonld 语法/@context；Google 必填等告警与 a-tag/image-alt/structure 类**只入 stats 与汇总报告，不入台账不提单**——原轻量维度从不提单）。提单模式下当日汇总 `scheduled-reports/incremental/<date>/report.md` 由 Action 回写（单一版例外：正文直接嵌台账明细，同 robots 维度）。
-- **本轮边界（下轮实现）**：不适用增量语义的检查仍归原维度全量扫描（TDK 跨页判重、sitemap/robots/llms 站点级维度）。
+- **增量页单页检查（已接）**：`runPageChecks` 对 added+changed 页读 dist HTML，跑 `lib/page-checks.mjs` 的现有维度口径单页投影——tdk 逐页缺失（title/description 缺=error、keywords=warn，对齐 check-tdk-jsonld 缺失判定）、jsonld 单页（语法/@context=error，无块/重复块/Google 必填/结构推荐=warn，复用 `createJsonLdAnalyzer` 单页实例）、a-tag / image-alt / structure（告警级，`BAD_LINK_TEXT`/`BAD_ALT` 清单收敛在 page-checks.mjs，check-a-tag / check-image-alt 轻量脚本反向引用）；`--checks=` 选维（传空关闭）、`--max-checks=` 增量页上限（默认 500，截断计数入 stats）。removed 集合仅计数输出（无产物页），供死链/重定向核对。
+- **TDK 跨页判重（已接）**：判重分组基于**全量 dist 产物**（指纹阶段已顺带提取 title/description/keywords/canonical，零额外读取），实现收敛在 `lib/tdk-dup.mjs`——与 `[GEO TDK Duplicate]` 全量维度同一份代码（非空值分组、组内统一 canonical 豁免、项目 `tdkWhitelist` 命中页剔除）；title/description 重复=**error 入台账提单**、keywords=warn。增量页只携带自己命中的重复组（存量重复归全量维度），修复后下轮该页复检无重复即销账。UBMC 实测：16+1 组重复中仅新注入的 `/zh/brand/` 入台账，还原后自动销账。
+- **提单（已定口径，`--submit-issues`）**：双前缀 `[GEO Incremental TDK]` / `[GEO Incremental JSON-LD]`（**查重键，不可再变更**），每项目每维度最多挂 1 个 open issue。机制为**问题台账 + 滚动更新**（区别于其他维度"有 open 即跳过扫描"）：台账 `baselines/incremental-issues/<id>.json` 进 git，增量页 error（tdk 缺失/跨页重复、jsonld 语法/@context）入/销账（页复检干净即销账；**removed 页（产物中消失）直接销账**——页面本体已移除即问题不复存在，路由回归仍 error 会重新入账；dist 不可读页不动）；`reconcileIssue` 按台账状态新建（created）/ 就地更新正文（updated，全量台账视图）/ 台账清空评论 `/close`（verifiedClean=本轮构建+检查正常完成才允许得出可关结论；提单调用点即成功路径，勿改回依赖 `rec.status`——历史 bug，2026-12-10 fork 真验暴露）；`--dry-run` 只打印；同前缀多个 open 只更新第一个（reconcileIssue 内置）。告警级（Google 必填、keywords 重复、a-tag/image-alt/structure 类）**只入 stats 与汇总报告，不入台账不提单**。提单模式下当日汇总 `scheduled-reports/incremental/<date>/report.md` 由 Action 回写（单一版例外：正文直接嵌台账明细，同 robots 维度）。
+- **本轮边界（下轮实现）**：不适用增量语义的检查仍归原维度全量扫描（sitemap/robots/llms 站点级维度）。
 - 定时：`.github/workflows/repo-changes-check.yml`（每日 07:00 UTC，**self-hosted `portal-x86`**——持久缓存与构建成本所决定，是首个用 self-hosted 的维度；`permissions: contents: write` 回写 baselines；dispatch 输入 `site`/`force_build`/`no_build`）。不进 run-all。
 
 开发者 issue 闭环看板另有三份配置（均在 `config/` 下）：

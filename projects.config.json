@@ -16,6 +16,11 @@
         "^/(?:zh|en)/sig/[^/]+$",
         "^/(?:zh|en)/(?:blog|news)/(?:[^/]+/)*[^/]*$"
       ],
+      "distDir": "app/.vitepress/dist",
+      "incrementalCheck": {
+        "buildCmd": "vitepress build app",
+        "installCmd": "pnpm install"
+      },
       "linkScan": {
         "branch": "master",
         "urlPrefix": "/zh",
@@ -68,7 +73,7 @@
       "llmsUrl": "https://opengauss.org/llms.txt",
       "rootDir": "app",
       "distDir": "app/.vitepress/dist",
-      "analyzeRepo": {
+      "incrementalCheck": {
         "buildCmd": "vitepress build app",
         "installCmd": "pnpm install"
       },
@@ -121,6 +126,11 @@
         "^/courses/detail(/en)?/?",
         "^/(?:docs|view)"
       ],
+      "distDir": "packages/website/.output/public",
+      "incrementalCheck": {
+        "buildCmd": "corepack pnpm@10.12.1 --filter website generate",
+        "installCmd": "corepack pnpm@10.12.1 install"
+      },
       "linkScan": {
         "branch": "master",
         "urlPrefix": "",
@@ -158,7 +168,7 @@
       "llmsUrl": "https://www.openubmc.cn/llms.txt",
       "branch": "main",
       "distDir": "packages/website/dist",
-      "analyzeRepo": {
+      "incrementalCheck": {
         "buildCmd": "pnpm generate",
         "installCmd": "pnpm install"
       },

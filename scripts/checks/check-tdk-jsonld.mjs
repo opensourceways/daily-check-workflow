@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { loadProjects, filterProjects } from '../lib/config.mjs';
 import { getText, mapLimit, collectUrls } from '../lib/crawl.mjs';
 import { extractTitle, extractMeta, extractCanonical } from '../lib/html.mjs';
+import { buildTdkWhitelistMatchers, buildFieldMaps, splitDuplicateGroups } from '../lib/tdk-dup.mjs';
 import { createJsonLdAnalyzer, classifyJsonLd } from '../lib/jsonld.mjs';
 import { writeStats, now } from '../lib/report.mjs';
 import { parseOwnerRepo, precheckExistingIssues, reconcileIssue, closeIssueCommentBody } from '../lib/atomgit.mjs';
@@ -74,21 +75,6 @@ function tdkWhitelistFor(project) {
   return [...new Set(merged)];
 }
 
-function buildTdkWhitelistMatchers(entries) {
-  return entries.map((entry) => {
-    if (entry.startsWith('/')) {
-      return { entry, match: (u) => { try { return new URL(u).pathname.startsWith(entry); } catch { return false; } } };
-    }
-    try {
-      const re = new RegExp(entry);
-      // 完整 URL 与 pathname 分别测试：^https://... 站点锚定与 ^/zh/sig/... 路径锚定两种写法都能命中
-      return { entry, match: (u) => { if (re.test(u)) return true; try { return re.test(new URL(u).pathname); } catch { return false; } } };
-    } catch {
-      console.warn(`[tdk-dup] 白名单条目 "${entry}" 不是合法正则，退化为完整 URL 子串匹配`);
-      return { entry, match: (u) => u.includes(entry) };
-    }
-  });
-}
 const unknownDims = DIMS.filter((d) => d !== 'tdk' && d !== 'jsonld');
 if (unknownDims.length) {
   console.error(`--dims 仅支持 tdk/jsonld，收到：${unknownDims.join('、')}`);
@@ -175,48 +161,7 @@ async function scanProject(project) {
 }
 
 // ---- TDK 维度 ----
-
-// 判重只看有非空取值的页面；空值/缺失元素由独立的"缺失检查"统计，不重复计入判重
-// 按字段取值分组：value -> 组内页面数组（元素为 { url, canonical } 的页面对象，供 canonical 豁免判定用）
-function buildFieldMaps(pages) {
-  const maps = new Map(FIELDS.map((f) => [f, new Map()]));
-  for (const page of pages) {
-    for (const field of FIELDS) {
-      const value = page[field] ?? '';
-      if (!value) continue;
-      const map = maps.get(field);
-      if (!map.has(value)) map.set(value, []);
-      map.get(value).push(page);
-    }
-  }
-  return maps;
-}
-
-// canonical 豁免判定：组内每一页都声明了 <link rel="canonical">，且这些 canonical 归一化后全部指向同一个目标 URL，
-// 说明站点已主动指定规范版本（重复页面只是别名 URL，搜索引擎只索引 canonical 页面），不算重复问题。
-// 注意：各页 canonical 指向自身（互不相同）、或部分页面没有 canonical，都不满足豁免条件，仍按重复处理。
-function isCanonicalExempt(pages) {
-  const canonicalSet = new Set();
-  for (const p of pages) {
-    if (!p.canonical) return false;
-    canonicalSet.add(p.canonical);
-  }
-  return canonicalSet.size === 1;
-}
-
-// 从字段分组 Map 拆出两类同值组（≥2 页）：
-// - duplicates：真重复组（进入重复统计与提单判定）
-// - exempted：整组统一 canonical 指向同一规范版本的豁免组（不提单，只在完全版报告列明细供复核）
-function splitDuplicateGroups(map) {
-  const duplicates = [];
-  const exempted = [];
-  for (const [value, pages] of map.entries()) {
-    if (pages.length < 2) continue;
-    (isCanonicalExempt(pages) ? exempted : duplicates).push([value, pages]);
-  }
-  const bySize = (a, b) => b[1].length - a[1].length;
-  return { duplicates: duplicates.sort(bySize), exempted: exempted.sort(bySize) };
-}
+// 判重分组/canonical 豁免/白名单匹配实现收敛在 lib/tdk-dup.mjs（check-repo-changes 增量维度同源复用）
 
 function buildTdkEntry(project, scan) {
   const entry = {
