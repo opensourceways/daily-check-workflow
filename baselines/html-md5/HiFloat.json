@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-11T04:49:06.464Z",
+  "sourceCommit": "cf9946521cc77818977f4f8e69097d47c35a509e",
+  "pages": {
+    "/": {
+      "md5": "d310a40483f9399dd7ed1712e0fdd702",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/200.html": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/404.html": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/": {
+      "md5": "e1f404dbf517aa105d99c818984d1c6e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/activity/": {
+      "md5": "304b3c4db6905b9e03352c027c83affc",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/blogs/20251121-HiFloat8/": {
+      "md5": "46526db4ea05194f7f95138903b39ee8",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/blogs/20251219-HiFloat8/": {
+      "md5": "ca2b79386dbd82db0a2c067e057f1ada",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/blogs/20260226-HiFloat8/": {
+      "md5": "4581b0b4835270a2353b6f2483e7a105",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/blogs/20260916/": {
+      "md5": "5131939101cb199e36965e77c1d5ed22",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/blogs/20260922/": {
+      "md5": "6b4b13df5339fdeddad618891567fe15",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/blogs/20261030/": {
+      "md5": "80348a9bc376971f85462afe5b2c27dc",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/events/co-creation/": {
+      "md5": "8eeb528fb05b8858fc00f08fc2d7a121",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/mail-list/subscribe-confirm/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/mail-list/subscribe/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/mail-list/unsubscribe-confirm/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/mail-list/unsubscribe/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/": {
+      "md5": "124a4f86329689d82de208194d74d676",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20260707/": {
+      "md5": "d09e57b958f4570d80b63c9d99901dcc",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20260828/": {
+      "md5": "8dad5c9714ea6179b994ece91e1b7af9",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20260901/": {
+      "md5": "b7ffb81b5366e6b60b21a3e9bd5ee8e7",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20260924/": {
+      "md5": "f353b3ab7a5e7fed9747cc7d389d1527",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20261010/": {
+      "md5": "f36eef2e9944d55c1435716fabc2374a",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20261026/": {
+      "md5": "0a69fc85abc7c6721a18c3a1a21e8029",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/news/20261202/": {
+      "md5": "bce97da239c6786aa71e123114357f17",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/search/": {
+      "md5": "82902985b6389dfada3c044e01892be2",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/space/": {
+      "md5": "0faca589de162d36997f46f92c1d0569",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/en/technical/": {
+      "md5": "59413aba210d5b6f495de7bb60be27c4",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/": {
+      "md5": "1c288243486206fda698e2702dbef315",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/activity/": {
+      "md5": "2387bef5c04be2a91317f89fb744bc0d",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/blogs/20251121-HiFloat8/": {
+      "md5": "bcaa7540d5ae064613aa1e61abf67fc5",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/blogs/20251219-HiFloat8/": {
+      "md5": "03aa6b2497d804cf4cdd18a1cea6178c",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/blogs/20260226-HiFloat8/": {
+      "md5": "34e796a9a52d6ad82db85b7b174afae2",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/blogs/20260916/": {
+      "md5": "72b78e37c41aa1e367e0188150966ed0",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/blogs/20260922/": {
+      "md5": "536836f8e49253086fd7e48ad92efe90",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/blogs/20261030/": {
+      "md5": "146c3acd4f1f958e1998d0ca4e2e2609",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/events/co-creation/": {
+      "md5": "b46ae68e022736d591d2a6f54a0e3321",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/mail-list/subscribe-confirm/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/mail-list/subscribe/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/mail-list/unsubscribe-confirm/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/mail-list/unsubscribe/": {
+      "md5": "e75101d07438ab3332bab07e539cf29e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/": {
+      "md5": "a96aa4fc3a61af1ed5fc0095ebbc5c45",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20251119/": {
+      "md5": "835826796673a68aa04e43ced8e19ed4",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20251120/": {
+      "md5": "8a7be468a5396cdb4bd6365a15d4f8b6",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20251216/": {
+      "md5": "ab2251b484e923102eb0c2daa4747fbe",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260121/": {
+      "md5": "5f076bf7d3e5aca285322dc5f5b18249",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260126/": {
+      "md5": "fb17f67584c4de3b3105b1cb348bf317",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260206/": {
+      "md5": "4c3a81529526ca1b4adefe8e2768610b",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260514/": {
+      "md5": "35ef1c6e1d0554bbed18bc45b0ebf7ce",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260526/": {
+      "md5": "376c6aed4a66685952a9cb84cd414055",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260605/": {
+      "md5": "b12adc6f64d8583995728eff2e85cd69",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260610/": {
+      "md5": "99c96522eac1e33e6fa167503881d14e",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260618/": {
+      "md5": "89ca76be92d1e09780506a3d263538e9",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260626-ICME/": {
+      "md5": "0620f05e7da23a8f3dbda732bff0d95d",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260626-ISC/": {
+      "md5": "f6620655acd5dd4d504913623ea33ee6",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260704/": {
+      "md5": "7dd3b155545ab97ad991085e1c6c3ca1",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260707/": {
+      "md5": "98adef856f7771002d18022e0de9f903",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260828/": {
+      "md5": "5915320c135e6345e10fa6b57304098c",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260901/": {
+      "md5": "e9ec28017c1f21c9f8d3e4b2d6e47734",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20260924/": {
+      "md5": "226d4d16818fe0e796022dece6aa8aca",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20261010/": {
+      "md5": "982d623a8b1e458bd37f8ac3ebfcbe6f",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20261026/": {
+      "md5": "0c82ae68d8b3c095f051888c07b9b581",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/news/20261202/": {
+      "md5": "9718ce044b2e6f91db37572bef264758",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/search/": {
+      "md5": "021e7dd52dd348922deb9de692d253f9",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/space/": {
+      "md5": "0c680e7a887d166e5d4aa04087b23db9",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    },
+    "/zh/technical/": {
+      "md5": "9686414326e4ad99a972895426e8a3aa",
+      "firstSeen": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+    }
+  }
+}
