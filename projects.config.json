@@ -249,7 +249,7 @@
       "llmsUrl": "https://hifloat.gccorg.com/llms.txt",
       "distDir": ".output/public",
       "incrementalCheck": {
-        "buildCmd": "pnpm merge && pnpm generate",
+        "buildCmd": "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=url.https://gitcode.com/.insteadOf GIT_CONFIG_VALUE_0=git@gitcode.com: pnpm merge && pnpm generate",
         "installCmd": "pnpm install"
       },
       "repoInfo": {
