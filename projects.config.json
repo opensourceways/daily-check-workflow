@@ -64,7 +64,7 @@
     {
       "id": "openGauss-portal",
       "name": "openGauss 官网",
-      "repo": "https://atomgit.com/jwzmiao/opengauss-website.git",
+      "repo": "https://gitcode.com/opengauss/website",
       "branch": "v2",
       "domain": "https://opengauss.org",
       "stack": "vitepress",
