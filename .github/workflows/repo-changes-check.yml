@@ -81,6 +81,9 @@ jobs:
           node scripts/checks/check-repo-changes.mjs $ARGS
 
       - name: Commit baselines and reports
+        # 单项目失败（脚本末尾 exit 1）不应丢掉其余已成功项目的基线/台账回写；
+        # 失败项目本身不产基线（error 早退），always() 提交无脏数据风险
+        if: always() && !cancelled()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
