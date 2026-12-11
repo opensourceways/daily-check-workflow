@@ -207,6 +207,10 @@
       "robotsUrl": "https://www.unifiedbus.com/robots.txt",
       "sitemapUrl": "https://www.unifiedbus.com/sitemap.xml",
       "llmsUrl": "https://www.unifiedbus.com/llms.txt",
+      "incrementalCheck": {
+        "buildCmd": "pnpm -F website generate",
+        "installCmd": "pnpm install"
+      },
       "repoInfo": {
         "packageName": "unifiedbus-portal",
         "publicDir": "packages/website/public",
@@ -242,6 +246,10 @@
       "robotsUrl": "https://hifloat.gccorg.com/robots.txt",
       "sitemapUrl": "https://hifloat.gccorg.com/sitemap.xml",
       "llmsUrl": "https://hifloat.gccorg.com/llms.txt",
+      "incrementalCheck": {
+        "buildCmd": "pnpm generate",
+        "installCmd": "pnpm install"
+      },
       "repoInfo": {
         "packageName": "hifloat-portal",
         "publicDir": "public",
