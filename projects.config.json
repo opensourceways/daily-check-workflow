@@ -203,10 +203,11 @@
       "name": "UnifiedBus",
       "repo": "https://gitcode.com/unifiedbus/UnifiedBus-portal",
       "domain": "https://www.unifiedbus.com",
-      "stack": "vitepress",
+      "stack": "nuxt",
       "robotsUrl": "https://www.unifiedbus.com/robots.txt",
       "sitemapUrl": "https://www.unifiedbus.com/sitemap.xml",
       "llmsUrl": "https://www.unifiedbus.com/llms.txt",
+      "distDir": "packages/website/.output/public",
       "incrementalCheck": {
         "buildCmd": "pnpm -F website generate",
         "installCmd": "pnpm install"
@@ -242,10 +243,11 @@
       "name": "HiFloat",
       "repo": "https://gitcode.com/hifloat/hifloat-portal",
       "domain": "https://hifloat.gccorg.com",
-      "stack": "vitepress",
+      "stack": "nuxt",
       "robotsUrl": "https://hifloat.gccorg.com/robots.txt",
       "sitemapUrl": "https://hifloat.gccorg.com/sitemap.xml",
       "llmsUrl": "https://hifloat.gccorg.com/llms.txt",
+      "distDir": ".output/public",
       "incrementalCheck": {
         "buildCmd": "pnpm generate",
         "installCmd": "pnpm install"

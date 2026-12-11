@@ -475,6 +475,14 @@ async function analyzeProject(planRow, destRoot, state, projects) {
   };
   const prevHead = rec.oldHead || null;
 
+  // distDir 为 incrementalCheck 必填（指纹/runPageChecks 都要用）；缺失时在克隆/构建之前快速失败防烧空跑
+  if (!project.distDir) {
+    rec.status = 'error';
+    rec.error = '未配置 distDir（incrementalCheck 必填，构建产物目录）';
+    console.log(`   !! ${rec.error}`);
+    return rec;
+  }
+
   // 1) 未克隆 → 首克隆按「存在最新提交」处理
   if (!existsSync(resolve(dest, '.git'))) {
     rec.firstClone = true;
