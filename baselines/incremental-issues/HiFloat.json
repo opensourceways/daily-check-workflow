@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12T23:15:01.405Z",
+  "dims": {
+    "tdk": {},
+    "jsonld": {
+      "/en/space/": {
+        "details": [
+          "@context 异常：@context 异常: 缺失"
+        ],
+        "since": "2026-12-12T23:15:01.405Z",
+        "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+      }
+    }
+  }
+}

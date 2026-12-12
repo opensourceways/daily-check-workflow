@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T00:31:41.741Z",
+  "updatedAt": "2026-12-12T23:12:34.102Z",
   "sourceCommit": "d76d7e87f4673df3be8281514c045c894b64a019",
   "pages": {
     "/200.html": {
@@ -460,10 +460,10 @@
       "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
     },
     "/en/version/25-12-LTS-SP3/": {
-      "md5": "e85a54345baa52d92dcbd64891429a06",
+      "md5": "54e851403d4e054abdf6785e9049e296",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-11T04:44:21.163Z",
-      "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
+      "lastChanged": "2026-12-12T23:12:34.102Z",
+      "commit": "d76d7e87f4673df3be8281514c045c894b64a019"
     },
     "/en/version/25-12-LTS-SP4/": {
       "md5": "6f56e58ea80936fb30817a1d52315002",
@@ -1534,10 +1534,10 @@
       "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
     },
     "/zh/sig/apply/": {
-      "md5": "20125239696705fd88253c2a8039a618",
+      "md5": "f1a3c48cac1afc3bf508954f16ff7e66",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-11T04:44:21.163Z",
-      "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
+      "lastChanged": "2026-12-12T23:12:34.102Z",
+      "commit": "d76d7e87f4673df3be8281514c045c894b64a019"
     },
     "/zh/sig/infrastructure/": {
       "md5": "704b05a76a9c23481b59eb2d96a82ae6",
