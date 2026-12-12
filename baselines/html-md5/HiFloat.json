@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T04:49:06.464Z",
+  "updatedAt": "2026-12-12T00:34:07.162Z",
   "sourceCommit": "cf9946521cc77818977f4f8e69097d47c35a509e",
   "pages": {
     "/": {
@@ -160,9 +160,9 @@
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/en/technical/": {
-      "md5": "59413aba210d5b6f495de7bb60be27c4",
+      "md5": "4de72ae25c835438ae84a3eb61933445",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-12T00:34:07.162Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/": {

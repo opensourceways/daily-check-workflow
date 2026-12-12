@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T04:44:21.163Z",
-  "sourceCommit": "e103f238f0d18bc0a8202503d85fd50162bac65e",
+  "updatedAt": "2026-12-12T00:31:41.741Z",
+  "sourceCommit": "d76d7e87f4673df3be8281514c045c894b64a019",
   "pages": {
     "/200.html": {
       "md5": "25b970d4277879504d458212b3a410df",
@@ -514,10 +514,10 @@
       "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
     },
     "/zh/": {
-      "md5": "c5c46e27ee1c566d8448db6800f7d815",
+      "md5": "0f4a5fdd3ff05557d65e7c74b90faebc",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-11T04:44:21.163Z",
-      "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
+      "lastChanged": "2026-12-12T00:31:41.741Z",
+      "commit": "d76d7e87f4673df3be8281514c045c894b64a019"
     },
     "/zh/ai-coding-assistants/": {
       "md5": "fafffd56697dba5d3cfb399b31f36a3e",
@@ -1090,10 +1090,10 @@
       "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
     },
     "/zh/events/list/": {
-      "md5": "132e2531c272aa6af091cb548dea954a",
+      "md5": "17dd7c12f0b5ce7697b7131ef1ab555c",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-11T04:44:21.163Z",
-      "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
+      "lastChanged": "2026-12-12T00:31:41.741Z",
+      "commit": "d76d7e87f4673df3be8281514c045c894b64a019"
     },
     "/zh/internship/": {
       "md5": "8cef860576a4421cc6580a45e3940ce6",
