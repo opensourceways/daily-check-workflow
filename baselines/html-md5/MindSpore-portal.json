@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T23:10:15.256Z",
+  "updatedAt": "2026-12-13T22:53:33.425Z",
   "sourceCommit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3",
   "pages": {
     "/": {
@@ -3610,9 +3610,9 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/activities/zh/gosim-hangzhou-2025-sglang/": {
-      "md5": "9af902678d4d43e195497586fd5fe57f",
+      "md5": "78a174cd5d60c7a2b8ac5c7d75da86d6",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-11T03:12:50.196Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/activities/zh/mindspore-developer-day-2025/": {
@@ -3622,15 +3622,15 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/activities/zh/mindspore-internship-2025-09/": {
-      "md5": "c29cd82c404414c331c27e31c4043bc8",
+      "md5": "4977d9d74b96ca3c455b3da39427e861",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/activities/zh/mindspore-internship/": {
-      "md5": "e0c96c7bd29143e039ebbfcd6776de71",
+      "md5": "1ebd640e64498fb7c894587c635ac42c",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/activities/zh/mindspore-quantum-2025-10/": {
@@ -3694,9 +3694,9 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/calendar/": {
-      "md5": "9ca66adc412bec31974a5813be980b5d",
+      "md5": "b01c5390b4ea64878980903803c09677",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/calendar/detail/": {
@@ -4504,15 +4504,15 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/news/en/3412/": {
-      "md5": "864c2dc19013f7976d35589f5d4f9935",
+      "md5": "bf6ab5dce929a70b707c767d1c8a55cc",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/news/en/3612/": {
-      "md5": "fabf4d05f3ee1d1f99f39f88ac34ce0b",
+      "md5": "130c0735b518c546e4f0d160b4bfd8bd",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/news/en/3613/": {
@@ -9928,9 +9928,9 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/news/zh/978/": {
-      "md5": "abf1b6877c0d9dc27472a451b9f8123f",
+      "md5": "66c757e5af7f19a8c0061facd2695a41",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/online-showroom/": {
@@ -13810,21 +13810,21 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/technology-blogs/zh/949/": {
-      "md5": "8917180eb0c9bb0b94b598002ea890f6",
+      "md5": "8b74d222b688a8b9bd417b11d378681c",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T23:10:15.256Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/technology-blogs/zh/951/": {
-      "md5": "3398539a8e02f77f5e9a1dbaea308336",
+      "md5": "0d727955959d4efe92af1ea05ffd929c",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-12T00:29:16.306Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/technology-blogs/zh/955/": {
-      "md5": "a5c2c61e38a326af3390c3c2c0f8f043",
+      "md5": "4127e216d8c8642d2974dea81ac0b091",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-11T04:40:12.917Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/technology-blogs/zh/957/": {
@@ -13834,9 +13834,9 @@
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/technology-blogs/zh/961/": {
-      "md5": "e5aa9a67fad238acd3b61fecc6578176",
+      "md5": "933fb7e3366f5e1e6d5b51949430e8b9",
       "firstSeen": "2026-12-11T03:12:50.196Z",
-      "lastChanged": "2026-12-11T03:12:50.196Z",
+      "lastChanged": "2026-12-13T22:53:33.425Z",
       "commit": "c4aa655a3a776610ae20a0921bfd2e48ceaea2e3"
     },
     "/technology-blogs/zh/971/": {
