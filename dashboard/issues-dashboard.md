@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `scripts/checks/collect-issues-dashboard.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-12T21:24:45.199Z
+> 生成时间：2026-12-13T20:43:50.799Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -19,7 +19,7 @@
 | openUBMC 文档（openUBMC-docs） | 4 | 0 | 4 |
 | UnifiedBus（UnifiedBus） | 3 | 0 | 3 |
 | UnifiedBus-docs（UnifiedBus-docs） | 3 | 0 | 3 |
-| HiFloat（HiFloat） | 5 | 0 | 5 |
+| HiFloat（HiFloat） | 6 | 0 | 6 |
 
 ## openEuler 官网（openEuler-portal）
 
@@ -120,6 +120,7 @@
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
 | HTML Semantic | [#47](https://atomgit.com/hifloat/hifloat-portal/issues/47) HiFloat（HiFloat）：抽样页面 HTML 语义化检查发现 22 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
+| Incremental JSON-LD | [#69](https://atomgit.com/hifloat/hifloat-portal/issues/69) HiFloat（HiFloat）：1 个增量页面存在 JSON-LD 硬性错误 | open（未关闭） | — | 2026-12-13 | 2026-12-13 |
 | JSON-LD | [#46](https://atomgit.com/hifloat/hifloat-portal/issues/46) HiFloat（HiFloat）：JSON-LD 规范问题（1 类） | open（未关闭） | — | 2026-10-26 | 2026-10-26 |
 | llms.txt | [#45](https://atomgit.com/hifloat/hifloat-portal/issues/45) HiFloat（HiFloat）：llms.txt 规范问题（1 项） | open（未关闭） | — | 2026-10-24 | 2026-10-24 |
 | Sitemap | [#44](https://atomgit.com/hifloat/hifloat-portal/issues/44) HiFloat（HiFloat）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） | open（未关闭） | — | 2026-10-23 | 2026-10-23 |
