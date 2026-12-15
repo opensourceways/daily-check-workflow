@@ -93,7 +93,8 @@
         "tdkArchiveDir": ".geo/tdks",
         "jsonldArchiveDir": ".geo/jsonld",
         "srcDir": "app",
-        "pageEntryPattern": "^app/(?:zh|en)/.*\\.md$"
+        "pageEntryPattern": "^app/(?:zh|en)/.*\\.md$",
+        "pageExcludePattern": "^app/(?:zh|en)/(?:news|blogs|user-practice)/"
       }
     },
     {
