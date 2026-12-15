@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-15T03:33:22.394Z",
+  "dims": {
+    "tdk": {
+      "/zh/blogs/cla/": {
+        "details": [
+          "description 跨页重复（与 /en/blogs/cla/）：\"CLA 是 Contributor License Agreement 的缩写，一般翻译为贡献者许可协议。\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/blogs/contribution-guide/": {
+        "details": [
+          "description 跨页重复（与 /en/blogs/contribution-guide/）：\"注册openUBMC账号，成为社区的一员\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/blogs/sig-meeting-guide/": {
+        "details": [
+          "description 跨页重复（与 /en/blogs/sig-meeting-guide/）：\"openUBMC 开源社区按照不同的SIG（Special Interest Group）来组织开发及版本相关工作。\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/download/community/detail/openUBMC 25.12 LTS SP4/": {
+        "details": [
+          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 26.12 LTS 白皮书/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"openUBMC\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/news/202511-docs-update/": {
+        "details": [
+          "description 跨页重复（与 /zh/news/202611-docs-update/）：\"快来看看文档中心11月又做了哪些更新吧！\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/news/202611-docs-update/": {
+        "details": [
+          "description 跨页重复（与 /zh/news/202511-docs-update/）：\"快来看看文档中心11月又做了哪些更新吧！\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/news/community-operation-report1-3/": {
+        "details": [
+          "description 跨页重复（与 /zh/news/community-opration-report4/）：\"2026年第一季度，openUBMC社区在技术迭代与生态建设上取得扎实进展。\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/news/community-opration-report4/": {
+        "details": [
+          "description 跨页重复（与 /zh/news/community-operation-report1-3/）：\"2026年第一季度，openUBMC社区在技术迭代与生态建设上取得扎实进展。\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/version/1.0.0/": {
+        "details": [
+          "description 跨页重复（与 /en/version/1.0.0/、/en/version/latest/）：\"openUBMC 是一款架构领先、开发友好、开放标准的开源 BMC。采用协议“木兰宽松许可证”（Mulan PSL V2…\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/version/25.03/": {
+        "details": [
+          "description 跨页重复（与 /en/version/25.03/）：\"作为25年首版本，openUBMC 25.03 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以自由复制…\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/version/25.06/": {
+        "details": [
+          "description 跨页重复（与 /en/version/25.06/）：\"作为25年第二个创新版本，openUBMC 25.06 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/version/25.09/": {
+        "details": [
+          "description 跨页重复（与 /en/version/25.09/）：\"作为25年第三个创新版本，openUBMC 25.09 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/version/26.09/": {
+        "details": [
+          "description 跨页重复（与 /zh/version/latest/）：\"作为26年第3个创新版本，openUBMC 26.09 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/version/latest/": {
+        "details": [
+          "description 跨页重复（与 /zh/version/26.09/）：\"作为26年第3个创新版本，openUBMC 26.09 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/whitepapers/openUBMC 26.12 LTS 白皮书/": {
+        "details": [
+          "title 跨页重复（与 /zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"白皮书详情 \\| 白皮书 \\| openUBMC社区\"",
+          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"openUBMC\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/": {
+        "details": [
+          "title 跨页重复（与 /zh/whitepapers/openUBMC 26.12 LTS 白皮书/）：\"白皮书详情 \\| 白皮书 \\| openUBMC社区\"",
+          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 26.12 LTS 白皮书/）：\"openUBMC\""
+        ],
+        "since": "2026-12-15T03:33:22.394Z",
+        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      }
+    },
+    "jsonld": {}
+  }
+}

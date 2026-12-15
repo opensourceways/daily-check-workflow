@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T00:25:29.312Z",
-  "sourceCommit": "f4b7c255c3c65fd594280706c8272021cd58f008",
+  "updatedAt": "2026-12-15T03:27:10.175Z",
+  "sourceCommit": "67167999486ba27d06a7d2d31d8ccd988cd24968",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -843,20 +843,8 @@
       "lastChanged": "2026-12-12T00:25:29.312Z",
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
-    "/en/user-practice/others/caizhengting/": {
-      "md5": "3c82aa0a12f539b4ed800c07991acca2",
-      "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-12T00:25:29.312Z",
-      "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
-    },
     "/en/user-practice/others/liaoningjiaotong/": {
       "md5": "790d45f0ec79f0c81dee17dbe9ad2c56",
-      "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-12T00:25:29.312Z",
-      "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
-    },
-    "/en/user-practice/others/qixiangju/": {
-      "md5": "8288d1462bfab3890e342cef99e97043",
       "firstSeen": "2026-12-12T00:25:29.312Z",
       "lastChanged": "2026-12-12T00:25:29.312Z",
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
@@ -867,20 +855,8 @@
       "lastChanged": "2026-12-12T00:25:29.312Z",
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
-    "/en/user-practice/others/xiaofeiyun/": {
-      "md5": "5a8bef2d860132e38523c515d30e0d93",
-      "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-12T00:25:29.312Z",
-      "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
-    },
     "/en/user-practice/others/xxzw/": {
       "md5": "3a027decb3db2be0136facba55cdf340",
-      "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-12T00:25:29.312Z",
-      "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
-    },
-    "/en/user-practice/others/yangguangwang/": {
-      "md5": "b8f35107c4a396463e68f74ec992d4a0",
       "firstSeen": "2026-12-12T00:25:29.312Z",
       "lastChanged": "2026-12-12T00:25:29.312Z",
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"

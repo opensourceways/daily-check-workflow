@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13T22:58:16.350Z",
+  "updatedAt": "2026-12-15T03:35:45.937Z",
   "sourceCommit": "cf9946521cc77818977f4f8e69097d47c35a509e",
   "pages": {
     "/": {
@@ -148,21 +148,21 @@
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/en/search/": {
-      "md5": "82902985b6389dfada3c044e01892be2",
+      "md5": "bda6173758914b8a98a02fbaf94bfa1a",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/en/space/": {
-      "md5": "0faca589de162d36997f46f92c1d0569",
+      "md5": "b3852fc5b92afe2a8954e8d122720165",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-13T22:58:16.350Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/en/technical/": {
-      "md5": "59413aba210d5b6f495de7bb60be27c4",
+      "md5": "4de72ae25c835438ae84a3eb61933445",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-12T23:15:01.390Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/": {
@@ -172,9 +172,9 @@
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/activity/": {
-      "md5": "2387bef5c04be2a91317f89fb744bc0d",
+      "md5": "1bb8db1258bee41ac986fad862043813",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/blogs/20251121-HiFloat8/": {
@@ -376,21 +376,21 @@
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/search/": {
-      "md5": "021e7dd52dd348922deb9de692d253f9",
+      "md5": "a966ef8b1d7f6d0db97a9adfe50bfb4e",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/space/": {
-      "md5": "0c680e7a887d166e5d4aa04087b23db9",
+      "md5": "15ddd93073cf117ee574fd1179b07eef",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-13T22:58:16.350Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/zh/technical/": {
-      "md5": "9686414326e4ad99a972895426e8a3aa",
+      "md5": "b264635b6f683ff1dab7ea002c9d7a9e",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-11T04:49:06.464Z",
+      "lastChanged": "2026-12-15T03:35:45.937Z",
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     }
   }
