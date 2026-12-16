@@ -1,6 +1,6 @@
 # llms.txt 规范检查报告
 
-- 检查时间：2026-12-16T00:54:11.826Z
+- 检查时间：2026-12-16T15:46:04.343Z
 - 检查范围：projects.config.json 中 11 个项目（查重跳过：openEuler-portal、openGauss-docs、MindSpore-portal、MindSpore-docs、openUBMC-docs、UnifiedBus-docs、HiFloat）
 - 运行模式：提 issue（--submit-issues）
 - 规范来源：measures/02-llms-txt/规范.md（验收基线 P0/P1/P2）
