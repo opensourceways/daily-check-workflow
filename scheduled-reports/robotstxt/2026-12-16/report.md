@@ -1,6 +1,6 @@
 # robots.txt 规范检查报告
 
-- 检查时间：2026-12-16T00:00:29.227Z
+- 检查时间：2026-12-16T15:04:12.282Z
 - 检查范围：projects.config.json 中 11 个项目；配置了 robotsAliasUrl 的项目额外检查主域/alias 一致性（当前：openEuler-portal、openEuler-docs）
 - 运行模式：提 issue（--submit-issues）
 - 规范来源：archive/SEO标准及覆盖情况.md（robots.txt 字段表），measures/01-robots-txt/规范.md
