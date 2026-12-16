@@ -1,6 +1,6 @@
 # Sitemap 属性规范检查报告
 
-- 检查时间：2026-12-16T00:37:00.371Z
+- 检查时间：2026-12-16T15:32:41.028Z
 - 检查范围：projects.config.json 中 4 个项目（跳过：openGauss-docs, MindSpore-portal, MindSpore-docs, openUBMC-portal, UnifiedBus, UnifiedBus-docs, HiFloat）
 - 运行模式：提 issue（--submit-issues）
 - 规范来源：archive/SEO标准及覆盖情况.md（sitemaps.org），measures/03-sitemap/规范.md
@@ -15,7 +15,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | openEuler 官网（openEuler-portal） | https://www.openeuler.org/sitemap.xml | ✅ (200) | urlset | 2067 | 0 | 0 (0%) | 0 (0%) | 0/850 | ✅ 符合 |
 | openEuler 文档（openEuler-docs） | https://docs.openeuler.org/sitemap_index.xml | ✅ (200) | index(26) | 6525 | 0 | 0 (0%) | 6281 (96%) | 0/6134 | ✅ 符合 |
-| openGauss 官网（openGauss-portal） | https://opengauss.org/sitemap.xml | ✅ (200) | urlset | 1342 | 0 | 0 (0%) | 94 (7%) | 0/272 | ✅ 符合 |
+| openGauss 官网（openGauss-portal） | https://opengauss.org/sitemap.xml | ✅ (200) | urlset | 1310 | 0 | 0 (0%) | 94 (7%) | 0/150 | ✅ 符合 |
 | openGauss 文档（openGauss-docs） | https://docs.opengauss.org/sitemap_index.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
 | MindSpore 官网（MindSpore-portal） | https://www.mindspore.cn/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
 | MindSpore 文档（MindSpore-docs） | https://www.mindspore.cn/docs/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
