@@ -1,217 +1,14 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T03:00:57.033Z",
+  "updatedAt": "2026-12-16T17:59:33.561Z",
   "dims": {
     "tdk": {
-      "/en/user-practice/bigbusiness/caizhengting/": {
+      "/zh/events/2021-01-15/2021-01-15-PostgreSQL.html": {
         "details": [
-          "description 跨页重复（与 /zh/user-practice/bigbusiness/caizhengting/）：\"为预算管理一体化核心业务系统打造企业级分布式数据库平台\""
+          "description 跨页重复（与 /en/events/2021-01-15/2021-01-15-PostgreSQL.html）：\"openGauss将参加第十届PostgreSQL中国技术大会，分享Keynote、Session。\""
         ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/bigbusiness/qixiangju/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/bigbusiness/qixiangju/）：\"为四川气象提供稳定气象服务保障，提升气象精度\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/bigbusiness/yangguangwang/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/bigbusiness/yangguangwang/）：\"国产数据库快速平滑迁移，综合性能提升30%\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/chinatower/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/chinatower/）：\"IT系统数据库自主创新实践，高性能高并发处理应对多样化场景。\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/guangdongyidong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/guangdongyidong/）：\"中国移动广东公司新一代核心系统集中式数据库创新实践，日均90亿条计费话单的采集分拣和结算处理，以及日均2000万条账单的…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/hebeiyidong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/hebeiyidong/）：\"openGauss助力河北移动核心应用系统升级\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/neimengguyidong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/neimengguyidong/）：\"内蒙古移动BOSS数据库升级改造项目，磐维数据库助力BOSS系统计费帐处，实现全生命周期智化支撑。\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/xinjiangyidong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/xinjiangyidong/）：\"新疆移动业务周期管理平台为新疆公司B域、M域各业务系统提供海量业务数据的低成本存储与低时延的查询能力。而面向结构化数据存…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/zhejiangyidong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/zhejiangyidong/）：\"openGauss助力浙江移动CRM系统升级\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/carrier/zhongguoliantong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/carrier/zhongguoliantong/）：\"支撑运营商基础设施数智化升级\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/dbv/vastdata/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/dbv/vastdata/）：\"使用openGauss做海量数据库Vastbase商业发行版，部署openGauss服务器节点数为50个以上。\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/education/beidayanjiushengyuan/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/education/beidayanjiushengyuan/）：\"Vastbase提供良好的地理信息数据处理能力支持\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/energy/guojianengyuan/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/energy/guojianengyuan/）：\"基于国能磐石关系型数据库创新实践，承载用户规模30万人，业务满意度高。\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/energy/guowanghenan/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/energy/guowanghenan/）：\"国网河南省电力公司信息通信分公司国产数据库适配改造项目，满足了在多个关键业务系统（企业门户、短信平台、指标中心系统、检修…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/changchenghuaxiyinhang/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/changchenghuaxiyinhang/）：\"GBASE助力长城华西银行身份核查系统\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/chengdebank/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/chengdebank/）：\"数据库采用基于用 openGauss 的发行版海量数据 Vastbase，在基础环境方面全面采用国内标准构建，摒弃了以美…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/haerbing/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/haerbing/）：\"MogDB 助力银行保障数据安全，应对业务新挑战\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/hezhong/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/hezhong/）：\"MogDB 全方位护航公司合规工作管理平台和风险管理系统\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/huabaojijin/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/huabaojijin/）：\"华宝基金选择了云和恩墨MogDB开启自研系统的数据库替换工作。MogDB配套的自动部署工具PTK、兼容性分析工具SCA、…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/jshbank/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/jshbank/）：\"晋商银行根据上线业务系统的重要程度，采用一主一备或一主多备等架构部署 openGauss 商业发行版 — MogDB 数…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/sichuantianfuyinhang/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/sichuantianfuyinhang/）：\"MogDB容器化创新应用，实现数据库集群持久化全栈部署管理新模式\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/xingyebank/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/xingyebank/）：\"支撑跨境支付清算和统一积分项目的openGauss数据库管理平台，成功支持行内百余套业务系统，系统客户基数超过5000万…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/finance/youzheng/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/finance/youzheng/）：\"基于鲲鹏全栈构筑新核心系统率先上线，加速数字银行建设\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/internet/dingding/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/internet/dingding/）：\"钉钉专属AI助理，openGauss+DataVec一体化，简化部署运维。\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/manufacture/biyadi/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/manufacture/biyadi/）：\"制造核心数据库，性能整体提升50%\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/manufacture/xinpian/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/manufacture/xinpian/）：\"核心数据库应用，助力国产芯片稳健智造\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/medical/nanjingweijianwei/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/medical/nanjingweijianwei/）：\"Vastbase助力医疗行业信息化升级\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/others/smartx/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/others/smartx/）：\"SmartX 携手 openGauss 社区发布联合方案评测与性能最佳实践\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/others/xxzw/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/others/xxzw/）：\"2024年度西咸政务云升级改造，覆盖了14个厅局单位的三十多个业务系统，满足多领域政务服务需求。\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/en/user-practice/others/zjpost/": {
-        "details": [
-          "description 跨页重复（与 /zh/user-practice/others/zjpost/）：\"浙江邮政已经成功上线干线运输系统、全流程分环节损益系统、采购评审专家及代理机构管理系统、邮件理赔集中管控系统等4个系统。…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
       "/zh/events/2021-08-17/findBug.html": {
         "details": [
@@ -226,6 +23,20 @@
         ],
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+      },
+      "/zh/user-practice/ai/kunpeng-rag/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/ai/qingbaosoubao/、/zh/user-practice/energy/biandianzhan/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/ai/qingbaosoubao/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/ai/kunpeng-rag/、/zh/user-practice/energy/biandianzhan/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
       "/zh/user-practice/bigbusiness/xiaofeiyun/": {
         "details": [
@@ -248,12 +59,34 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
+      "/zh/user-practice/carrier/liantong-ziyuan/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/carrier/liantong2/、/zh/user-practice/carrier/zhongguoliantong/）：\"中国联通 \\| 用户案例 \\| openGauss社区\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/carrier/liantong2/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/carrier/liantong-ziyuan/、/zh/user-practice/carrier/zhongguoliantong/）：\"中国联通 \\| 用户案例 \\| openGauss社区\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
       "/zh/user-practice/carrier/yidong/": {
         "details": [
           "description 跨页重复（与 /en/user-practice/carrier/yidong/）：\"基于磐维数据库的生态研发和创新实践，为行业应用提供高兼容、高可靠、高性能、无开源传染风险的OLTP数据库及配套工具。\""
         ],
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+      },
+      "/zh/user-practice/carrier/zhejiangyidong-crm/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/carrier/zhejiangyidong/）：\"浙江移动 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/carrier/zhejiangyidong/）：\"openGauss助力浙江移动CRM系统升级\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
       "/zh/user-practice/dbv/enmotech/": {
         "details": [
@@ -262,12 +95,36 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
-      "/zh/user-practice/energy/szzhonghaiyou/": {
+      "/zh/user-practice/energy/biandianzhan/": {
         "details": [
-          "description 跨页重复（与 /en/user-practice/energy/szzhonghaiyou/）：\"智能一体化管理系统升级实践，覆盖多个核心业务系统（非常规业务支持系统SuperModel企业绩效管理系统、油化事业部实验…\""
+          "title 跨页重复（与 /zh/user-practice/ai/kunpeng-rag/、/zh/user-practice/ai/qingbaosoubao/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
         ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/energy/guojiadianwang/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/energy/guojiadianwang2/）：\"国家电网 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/energy/guojiadianwang2/）：\"满足生产系统数据库高可用要求，降低监控成本和投入\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/energy/guojiadianwang2/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/energy/guojiadianwang/）：\"国家电网 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/energy/guojiadianwang/）：\"满足生产系统数据库高可用要求，降低监控成本和投入\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/finance/bohai-hegui/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/finance/bohai/）：\"渤海财险 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/finance/bohai/）：\"数据合规，为企业持续经营保驾护航\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
       "/zh/user-practice/finance/chengdebank2/": {
         "details": [
@@ -283,6 +140,13 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
+      "/zh/user-practice/finance/huaan-pingtai/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/finance/huaanzhengquan/）：\"华安证券 \\| 用户案例 \\| openGauss社区\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
       "/zh/user-practice/finance/minshengbank/": {
         "details": [
           "description 跨页重复（与 /en/user-practice/finance/minshengbank/）：\"中国民生银行数据库规模化自主创新实践，支持全行各类系统模块200+，系统客户基数超过7000万。\""
@@ -297,6 +161,14 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
+      "/zh/user-practice/finance/youzheng-xinhexin/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/finance/youzheng/）：\"邮政储蓄银行 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/finance/youzheng/）：\"基于鲲鹏全栈构筑新核心系统率先上线，加速数字银行建设\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
       "/zh/user-practice/finance/youzheng/": {
         "details": [
           "description 跨页重复（与 /en/user-practice/finance/youzheng/）：\"基于鲲鹏全栈构筑新核心系统率先上线，加速数字银行建设\""
@@ -304,12 +176,37 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
+      "/zh/user-practice/finance/zhonghua-kunpeng/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/finance/zhonghua/）：\"中华保险 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/finance/zhonghua/）：\"核心系统向鲲鹏全栈迁移，性能300%提升\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/government/zhengwuyun/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/others/zhengwuyun/）：\"某市政务云 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/others/zhengwuyun/）：\"数据高效处理，安全可信，打造领先的数字化政务云平台\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
       "/zh/user-practice/manufacture/biyadi/": {
         "details": [
-          "description 跨页重复（与 /en/user-practice/manufacture/biyadi/）：\"制造核心数据库，性能整体提升50%\""
+          "title 跨页重复（与 /zh/user-practice/manufacture/biyadi2/）：\"比亚迪 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/manufacture/biyadi2/）：\"制造核心数据库，性能整体提升50%\""
         ],
         "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/manufacture/biyadi2/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/manufacture/biyadi/）：\"比亚迪 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/manufacture/biyadi/）：\"制造核心数据库，性能整体提升50%\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
       "/zh/user-practice/medical/nanjingweijianwei/": {
         "details": [
@@ -318,12 +215,35 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
+      "/zh/user-practice/medical/nanjingweijianwei2/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/medical/nanjingweijianwei/）：\"南京卫健委 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/medical/nanjingweijianwei/）：\"Vastbase助力医疗行业信息化升级\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
       "/zh/user-practice/others/xxzw/": {
         "details": [
           "description 跨页重复（与 /en/user-practice/others/xxzw/）：\"2024年度西咸政务云升级改造，覆盖了14个厅局单位的三十多个业务系统，满足多领域政务服务需求。\""
         ],
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+      },
+      "/zh/user-practice/others/zhengwuyun/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/government/zhengwuyun/）：\"某市政务云 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/government/zhengwuyun/）：\"数据高效处理，安全可信，打造领先的数字化政务云平台\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
+      },
+      "/zh/user-practice/transport/liaoningjiaotong/": {
+        "details": [
+          "title 跨页重复（与 /zh/user-practice/others/liaoningjiaotong/）：\"辽宁省交通运输厅 \\| 用户案例 \\| openGauss社区\""
+        ],
+        "since": "2026-12-16T17:59:33.560Z",
+        "commit": "10339c4c6c35540156e35f268590027d17477772"
       }
     },
     "jsonld": {}
