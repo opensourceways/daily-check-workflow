@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `scripts/checks/collect-issues-dashboard.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-16T16:35:48.371Z
+> 生成时间：2026-12-17T12:12:24.123Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -41,7 +41,7 @@
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
 | HTML Semantic | [#455](https://atomgit.com/opengauss/website/issues/455) openGauss 官网（openGauss-portal）：抽样页面 HTML 语义化检查发现 25 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
-| Incremental TDK | [#520](https://atomgit.com/opengauss/website/issues/520) openGauss 官网（openGauss-portal）：46 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-16 | 2026-12-16 |
+| Incremental TDK | [#520](https://atomgit.com/opengauss/website/issues/520) openGauss 官网（openGauss-portal）：33 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-16 | 2026-12-17 |
 | Link Check | [#464](https://atomgit.com/opengauss/website/issues/464) openGauss 官网（openGauss-portal）：发现 111 个失效链接 | open（未关闭） | — | 2026-11-03 | 2026-11-03 |
 | TDK Duplicate | [#477](https://atomgit.com/opengauss/website/issues/477) openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-11-20 | 2026-11-20 |
 
