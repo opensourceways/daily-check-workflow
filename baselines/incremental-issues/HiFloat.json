@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12T23:15:01.405Z",
+  "updatedAt": "2026-12-17T14:15:12.552Z",
   "dims": {
     "tdk": {},
     "jsonld": {
@@ -9,7 +9,7 @@
           "@context 异常：@context 异常: 缺失"
         ],
         "since": "2026-12-12T23:15:01.405Z",
-        "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
+        "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
       }
     }
   }

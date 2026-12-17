@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T18:02:00.053Z",
-  "sourceCommit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775",
+  "updatedAt": "2026-12-17T14:12:45.518Z",
+  "sourceCommit": "d25a4bc56c2520d4414305bb93b4ba0625f63285",
   "pages": {
     "/200.html": {
       "md5": "25b970d4277879504d458212b3a410df",
@@ -352,10 +352,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/en/organizations/": {
-      "md5": "f3e02ab0a32192437bfe52ad52f43a7c",
+      "md5": "c7a894c51aca1dfa5d4e755a52260ce8",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T03:07:05.569Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-17T14:12:45.518Z",
+      "commit": "d25a4bc56c2520d4414305bb93b4ba0625f63285"
     },
     "/en/personal-data-collection-overview/": {
       "md5": "61f57ac7a02d8a59d0ffd656db75ef50",
@@ -460,10 +460,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/en/version/25-12-LTS-SP3/": {
-      "md5": "b65b5b121acf4d63a3f81de9a1f89d40",
+      "md5": "62becc8e76abaae770840176b6fc346b",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T18:02:00.053Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-17T14:12:45.518Z",
+      "commit": "d25a4bc56c2520d4414305bb93b4ba0625f63285"
     },
     "/en/version/25-12-LTS-SP4/": {
       "md5": "df7c797a34f7768094a2676ffdbd58e7",
@@ -724,10 +724,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/zh/brand/": {
-      "md5": "678e32314604d7b68b2659ba1ccd8c28",
+      "md5": "5a2ac3c7a17b42d7330ca35ebdb7f373",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T03:07:05.569Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-17T14:12:45.518Z",
+      "commit": "d25a4bc56c2520d4414305bb93b4ba0625f63285"
     },
     "/zh/brand/standard/": {
       "md5": "a1e1749ed6c54658e4c9a95de69b8ad9",
@@ -1492,10 +1492,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/zh/organizations/": {
-      "md5": "5a704358ef24c22d82bca398c884d826",
+      "md5": "868d82455e0092aa54cfcf1f49457093",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T03:07:05.569Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-17T14:12:45.518Z",
+      "commit": "d25a4bc56c2520d4414305bb93b4ba0625f63285"
     },
     "/zh/personal-data-collection-overview/": {
       "md5": "55a85d56a21c37ebb8760ed95df1e476",
@@ -1534,10 +1534,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/zh/sig/apply/": {
-      "md5": "f2e2e9932d99c02caae846e30980e5c7",
+      "md5": "ff6e0b6fa0c0773bdb953f3bf897d6ba",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T18:02:00.053Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-17T14:12:45.518Z",
+      "commit": "d25a4bc56c2520d4414305bb93b4ba0625f63285"
     },
     "/zh/sig/infrastructure/": {
       "md5": "35c2295cfbe9fcae8b1efe3a0f653fe4",
