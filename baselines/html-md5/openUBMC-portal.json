@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T14:12:45.518Z",
-  "sourceCommit": "d25a4bc56c2520d4414305bb93b4ba0625f63285",
+  "updatedAt": "2026-12-18T13:52:39.221Z",
+  "sourceCommit": "e364ef00a35cc88c2b7c202ca61b04e0b2cb420b",
   "pages": {
     "/200.html": {
       "md5": "25b970d4277879504d458212b3a410df",
@@ -1114,10 +1114,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/zh/news/": {
-      "md5": "4cc6385f0e8eaf9a82da99cea7368de3",
+      "md5": "6102e12342bac4dcd5bf39f4eb25015d",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T03:07:05.569Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-18T13:52:39.221Z",
+      "commit": "e364ef00a35cc88c2b7c202ca61b04e0b2cb420b"
     },
     "/zh/news/20250724/": {
       "md5": "8d6072ffb9717e402b4d73664e39108a",
@@ -1148,6 +1148,12 @@
       "firstSeen": "2026-12-11T04:44:21.163Z",
       "lastChanged": "2026-12-16T03:07:05.569Z",
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+    },
+    "/zh/news/2026-11-monthly-report/": {
+      "md5": "055496a15e780358dfdc0cbcf39b29fe",
+      "firstSeen": "2026-12-18T13:52:39.221Z",
+      "lastChanged": "2026-12-18T13:52:39.221Z",
+      "commit": "e364ef00a35cc88c2b7c202ca61b04e0b2cb420b"
     },
     "/zh/news/202601-docs-update/": {
       "md5": "3fca900942f991b4face34768c52e742",
@@ -1244,6 +1250,12 @@
       "firstSeen": "2026-12-11T04:44:21.163Z",
       "lastChanged": "2026-12-16T03:07:05.569Z",
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+    },
+    "/zh/news/20261216-annual-meeting-preview/": {
+      "md5": "bb600773e84fff29d4f117ea0b4c06ae",
+      "firstSeen": "2026-12-18T13:52:39.221Z",
+      "lastChanged": "2026-12-18T13:52:39.221Z",
+      "commit": "e364ef00a35cc88c2b7c202ca61b04e0b2cb420b"
     },
     "/zh/news/2026528-openUBMCnews/": {
       "md5": "bafc8c1926f59328b09c0307eaad9232",
@@ -1696,10 +1708,10 @@
       "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
     },
     "/zh/version/26.09/": {
-      "md5": "4779c29a94ce0471bfa4adcb3fa5cf87",
+      "md5": "6452429bc3664352bac69c14fa712339",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-16T03:07:05.569Z",
-      "commit": "f0d3edf1c6e5e775e889ee9d9a6964f82da44775"
+      "lastChanged": "2026-12-18T13:52:39.221Z",
+      "commit": "e364ef00a35cc88c2b7c202ca61b04e0b2cb420b"
     },
     "/zh/version/latest/": {
       "md5": "3f89fbeff6927d5c0848df6dd690d47d",
