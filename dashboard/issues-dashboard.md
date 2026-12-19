@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `scripts/checks/collect-issues-dashboard.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-18T11:52:01.881Z
+> 生成时间：2026-12-19T11:20:05.310Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -15,7 +15,7 @@
 | openGauss 文档（openGauss-docs） | 4 | 0 | 4 |
 | MindSpore 官网（MindSpore-portal） | 6 | 1 | 5 |
 | MindSpore 文档（MindSpore-docs） | 2 | 0 | 2 |
-| openUBMC 官网（openUBMC-portal） | 15 | 0 | 15 |
+| openUBMC 官网（openUBMC-portal） | 16 | 0 | 16 |
 | openUBMC 文档（openUBMC-docs） | 4 | 0 | 4 |
 | UnifiedBus（UnifiedBus） | 3 | 0 | 3 |
 | UnifiedBus-docs（UnifiedBus-docs） | 3 | 0 | 3 |
@@ -86,6 +86,7 @@
 | Daily Check | [#158](https://atomgit.com/openUBMC/website/issues/158) openUBMC/website: [link-anchor-check / 轮播图] 2项检查未通过 | open（未关闭） | — | 2026-08-10 | 2026-10-22 |
 | Daily Check | [#185](https://atomgit.com/openUBMC/website/issues/185) openUBMC/website: [ssr-rendering] 1项检查未通过 | open（未关闭） | — | 2026-08-30 | 2026-10-22 |
 | HTML Semantic | [#318](https://atomgit.com/openUBMC/website/issues/318) openUBMC 官网（openUBMC-portal）：抽样页面 HTML 语义化检查发现 15 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
+| Incremental TDK | [#400](https://atomgit.com/openUBMC/website/issues/400) openUBMC 官网（openUBMC-portal）：25 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-18 | 2026-12-18 |
 | JSON-LD | [#312](https://atomgit.com/openUBMC/website/issues/312) openUBMC 官网（openUBMC-portal）：JSON-LD 规范问题（1 类） | open（未关闭） | — | 2026-10-24 | 2026-11-13 |
 | Link Check | [#330](https://atomgit.com/openUBMC/website/issues/330) openUBMC 官网（openUBMC-portal）：发现 116 个失效链接 | open（未关闭） | — | 2026-11-03 | 2026-11-03 |
 | Sitemap | [#308](https://atomgit.com/openUBMC/website/issues/308) openUBMC 官网（openUBMC-portal）：sitemap 属性规范问题（错误 0 类 / 告警 1 类） | open（未关闭） | — | 2026-10-23 | 2026-11-13 |
