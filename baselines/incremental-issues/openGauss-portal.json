@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T17:59:33.561Z",
+  "updatedAt": "2026-12-21T16:51:10.554Z",
   "dims": {
     "tdk": {
       "/zh/events/2021-01-15/2021-01-15-PostgreSQL.html": {
@@ -17,12 +17,33 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
+      "/zh/events/2022-06-15/meetup.html": {
+        "details": [
+          "description 跨页重复（与 /zh/events/2022-04-23/meetup.html）：\"主题：打造最具创新力开源数据库社区 把企业级的数据库能力带给用户\""
+        ],
+        "since": "2026-12-21T16:51:10.552Z",
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      },
+      "/zh/events/2022-09-05/findBug.html": {
+        "details": [
+          "description 跨页重复（与 /zh/events/2021-08-17/findBug.html）：\"参与openGauss资料捉虫活动，发现或解决资料中的待改进点，提交有效的问题（Issue）或修改方法（PR,Pull …\""
+        ],
+        "since": "2026-12-21T16:51:10.552Z",
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      },
       "/zh/events/2022-09-10/meetup.html": {
         "details": [
           "description 跨页重复（与 /zh/events/2022-08-25/Meetup.html、/zh/events/2022-10-13/meetup.html）：\"主题：把企业级的数据库能力带给用户，共筑计算新生态共赢数字新时代\""
         ],
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+      },
+      "/zh/events/2022-10-13/meetup.html": {
+        "details": [
+          "description 跨页重复（与 /zh/events/2022-08-25/Meetup.html、/zh/events/2022-09-10/meetup.html）：\"主题：把企业级的数据库能力带给用户，共筑计算新生态共赢数字新时代\""
+        ],
+        "since": "2026-12-21T16:51:10.552Z",
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/ai/kunpeng-rag/": {
         "details": [
@@ -33,10 +54,10 @@
       },
       "/zh/user-practice/ai/qingbaosoubao/": {
         "details": [
-          "title 跨页重复（与 /zh/user-practice/ai/kunpeng-rag/、/zh/user-practice/energy/biandianzhan/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
+          "title 跨页重复（与 /zh/user-practice/energy/biandianzhan/、/zh/user-practice/ai/kunpeng-rag/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
         ],
         "since": "2026-12-16T17:59:33.560Z",
-        "commit": "10339c4c6c35540156e35f268590027d17477772"
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/bigbusiness/xiaofeiyun/": {
         "details": [
@@ -88,12 +109,13 @@
         "since": "2026-12-16T17:59:33.560Z",
         "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
-      "/zh/user-practice/dbv/enmotech/": {
+      "/zh/user-practice/carrier/zhejiangyidong/": {
         "details": [
-          "description 跨页重复（与 /en/user-practice/dbv/enmotech/）：\"云和恩墨基于openGauss内核进行增强提升，推出的商业发行版MogDB，MogDB是一款安稳易用的企业级关系型数据库…\""
+          "title 跨页重复（与 /zh/user-practice/carrier/zhejiangyidong-crm/）：\"浙江移动 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/carrier/zhejiangyidong-crm/）：\"openGauss助力浙江移动CRM系统升级\""
         ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+        "since": "2026-12-21T16:51:10.552Z",
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/energy/biandianzhan/": {
         "details": [
@@ -116,7 +138,7 @@
           "description 跨页重复（与 /zh/user-practice/energy/guojiadianwang/）：\"满足生产系统数据库高可用要求，降低监控成本和投入\""
         ],
         "since": "2026-12-16T17:59:33.560Z",
-        "commit": "10339c4c6c35540156e35f268590027d17477772"
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/finance/bohai-hegui/": {
         "details": [
@@ -126,19 +148,13 @@
         "since": "2026-12-16T17:59:33.560Z",
         "commit": "10339c4c6c35540156e35f268590027d17477772"
       },
-      "/zh/user-practice/finance/chengdebank2/": {
+      "/zh/user-practice/finance/bohai/": {
         "details": [
-          "description 跨页重复（与 /en/user-practice/finance/chengdebank2/）：\"交易级总账系统创新升级实践，2023年至今首批部署30套，解决交易级总账系统等核心系统GCH转型中的数据库迁移问题。\""
+          "title 跨页重复（与 /zh/user-practice/finance/bohai-hegui/）：\"渤海财险 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/finance/bohai-hegui/）：\"数据合规，为企业持续经营保驾护航\""
         ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
-      "/zh/user-practice/finance/hmccb/": {
-        "details": [
-          "description 跨页重复（与 /en/user-practice/finance/hmccb/）：\"哈密市商业银行的基于 openGauss 商业发行版 — MogDB 数据库改造项目主要涉及新建 A 类超级柜台系统的应…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+        "since": "2026-12-21T16:51:10.552Z",
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/finance/huaan-pingtai/": {
         "details": [
@@ -154,13 +170,6 @@
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
       },
-      "/zh/user-practice/finance/xingyebank/": {
-        "details": [
-          "description 跨页重复（与 /en/user-practice/finance/xingyebank/）：\"支撑跨境支付清算和统一积分项目的openGauss数据库管理平台，成功支持行内百余套业务系统，系统客户基数超过5000万…\""
-        ],
-        "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
-      },
       "/zh/user-practice/finance/youzheng-xinhexin/": {
         "details": [
           "title 跨页重复（与 /zh/user-practice/finance/youzheng/）：\"邮政储蓄银行 \\| 用户案例 \\| openGauss社区\"",
@@ -171,10 +180,11 @@
       },
       "/zh/user-practice/finance/youzheng/": {
         "details": [
-          "description 跨页重复（与 /en/user-practice/finance/youzheng/）：\"基于鲲鹏全栈构筑新核心系统率先上线，加速数字银行建设\""
+          "title 跨页重复（与 /zh/user-practice/finance/youzheng-xinhexin/）：\"邮政储蓄银行 \\| 用户案例 \\| openGauss社区\"",
+          "description 跨页重复（与 /zh/user-practice/finance/youzheng-xinhexin/）：\"基于鲲鹏全栈构筑新核心系统率先上线，加速数字银行建设\""
         ],
         "since": "2026-12-16T03:00:57.031Z",
-        "commit": "119d23ab41d964511dc3f7b4b21e668041b36224"
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/finance/zhonghua-kunpeng/": {
         "details": [
@@ -206,7 +216,7 @@
           "description 跨页重复（与 /zh/user-practice/manufacture/biyadi/）：\"制造核心数据库，性能整体提升50%\""
         ],
         "since": "2026-12-16T17:59:33.560Z",
-        "commit": "10339c4c6c35540156e35f268590027d17477772"
+        "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
       },
       "/zh/user-practice/medical/nanjingweijianwei/": {
         "details": [
