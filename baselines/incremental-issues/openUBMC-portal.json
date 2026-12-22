@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-21T16:53:38.712Z",
+  "updatedAt": "2026-12-22T15:05:16.410Z",
   "dims": {
     "tdk": {
       "/en/blogs/cla/": {
@@ -148,7 +148,7 @@
           "description 跨页重复（与 /en/version/25.09/）：\"作为25年第三个创新版本，openUBMC 25.09 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
         ],
         "since": "2026-12-15T03:33:22.394Z",
-        "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
+        "commit": "ce482e0932a6d9388ca5b92787e851baba9c3248"
       },
       "/zh/version/26.09/": {
         "details": [
