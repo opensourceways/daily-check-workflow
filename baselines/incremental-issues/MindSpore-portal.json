@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T15:02:53.083Z",
+  "updatedAt": "2026-12-23T14:54:45.203Z",
   "dims": {
     "tdk": {
       "/": {
@@ -12,6 +12,13 @@
       }
     },
     "jsonld": {
+      "/activities/": {
+        "details": [
+          "@context 异常：@context 异常: \"https://schema.org\""
+        ],
+        "since": "2026-12-23T14:54:45.203Z",
+        "commit": "851c83b8335db6915b3acbb7efaed6022faca2bc"
+      },
       "/lite/": {
         "details": [
           "@context 异常：@context 异常: \"https://schema.org\""
