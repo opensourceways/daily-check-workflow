@@ -7,7 +7,7 @@
 本项目用于统筹各社区/项目的 GEO 整改措施，包含规范定义、进展追踪、差异分析、自动化检查与人工复盘。
 
 - 📊 [整体看板](dashboard/dashboard.md)（脚本自动生成，`node dashboard/generate-dashboard.mjs` 更新）
-- 🧾 [GEO Issue 看板](dashboard/issues-dashboard.md)（各项目未关闭 `[GEO *]` issue 状态与关联 PR，Action 每日自动刷新）
+- 🧾 [GEO Issue 看板](dashboard/issues-dashboard.md)（各项目全量 `[GEO *]` issue 的 累计/已闭环/未关闭 统计与关联 PR，Action 每日自动刷新）
 - 🧑‍💻 [开发者 Issue 闭环看板](dashboard/developer-issues-dashboard.md)（按责任人聚合的 issue 闭环率 / 首次响应 / 闭环时长，Action 每 12 小时自动刷新）
 - 👥 [分工表](分工表.md)（各措施 × 各项目 责任人矩阵 + 整体措施分工）
 - 🗂 [项目清单](projects.md) / [项目配置](projects.config.json) / [服务清单](scripts/config/services.json)（服务名·责任人·仓库）/ [责任人平台 ID 映射](scripts/config/developers.json)
