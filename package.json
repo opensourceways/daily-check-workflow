@@ -19,6 +19,7 @@
     "check:semantic": "node scripts/checks/semantic-spec-check.mjs",
     "check:links": "node scripts/checks/check-links.mjs",
     "check:repo-changes": "node scripts/checks/check-repo-changes.mjs",
+    "collect:ai-responses": "node scripts/checks/collect-ai-responses.mjs",
     "dashboard": "node dashboard/generate-dashboard.mjs",
     "issues-dashboard": "node scripts/checks/collect-issues-dashboard.mjs",
     "developer-issues": "node scripts/checks/collect-developer-issues.mjs",

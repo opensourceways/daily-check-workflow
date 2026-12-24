@@ -29,6 +29,7 @@ node scripts/checks/check-sitemap.mjs --site=openEuler-portal  # 检查单个项
 | semantic-spec-check.mjs | HTML 语义化规范抽查（以 measures/10「检查细节」为核心 + 06/07/08 附加项；`--submit-issues` 支持提单，前缀 `[GEO HTML Semantic]`，brief/full 双报告） | scheduled-reports/semantic/`<date>`/ + scripts/stats/semantic-spec-stats.json |
 | check-links.mjs | 失效链接（死链）检测：clone 各项目 AtomGit 镜像源码仓（浅克隆）→ 扫描源码文件提取 URL → 唯一去重后 HEAD/GET 并发探测；`--submit-issues` 支持提单，前缀 `[GEO Link Check]`，brief/full 双报告（记录全部失效状态；提单口径仅 `links.issueStatuses`，默认仅 404） | scheduled-reports/links/`<date>`/ + scripts/stats/link-stats.json |
 | check-repo-changes.mjs | **构建产物内容指纹增量检测**（incrementalCheck 项目，见「构建产物内容指纹增量检测」节）：上游 tip 检测（ls-remote，增量秒级）→ 有新提交即本机构建 → dist 全部 HTML 的 `<main>` 文本 MD5（worker_threads 并发）→ 与 `baselines/html-md5` 基线比对 → added/changed/removed 增量页面；本轮不提单 | baselines/html-md5/`<id>`.json（进 git，Action 回写）+ scripts/stats/repo-changes-stats.json + scripts/stats/repo-changes-state.json |
+| collect-ai-responses.mjs | **AI 平台问答采集**（纯数据采集，不提 issue；问题集见 question-sets/）：对自定义问题集在 deepseek/豆包/千问做"平台 API + tavily 联网搜索"问答（lib/ai-platforms.mjs，OpenAI 兼容 + web_search function calling，最多 3 轮 + 强制作答，`[n]` 标注提取引用）；平台 lane 并行、题内顺序、同日断点续采；缺凭据平台跳过、认证失败跳过该平台剩余题 | scheduled-reports/ai-responses/`<date>`/（report.md + responses/`<问题集>`.json，GEO-Assessment responses.json 兼容）+ scripts/stats/ai-responses-stats.json |
 | fetch-prs.mjs | 各仓库 issue/PR 汇总 | scripts/stats/pr-summary.json |
 | collect-issues-dashboard.mjs | GEO issue 看板采集：拉取各项目 AtomGit 仓库未关闭 `[GEO *]` issue 及关联 PR 状态，全量重生成看板（已关闭/移除的 issue 自动从记录去掉）；由 issues-dashboard.yml 每日执行；`--site=ID` 单项目模式保留其余分区 | dashboard/issues-dashboard.md + scripts/stats/issues-dashboard.json |
 | collect-developer-issues.mjs | **开发者 issue 闭环看板采集**（与 GEO 看板相互独立，面向全部 issue）：按 scripts/config/services.json 的服务/责任人清单拉取统计窗口内创建的全部 issue（github.com 仓库走 GitHub API，gitcode/gitee/atomgit 仓库走 AtomGit 同名镜像），计算闭环率 / 首次响应 / 闭环时长三项 SLA 并按责任人聚合全量重生成看板；由 developer-issues-dashboard.yml 定时执行（默认每 12 小时）；`--since=YYYY-MM-DD` / `--developer=姓名` / `--service=id` 过滤 | dashboard/developer-issues-dashboard.md + scripts/stats/developer-issues.json |
@@ -54,6 +55,7 @@ node scripts/checks/check-sitemap.mjs --site=openEuler-portal  # 检查单个项
     │   ├── link-scan.mjs # 死链检测支撑库：clone 源码仓（AtomGit 镜像，浅克隆+重试）→ 源码 URL 提取/清洗/变量过滤 → HEAD/GET 并发探测（check-links 用）
     │   ├── prepare-repo.sh # 项目源码仓本机同步（incrementalCheck 项目本机构建分析的前置，见「项目源码仓本机同步」节）
     │   └── report.mjs   # 统计输出
+    │   └── ai-platforms.mjs # AI 平台问答引擎（deepseek/豆包/千问 OpenAI 兼容 API + tavily function calling，collect-ai-responses 用）
     ├── checks/          # 检查脚本
     ├── pr-gate-checks/  # PR 门禁静态文件检查（自包含，可复制到待检项目根运行）
     ├── stats/           # 输出目录（JSON）

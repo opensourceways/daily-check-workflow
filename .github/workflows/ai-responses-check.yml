@@ -1,0 +1,90 @@
+name: AI Platform Responses Sampling
+
+on:
+  schedule:
+    # 每日 08:30 UTC（北京时间 16:30）——采集自定义问题集在 deepseek/豆包/千问平台的回答
+    - cron: "30 8 * * *"
+  workflow_dispatch:
+    inputs:
+      set:
+        description: "只采集指定问题集（question-sets/ 下的文件名或其 project 字段，留空则全部）"
+        required: false
+        default: ""
+      platforms:
+        description: "平台选择（逗号分隔：deepseek-api,doubao-api,qwen-api，留空则全部）"
+        required: false
+        default: ""
+      max:
+        description: "每个问题集截断的题数（试跑用，0 = 不截断）"
+        required: false
+        default: "0"
+      force:
+        description: "全量重采（忽略当日已有条目，默认同日重跑会断点续采跳过已完成条目）"
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run（跑完整采集流程但不写报告与数据文件，也不 commit）"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-responses-check
+  cancel-in-progress: false
+
+jobs:
+  sample:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Run AI responses sampling
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DOUBAO_API_KEY: ${{ secrets.DOUBAO_API_KEY }}
+          QWEN_API_KEY: ${{ secrets.QWEN_API_KEY }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.set }}" ]; then
+            ARGS="$ARGS --set=${{ inputs.set }}"
+          fi
+          if [ -n "${{ inputs.platforms }}" ]; then
+            ARGS="$ARGS --platforms=${{ inputs.platforms }}"
+          fi
+          if [ "${{ inputs.max }}" != "0" ] && [ -n "${{ inputs.max }}" ]; then
+            ARGS="$ARGS --max=${{ inputs.max }}"
+          fi
+          if [ "${{ inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          node scripts/checks/collect-ai-responses.mjs $ARGS
+
+      - name: Commit reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for d in scheduled-reports/ai-responses; do
+            if [ -e "$d" ]; then git add "$d"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "no report changes"
+          else
+            git commit -m "chore(ai-responses): daily platform responses sampling"
+            git pull --rebase
+            git push
+          fi

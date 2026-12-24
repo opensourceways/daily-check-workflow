@@ -24,6 +24,7 @@ GEO 优化专项检查仓库：零依赖 Node 脚本（ESM `.mjs`，Node ≥18�
 - `scripts/checks/`：各维度检查脚本；CLI 为手工解析的 `--site --conc --max --skip --submit-issues --dry-run --force`（无参数库，新参数照此风格）。
 - `scripts/lib/`：公共库；提单查重/写回收敛在 `atomgit.mjs` 的 `precheckExistingIssues` + `reconcileIssue`，新维度直接复用，勿复制私有实现。项目源码仓本机同步走 `lib/prepare-repo.sh`（不存在→blobless clone，存在→目标分支增量 fetch + 丢弃未提交改动 + `checkout -f -B` 强对齐 origin，缓存到 `/tmp/.cache/geo-bot/projects/`，机器接口 `--print-plan` / `--print-dest-root`）。产物页面指纹走 `lib/page-hash.mjs`（worker_threads 并发），单页检查（tdk/jsonld/a-tag/image-alt/structure 单页投影 + BAD 清单单一来源）走 `lib/page-checks.mjs`，供 `check-repo-changes` 用。
 - `projects.config.json`：项目唯一数据源（`repo` gitcode URL 可解析出 AtomGit owner/repo；`repoInfo` 供 pr-gate 匹配；`linkScan` 仅死链维度用；顶层 `branch` = 源码仓同步/构建分支、顶层 `distDir` = 构建产物目录，`incrementalCheck`（true 或对象 `{buildCmd,installCmd}`）供内容指纹增量检测维度 `check-repo-changes`）。
+- `question-sets/`：AI 平台问答采集维度（`collect-ai-responses.mjs`，纯数据采集不提单）的自定义问题集，按项目分组、进 git、人工维护（只追加不改 ID），格式见 `question-sets/README.md`；凭据走 env（CI secrets `TAVILY_API_KEY`/`DEEPSEEK_API_KEY`/`DOUBAO_API_KEY`/`QWEN_API_KEY`，本地可仓库根 `.env`，已 gitignore）。
 - `.github/workflows/`：定时维度检查 + 看板刷新；多数用 secret `ATOMGIT_TOKEN`，link-check 与开发者看板用 `HSJ_ATOMGIT_TOKEN` / `HSJ_GITHUB_TOKEN`。
 - `scripts/pr-gate-checks/`：PR 门禁，**自包含**（连同 `projects.config.json` 复制到被检项目根运行），靠被检项目 `package.json` 的 `name` 匹配 `repoInfo.packageName`，未登记则跳过放行。
 - `measures/<NN-dim>/`：每措施五件套文档（规范/进展/各项目差异点/工具与脚本/检测方式）；新增维度需同步"工具与脚本.md"（参数表 + mermaid 流程）与"检测方式.md"。

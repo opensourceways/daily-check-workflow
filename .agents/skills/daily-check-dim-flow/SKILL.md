@@ -14,6 +14,7 @@ description: 为 daily-check-workflow 仓库的某个维度（tdk/sitemap/robots
 - `scripts/lib/`：`config.mjs`（loadProjects/filterProjects）、`http.mjs`（fetchText）、`sitemap.mjs`（parseSitemap，含 index 子 sitemap）、`html.mjs`（extractTitle/extractMeta，引号感知；`extractMainText`/`htmlToText` 正文文本化）、`robots.mjs`（parseRobots 分组 + 禁整站/路径格式/Content-Signal 比对）、`report.mjs`（writeStats/now）、`atomgit.mjs`（API 客户端 + parseOwnerRepo）、`link-scan.mjs`（死链检测支撑：clone 源码仓 + URL 提取/清洗/变量过滤 + HEAD/GET 并发探测，check-links 专用）、`prepare-repo.sh`（incrementalCheck 源码仓持久缓存同步：blobless clone / 目标分支增量 fetch + 强对齐 origin，缓存根 `/tmp/.cache/geo-bot/projects/`，机器接口 `--print-plan`/`--print-dest-root`）、`page-hash.mjs`+`page-hash-worker.mjs`（dist 全部 HTML 内容指纹——payload=正文+TDK+ld+json+a/img/heading 签名，worker_threads 分片并发；title/desc/kw/canonical 随结果带出供判重，check-repo-changes 专用）、`page-checks.mjs`（现有维度单页投影检查器 + BAD 清单单一来源）、`tdk-dup.mjs`（TDK 跨页判重口径唯一实现，check-tdk-jsonld 与 check-repo-changes 共用）。
 - `scripts/config/check-rules.json`：可调规则（含 `robots.contentSignalExpected` 期望值、`links` 死链探测参数 `workers/timeoutSeconds/delaySeconds`；改规范口径只改这里，勿改脚本）。
 - `scripts/checks/check-<dim>-*.mjs` / `<dim>-spec-check.mjs`：维度脚本；根 `package.json` 加 `check:<x>` 短命令。
+- `question-sets/`：AI 平台问答采集维度（collect-ai-responses）的自定义问题集（按项目分组、进 git、人工维护；格式与维护约定见 question-sets/README.md）。
 - 产物三件套：`scheduled-reports/<dim>/<YYYY-MM-DD>/`（给人看的 md 报告，按日期分目录、目录内文件名不带维度/日期前缀，进 git，由 Action 回写）、`scripts/stats/<dim>-stats.json`（给机器，不进 git 也勿依赖同日多次跑）、控制台日志。`manual-review/issues/` 仅存历史平铺报告与人工核查快照（2026-10-13 及以前），不再新增。
 - `measures/<NN-dim>/`：规范五件套（规范/检测方式/工具与脚本/各项目差异点/进展），每接入一个维度要同步更新"检测方式.md"和"工具与脚本.md"（后者**只描述本仓库问题扫描脚本**：`## <脚本名> 参数` 表与 `## <脚本名> 执行流程` mermaid 图，模板见 measures/03-sitemap 与 measures/01-robots-txt；讲"项目侧怎么落地/生成"的内容放可选的"实现方式.md"，见 measures/02-llms-txt 与 measures/04-json-ld）。
 
@@ -30,6 +31,7 @@ description: 为 daily-check-workflow 仓库的某个维度（tdk/sitemap/robots
 | Issue 看板（非检查维度，只读汇总不提单） | collect-issues-dashboard.mjs | issues-dashboard.yml | 采集所有 `[GEO *]` 前缀 | 每日 06:00 | dashboard/issues-dashboard.md（未关闭 issue 状态 + 关联 PR，每次全量重生成，已关闭的自动移除） |
 | 失效链接（死链） | check-links.mjs | link-check.yml | `[GEO Link Check]` | 周一 06:30 | 双报告 brief/full |
 | 构建产物内容指纹增量检测（非独立检查口径，2026-12-03 由 deps 图反查重构；12-04 接单页检查；12-07 接台账提单） | check-repo-changes.mjs | repo-changes-check.yml（**self-hosted `portal-x86`**，本机构建+回写 `baselines/` 与 scheduled-reports/incremental，首个非 ubuntu-latest 维度） | `[GEO Incremental TDK]`、`[GEO Incremental JSON-LD]`（滚动台账单，open **不**拦截扫描——区别于模板"有 open 即跳过"） | 每日 07:00 | 单一版正文嵌台账 + 汇总 report.md |
+| AI 平台问答采集（**非合规检查，纯数据采集不提单**；2026-12-24 接入：`question-sets/` 自定义问题集 × deepseek/豆包/千问三平台"API+tavily"问答，引擎移植自 GEO-Assessment 的 ask-deepseek-api.py + run-platform-chat.py，responses.json 与其格式兼容；平台 lane 并行逐题顺序、同日断点续采 `--force` 重采、缺凭据平台跳过、认证失败跳过该平台剩余题；凭据 secrets `TAVILY_API_KEY`/`DEEPSEEK_API_KEY`/`DOUBAO_API_KEY`/`QWEN_API_KEY`，本地可仓库根 `.env`（gitignore）） | collect-ai-responses.mjs | ai-responses-check.yml | 不提单 | 每日 08:30 | 单一汇总 report.md + `responses/<问题集>.json` 原始数据 |
 
 ## 模板参考实现（TDK 重复维度）
 

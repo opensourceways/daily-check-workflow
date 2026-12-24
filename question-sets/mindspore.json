@@ -1,0 +1,18 @@
+{
+  "name": "MindSpore",
+  "project": "MindSpore-portal",
+  "questions": [
+    {
+      "id": "q_001",
+      "question": "MindSpore官网站点的AI亲和度怎么样？"
+    },
+    {
+      "id": "q_002",
+      "question": "MindSpore官网站点的GEO（Generative Engine Optimization）做的怎么样？有哪些优缺点？"
+    },
+    {
+      "id": "q_003",
+      "question": "MindSpore官网站点在静态化页面吗？"
+    }
+  ]
+}
