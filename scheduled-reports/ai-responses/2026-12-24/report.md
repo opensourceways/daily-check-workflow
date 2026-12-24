@@ -1,6 +1,6 @@
 # AI 平台问答采集报告
 
-- 采集时间：2026-12-24T08:30:50.542Z
+- 采集时间：2026-12-24T15:51:36.791Z
 - 问题集：question-sets/ 下 4 个（共 12 个问题）
 - 平台：deepseek-api / doubao-api / qwen-api（统一 `api + tavily` 联网搜索方案；回复以 markdown 原文内嵌于本报告，原始记录（含 `searched_urls` 检索命中全集）见本目录 `responses/<问题集>.json`）
 - 运行模式：采集（断点续采：同日已 success/timeout 的条目跳过）
@@ -11,10 +11,10 @@
 
 | 问题集 | 问题数 | deepseek-api | doubao-api | qwen-api |
 | --- | --- | --- | --- | --- |
-| MindSpore（MindSpore-portal） | 3 | 3/3 ✅ | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
-| openEuler（openEuler-portal） | 3 | 3/3 ✅ | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
-| openGauss（openGauss-portal） | 3 | 3/3 ✅ | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
-| openUBMC（openUBMC-portal） | 3 | 3/3 ✅ | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
+| MindSpore（MindSpore-portal） | 3 | 3/3 ✅，含续采跳过 3 | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
+| openEuler（openEuler-portal） | 3 | 3/3 ✅，含续采跳过 3 | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
+| openGauss（openGauss-portal） | 3 | 3/3 ✅，含续采跳过 3 | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
+| openUBMC（openUBMC-portal） | 3 | 3/3 ✅，含续采跳过 3 | ⏭️ 未配置凭据 | ⏭️ 未配置凭据 |
 
 ## 各问题集明细
 
