@@ -12,7 +12,8 @@
 //       归档侧：读 ${repoInfo.tdkArchiveDir}/<页面路径>/index.json（toPageKey 推导规则见下），
 //       解析 JSON 并检查 title / description 是否非空字符串；文件缺失/解析失败按"字段缺失"处理并在
 //       报错里说明原因。
-//       源码侧（按 project.stack）：vitepress → md frontmatter 顶层非空 title / description；
+//       源码侧（按 project.stack）：vitepress → md frontmatter 顶层非空 title / description
+//       （description 认别名 summary：仅有非空顶格 summary 也算覆盖）；
 //       nuxt → useSeoMeta / useHead 调用实参（跨调用并集）内的 title: / description: 配置键。
 //     - JSON-LD 维度维持整条判定：归档 ${repoInfo.jsonldArchiveDir}/<页面路径>/index.json 存在，
 //       或源码内出现 application/ld+json 声明（vitepress 看 frontmatter 的 script[type=...]，
@@ -38,6 +39,15 @@ const TAG = '[pr-gate:tdk]';
 const DIMENSIONS = ['TDK', 'JSON-LD'];
 // TDK 细化到字段粒度：归档 JSON 与源码都按这两个键判定"是否配置"
 const TDK_FIELDS = ['title', 'description'];
+// 仅 vitepress frontmatter 侧的字段别名：description 也可由顶格 summary 键承载（部分文档/博客模板
+// 用 summary 写页面摘要，portal 渲染时同样落到 meta description）。命中即视为该字段已配置。
+// 归档 index.json 与 nuxt 调用实参不受影响、只认 description。
+const FM_FIELD_ALIASES = { description: ['summary'] };
+/** 源码缺失字段报错时的字段名提示：vitepress frontmatter 的 description 亦可用别名键满足 */
+function srcFieldLabel(stack, f) {
+  const alias = stack === 'vitepress' ? FM_FIELD_ALIASES[f] : undefined;
+  return alias?.length ? `${f}（或 ${alias.join('/')}）` : f;
+}
 // 报错文案里对源码渠道的称呼（按 stack）
 const SRC_LABEL = { vitepress: 'frontmatter', nuxt: 'useSeoMeta/useHead' };
 
@@ -202,15 +212,18 @@ function frontmatterBlock(text) {
 
 /**
  * vitepress TDK（字段级）：frontmatter 顶层 title / description（仅认顶格键，嵌套同名不算；
- * 值去引号后非空才算配置）。返回 { fields, note }——note 仅在前置条件不成立时给整体原因。
+ * 值去引号后非空才算配置）。description 兼容别名：顶格 summary 键命中同样视为已配置（见
+ * FM_FIELD_ALIASES）。返回 { fields, note }——note 仅在前置条件不成立时给整体原因。
  */
 function fmTdkFields(block) {
   const fields = { title: false, description: false };
   if (!block) return { fields, note: 'frontmatter 缺失（文件未以 --- 开头）' };
   for (const f of TDK_FIELDS) {
+    const keys = [f, ...(FM_FIELD_ALIASES[f] ?? [])];
     for (const line of block.split(/\r?\n/)) {
-      if (!line.startsWith(`${f}:`)) continue;
-      let value = line.slice(f.length + 1).trim();
+      const key = keys.find((k) => line.startsWith(`${k}:`));
+      if (!key) continue;
+      let value = line.slice(key.length + 1).trim();
       const quoted = value.match(/^(["'])([\s\S]*)\1$/);
       if (quoted) value = quoted[2].trim();
       if (value) {
@@ -351,7 +364,7 @@ for (const file of newPages) {
     const parts = [];
     if (tdkArc) parts.push(tdkArc.note || `归档 ${tdkArc.rel} 无 ${m}`);
     else parts.push('未配置 tdkArchiveDir');
-    if (src) parts.push(src.tdk.note || `${SRC_LABEL[project.stack]} 无 ${TDK_FIELDS.filter((f) => !src.tdk.fields[f]).join('、')}`);
+    if (src) parts.push(src.tdk.note || `${SRC_LABEL[project.stack]} 无 ${TDK_FIELDS.filter((f) => !src.tdk.fields[f]).map((f) => srcFieldLabel(project.stack, f)).join('、')}`);
     else parts.push(`stack "${project.stack || '未配置'}" 对 ${ext} 文件不做 TDK 源码检查`);
     errors.push(`${file}：新增页面 TDK 缺 ${m}（${parts.join('，且 ')}）`);
   }
