@@ -10,14 +10,15 @@
 //       任一处非空配置即视为覆盖（与 portal config.ts setTdk"归档覆盖 + frontmatter 兜底"的渲染
 //       行为一致）；title、description 未全覆盖 → 报缺哪些字段。
 //       归档侧：读 ${repoInfo.tdkArchiveDir}/<页面路径>/index.json（toPageKey 推导规则见下；
-//       <页面路径> 含 percent-encode 段时，原样键与 decodeURI 解码键都查、命中文件的为准），
+//       <页面路径> 带空格/非 ASCII 时，原样键、encodeURI 键、decodeURI 键三种写法都查、命中文件的
+//       为准——portal 的 .geo 归档目录按 URL 编码落盘，源文件路径却是字面字符），
 //       解析 JSON 并检查 title / description 是否非空字符串；文件缺失/解析失败按"字段缺失"处理并在
 //       报错里说明原因（多候选均未命中时列出全部尝试路径）。
 //       源码侧（按 project.stack）：vitepress → md frontmatter 顶层非空 title / description
 //       （description 认别名 summary：仅有非空顶格 summary 也算覆盖）；
 //       nuxt → useSeoMeta / useHead 调用实参（跨调用并集）内的 title: / description: 配置键。
 //     - JSON-LD 维度维持整条判定：归档 ${repoInfo.jsonldArchiveDir}/<页面路径>/index.json 存在
-//       （同 TDK，原样键 + decodeURI 解码键双查找），
+//       （同 TDK，原样 / encodeURI / decodeURI 三候选查找），
 //       或源码内出现 application/ld+json 声明（vitepress 看 frontmatter 的 script[type=...]，
 //       nuxt 看两个 composable 调用实参）。
 //     - 其他 stack 或文件类型与 stack 不符：无源码级检查，仅依赖归档。
@@ -181,16 +182,23 @@ function toPageKey(file) {
 }
 
 /**
- * 归档查找键候选：原样键 + decodeURI 解码后的键（去重）。源码文件名可能带 percent-encode 段
- * （如 zh/foo/%E4%B8%AD%E6%96%87 或 a%20b），而 portal 侧 .geo 归档目录多按解码后的真实页面
- * 路径落位，两种写法都查、以命中文件的为准。decodeURI 遇非法 % 转义串会抛 URIError，
- * 此时忽略解码候选（退回原样查找）。
+ * 归档查找键候选：原样键 → encodeURI 键 → decodeURI 键（顺序即优先级，去重）。
+ * portal 侧 .geo 归档目录按 **URL 编码**落盘（空格→%20、全角标点→UTF-8 百分号串，如
+ * zh/blog/20261027-openEuler%20SkillHub），而源文件路径用字面字符（app/zh/blog/20261027-openEuler
+ * SkillHub.md）；反向场景（源文件名本身写成 %20、归档按解码目录落位）也可能出现。三种写法都查、
+ * 以命中文件的为准。encodeURI 不会抛错但遇已编码键会产出 %25XX 双重编码，故键含 %XX 时跳过；
+ * decodeURI 遇非法 % 转义串抛 URIError，忽略该候选。
+ * 注：encodeURI 不转义 # ? & 等保留字符（文件名里出现这些字符的归档目录无法靠编码命中）。
  */
 function keyCandidates(key) {
   const out = [key];
+  const push = (k) => {
+    if (k !== key && !out.includes(k)) out.push(k);
+  };
+  // 键里已含 %XX 转义时跳过 encodeURI（会把 % 编成 %25、得到永不命中的双重编码目录名）
+  if (!/%[0-9A-Fa-f]{2}/.test(key)) push(encodeURI(key));
   try {
-    const decoded = decodeURI(key);
-    if (decoded !== key) out.push(decoded);
+    push(decodeURI(key));
   } catch {
     /* 键含非法百分号转义序列，无解码候选 */
   }
