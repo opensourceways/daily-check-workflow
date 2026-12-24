@@ -9,13 +9,15 @@
 //     - TDK 细化到 title / description 两个字段：字段级"并集"判定——某字段只要归档文件或页面源码
 //       任一处非空配置即视为覆盖（与 portal config.ts setTdk"归档覆盖 + frontmatter 兜底"的渲染
 //       行为一致）；title、description 未全覆盖 → 报缺哪些字段。
-//       归档侧：读 ${repoInfo.tdkArchiveDir}/<页面路径>/index.json（toPageKey 推导规则见下），
+//       归档侧：读 ${repoInfo.tdkArchiveDir}/<页面路径>/index.json（toPageKey 推导规则见下；
+//       <页面路径> 含 percent-encode 段时，原样键与 decodeURI 解码键都查、命中文件的为准），
 //       解析 JSON 并检查 title / description 是否非空字符串；文件缺失/解析失败按"字段缺失"处理并在
-//       报错里说明原因。
+//       报错里说明原因（多候选均未命中时列出全部尝试路径）。
 //       源码侧（按 project.stack）：vitepress → md frontmatter 顶层非空 title / description
 //       （description 认别名 summary：仅有非空顶格 summary 也算覆盖）；
 //       nuxt → useSeoMeta / useHead 调用实参（跨调用并集）内的 title: / description: 配置键。
-//     - JSON-LD 维度维持整条判定：归档 ${repoInfo.jsonldArchiveDir}/<页面路径>/index.json 存在，
+//     - JSON-LD 维度维持整条判定：归档 ${repoInfo.jsonldArchiveDir}/<页面路径>/index.json 存在
+//       （同 TDK，原样键 + decodeURI 解码键双查找），
 //       或源码内出现 application/ld+json 声明（vitepress 看 frontmatter 的 script[type=...]，
 //       nuxt 看两个 composable 调用实参）。
 //     - 其他 stack 或文件类型与 stack 不符：无源码级检查，仅依赖归档。
@@ -178,11 +180,40 @@ function toPageKey(file) {
   return k;
 }
 
-/** 归档目标：目录未配置返回 null（该维度归档渠道 N/A）；否则 {rel 期望相对路径, exists 是否存在} */
+/**
+ * 归档查找键候选：原样键 + decodeURI 解码后的键（去重）。源码文件名可能带 percent-encode 段
+ * （如 zh/foo/%E4%B8%AD%E6%96%87 或 a%20b），而 portal 侧 .geo 归档目录多按解码后的真实页面
+ * 路径落位，两种写法都查、以命中文件的为准。decodeURI 遇非法 % 转义串会抛 URIError，
+ * 此时忽略解码候选（退回原样查找）。
+ */
+function keyCandidates(key) {
+  const out = [key];
+  try {
+    const decoded = decodeURI(key);
+    if (decoded !== key) out.push(decoded);
+  } catch {
+    /* 键含非法百分号转义序列，无解码候选 */
+  }
+  return out;
+}
+
+/**
+ * 归档目标：目录未配置返回 null（该维度归档渠道 N/A）；否则 {rel 命中的期望相对路径,
+ * exists 是否存在, tried 查过的全部相对路径}。存在性按 keyCandidates 顺序找第一个命中的；
+ * 全未命中时 rel 回退为首选（原样）路径，tried 供报错文案列出全部尝试。
+ */
 function archiveTarget(archiveDir, key) {
   if (!archiveDir) return null;
-  const rel = posix.join(archiveDir, key, 'index.json');
-  return { rel, exists: existsSync(resolve(projectRoot, rel)) };
+  const tried = keyCandidates(key).map((k) => posix.join(archiveDir, k, 'index.json'));
+  const hit = tried.find((rel) => existsSync(resolve(projectRoot, rel)));
+  return { rel: hit ?? tried[0], exists: Boolean(hit), tried };
+}
+
+/** 归档未命中时的报错短语：单候选沿用"归档 X 不存在"，多候选列出全部尝试路径 */
+function archiveMissLabel(target) {
+  return target.tried.length > 1
+    ? `归档 ${target.tried.join(' / ')} 均不存在`
+    : `归档 ${target.rel} 不存在`;
 }
 
 /**
@@ -193,7 +224,7 @@ function archiveTarget(archiveDir, key) {
 async function tdkArchiveFields(target) {
   if (!target) return null;
   const fields = { title: false, description: false };
-  if (!target.exists) return { rel: target.rel, fields, note: `归档 ${target.rel} 不存在` };
+  if (!target.exists) return { rel: target.rel, fields, note: archiveMissLabel(target) };
   let data;
   try {
     data = JSON.parse(await readFile(resolve(projectRoot, target.rel), 'utf8'));
@@ -379,7 +410,7 @@ for (const file of newPages) {
     errors.push(`${file}：无法检查 JSON-LD——repoInfo.jsonldArchiveDir 未配置，且 stack "${project.stack || '(未配置)'}"（或文件类型 ${ext}）不支持源码级检查，请补配置或在页面内配置`);
   } else {
     const parts = [];
-    parts.push(arcLd ? `归档 ${arcLd.rel} 不存在` : '未配置 jsonldArchiveDir');
+    parts.push(arcLd ? archiveMissLabel(arcLd) : '未配置 jsonldArchiveDir');
     parts.push(src ? src.jsonld : `stack "${project.stack || '未配置'}" 对 ${ext} 文件不做 JSON-LD 源码检查`);
     errors.push(`${file}：新增页面缺 JSON-LD（${parts.join('，且 ')}）`);
   }
