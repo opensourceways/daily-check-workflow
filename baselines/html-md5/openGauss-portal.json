@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:51:00.693Z",
-  "sourceCommit": "0ca256e382d746fa0157fcc0e6325de4301272e3",
+  "updatedAt": "2026-12-24T14:47:27.674Z",
+  "sourceCommit": "87a3eda267613008ea1507238f9a34441632e9ea",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -10,10 +10,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/en/": {
-      "md5": "48ee61772ed2df93e40cc9f9a072cc1c",
+      "md5": "dc0c8accdb48b7461ead2e4b89d243a2",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-23T14:51:00.693Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-24T14:47:27.674Z",
+      "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/en/about-us/": {
       "md5": "307cad9e25a8757a82480a5fef88304b",
@@ -328,16 +328,16 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/en/download/": {
-      "md5": "7e2a76179d36c91ed7f460fc8aec6e3f",
+      "md5": "d4be533177edf803bd981e3c87928b46",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-24T14:47:27.674Z",
+      "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/en/download/archive/": {
-      "md5": "924df7b52e6b50a37b3bf8cb5147ab61",
+      "md5": "25c1f0efd71cfa6073b6a8cd33d57401",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-24T14:47:27.674Z",
+      "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/en/download/life-cycle/": {
       "md5": "c6d4e66aba9d3227a98d343f64be25ad",
@@ -538,10 +538,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/zh/": {
-      "md5": "75b3cc48189af5f7ccc4ccec82b86509",
+      "md5": "12e9e3917bf97716fadc1d2048402808",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-23T14:51:00.693Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-24T14:47:27.674Z",
+      "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/zh/about-us/": {
       "md5": "1ff0bd1fbb194806b2d33efc8dae26f7",
@@ -4900,16 +4900,16 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/download/": {
-      "md5": "d87d59cf06476d627edcc0a81d2f3c4e",
+      "md5": "2178116812cb68a04ae657c656695c42",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-24T14:47:27.674Z",
+      "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/zh/download/archive/": {
-      "md5": "20978116c22ac887bca39b04075e918c",
+      "md5": "a925339f4bb90ac8e8295722526466b7",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-24T14:47:27.674Z",
+      "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/zh/download/finance/": {
       "md5": "ce0b8e96e6a886c66f8d16d605e5e1a3",

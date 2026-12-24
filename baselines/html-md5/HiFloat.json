@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:59:29.042Z",
+  "updatedAt": "2026-12-24T14:55:55.222Z",
   "sourceCommit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2",
   "pages": {
     "/": {
@@ -28,9 +28,9 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/activity/": {
-      "md5": "6f52dfd15015e907a570cff34ed1f9fd",
+      "md5": "304b3c4db6905b9e03352c027c83affc",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-23T14:59:29.042Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/blogs/20251121-HiFloat8/": {
@@ -100,9 +100,9 @@
       "commit": "cf9946521cc77818977f4f8e69097d47c35a509e"
     },
     "/en/news/": {
-      "md5": "479c6400f01b5474c998aba1fcd86edf",
+      "md5": "124a4f86329689d82de208194d74d676",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-22T15:07:41.652Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/news/20260707/": {
@@ -154,15 +154,15 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/space/": {
-      "md5": "b3852fc5b92afe2a8954e8d122720165",
+      "md5": "0faca589de162d36997f46f92c1d0569",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-23T14:59:29.042Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/technical/": {
-      "md5": "4de72ae25c835438ae84a3eb61933445",
+      "md5": "59413aba210d5b6f495de7bb60be27c4",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-21T16:56:01.226Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/": {
@@ -172,9 +172,9 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/activity/": {
-      "md5": "1bb8db1258bee41ac986fad862043813",
+      "md5": "2387bef5c04be2a91317f89fb744bc0d",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-23T14:59:29.042Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/blogs/20251121-HiFloat8/": {
@@ -382,15 +382,15 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/space/": {
-      "md5": "15ddd93073cf117ee574fd1179b07eef",
+      "md5": "0c680e7a887d166e5d4aa04087b23db9",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-23T14:59:29.042Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/technical/": {
-      "md5": "b264635b6f683ff1dab7ea002c9d7a9e",
+      "md5": "9686414326e4ad99a972895426e8a3aa",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-22T15:07:41.652Z",
+      "lastChanged": "2026-12-24T14:55:55.222Z",
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     }
   }
