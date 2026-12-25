@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T04:30:59.754Z",
-  "sourceCommit": "57ee4745c522a2c823e3df6796bee1c649a323e9",
+  "updatedAt": "2026-12-25T14:38:45.959Z",
+  "sourceCommit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187",
   "pages": {
     "/404.html": {
       "md5": "36d1f34db02b8d4e08427af8fb9e308b",
@@ -2277,6 +2277,24 @@
       "lastChanged": "2026-12-11T04:30:59.754Z",
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
+    "/en/news/20261224-An Operating System for the Telecom Industry/20261224-An Operating System for the Telecom Industry.html": {
+      "md5": "1761759bc4fcab7839c3e6da42f48eef",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/en/news/20261224-openEuler and the Finance Industry/20261224-openEuler and the Finance Industry.html": {
+      "md5": "9880710b038cea43ad2afbe52c1150cb",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/en/news/20261224-What’s New in openEuler 24.03 LTS SP4/20261224-What’s New in openEuler 24.03 LTS SP4.html": {
+      "md5": "8e04cfa6554a6a2233f939e7653e3b57",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
     "/en/other/brand/": {
       "md5": "f0cdc90741fefc987e394bdc997ebe48",
       "firstSeen": "2026-12-11T04:30:59.754Z",
@@ -4304,6 +4322,48 @@
       "firstSeen": "2026-12-11T04:30:59.754Z",
       "lastChanged": "2026-12-11T04:30:59.754Z",
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+    },
+    "/zh/blog/20261027-openEuler SkillHub/20261027-openEuler SkillHub.html": {
+      "md5": "a4d3425060c83f072a3c4167ef78da09",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/blog/20261204-openEuler-openPangu-2.0-Flash-Int8/20261204-openEuler-openPangu-2.0-Flash-Int8.html": {
+      "md5": "deddc1ae9cf3d11170423264d9dff346",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/blog/20261207-openEuler Agent Infra-05/20261207-openEuler Agent Infra-05.html": {
+      "md5": "aef17c567bb6c935eb03144c7df23132",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/blog/20261208-openEuler-vLLM-Ascend-Kimi K3.1 Pro/20261208-openEuler-vLLM-Ascend-Kimi K3.1 Pro.html": {
+      "md5": "a15a729ac5381898d9271ebbf3d83522",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/blog/20261215-openEuler Agent Infra-06/20261215-openEuler Agent Infra-06.html": {
+      "md5": "53204960692e089b3950a784292f9044",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/blog/20261216-openEuler IB-Robot/20261216-openEuler IB-Robot.html": {
+      "md5": "2c2a720f9200859d67283cce0286e912",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/blog/20261224-openEuler-AI/20261224-openEuler-AI.html": {
+      "md5": "2a561e95cb9fdd363625a9c4a0a91ec0",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
     },
     "/zh/blog/Benshuai5D/2021-06-10-build-bishengJDK-rpm-package.html": {
       "md5": "d51b9f3047d9478413b5a526809bcac0",
@@ -8445,11 +8505,17 @@
       "lastChanged": "2026-12-11T04:30:59.754Z",
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
+    "/zh/news/20261103-openEuler-RISC-V-2026/20261103-openEuler-RISC-V-2026.html": {
+      "md5": "545cede2e25abce63f4d1f2698fd7042",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
     "/zh/news/20261104-openEuler-Monthly-Bulletin-10/20261104-openEuler-Monthly-Bulletin-10.html": {
-      "md5": "410199091df3d41c93b258eaa4862c0b",
+      "md5": "c58ef7126eb5aa2ba2d41bc545ddd8f0",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
     },
     "/zh/news/20261106-openEuler SkillHub/20261106-openEuler SkillHub.html": {
       "md5": "5c744bf4126552c02a7a114efd85309e",
@@ -8498,6 +8564,36 @@
       "firstSeen": "2026-12-11T04:30:59.754Z",
       "lastChanged": "2026-12-11T04:30:59.754Z",
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+    },
+    "/zh/news/20261123-openEuler-Hong Kong/20261123-openEuler-Hong Kong.html": {
+      "md5": "a84f58b9f5f08e4f17cf5d6fa521995e",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/news/20261208-openEuler-Monthly-Bulletin-11/20261208-openEuler-Monthly-Bulletin-11.html": {
+      "md5": "c38f14ca3849af9874684f87d8910171",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/news/20261209-openEuler Hong Kong-Lingnan University/20261209-openEuler Hong Kong-Lingnan University.html": {
+      "md5": "e26af41b6d75447916d6ea819ebed09d",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/news/20261214-openEuler HECOS 1.0/20261214-openEuler HECOS 1.0.html": {
+      "md5": "c44df0407ea6f7f2769cad5079bc3ea1",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    },
+    "/zh/news/26261221-openEuler-Q4/26261221-openEuler-Q4.html": {
+      "md5": "6cb002a000987812d22a4e0e7b07d5af",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
     },
     "/zh/news/FangTian SIG成立/FangTianSIG.html": {
       "md5": "6d07d387c33dd2ce4b9fd08d7f5f3c8a",
@@ -10352,6 +10448,12 @@
       "firstSeen": "2026-12-11T04:30:59.754Z",
       "lastChanged": "2026-12-11T04:30:59.754Z",
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+    },
+    "/zh/showcase/finance/20261225-Chongqing Bank Case/20261225-Chongqing Bank Case.html": {
+      "md5": "4e053cf161f22618c394b89512f0f5da",
+      "firstSeen": "2026-12-25T14:38:45.959Z",
+      "lastChanged": "2026-12-25T14:38:45.959Z",
+      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
     },
     "/zh/showcase/finance/20mou/20mou.html": {
       "md5": "f4c09f3341e2473327ce99707d50d966",

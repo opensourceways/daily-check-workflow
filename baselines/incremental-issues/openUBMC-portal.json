@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24T14:53:33.206Z",
+  "updatedAt": "2026-12-25T14:50:20.427Z",
   "dims": {
     "tdk": {
       "/en/blogs/cla/": {
@@ -89,10 +89,10 @@
       },
       "/zh/download/community/detail/openUBMC 25.12 LTS SP4/": {
         "details": [
-          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 26.12 LTS 白皮书/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"openUBMC\""
+          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 26.12 白皮书/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/ 等 4 页）：\"openUBMC\""
         ],
         "since": "2026-12-15T03:33:22.394Z",
-        "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       },
       "/zh/news/202511-docs-update/": {
         "details": [
@@ -134,35 +134,28 @@
           "description 跨页重复（与 /zh/version/latest/）：\"openUBMC 25.12 LTS SP4 版本是基于 openUBMC 25.12 LTS SP3 发布的补丁版本，…\""
         ],
         "since": "2026-12-24T14:53:33.206Z",
-        "commit": "c96d350164ff29042173b55b3b1b21a020ac6ec9"
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       },
       "/zh/version/25.03/": {
         "details": [
           "description 跨页重复（与 /en/version/25.03/）：\"作为25年首版本，openUBMC 25.03 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以自由复制…\""
         ],
         "since": "2026-12-15T03:33:22.394Z",
-        "commit": "c96d350164ff29042173b55b3b1b21a020ac6ec9"
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       },
       "/zh/version/25.06/": {
         "details": [
           "description 跨页重复（与 /en/version/25.06/）：\"作为25年第二个创新版本，openUBMC 25.06 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
         ],
         "since": "2026-12-15T03:33:22.394Z",
-        "commit": "c96d350164ff29042173b55b3b1b21a020ac6ec9"
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       },
       "/zh/version/25.09/": {
         "details": [
           "description 跨页重复（与 /en/version/25.09/）：\"作为25年第三个创新版本，openUBMC 25.09 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
         ],
         "since": "2026-12-15T03:33:22.394Z",
-        "commit": "ce482e0932a6d9388ca5b92787e851baba9c3248"
-      },
-      "/zh/version/26.09/": {
-        "details": [
-          "description 跨页重复（与 /zh/version/latest/）：\"作为26年第3个创新版本，openUBMC 26.09 采用木兰宽松许可证 2.0（Mulan PSL v2），用户可以…\""
-        ],
-        "since": "2026-12-15T03:33:22.394Z",
-        "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       },
       "/zh/version/latest/": {
         "details": [
@@ -171,13 +164,13 @@
         "since": "2026-12-15T03:33:22.394Z",
         "commit": "c96d350164ff29042173b55b3b1b21a020ac6ec9"
       },
-      "/zh/whitepapers/openUBMC 26.12 LTS 白皮书/": {
+      "/zh/whitepapers/openUBMC 26.12 白皮书/": {
         "details": [
-          "title 跨页重复（与 /zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"白皮书详情 \\| 白皮书 \\| openUBMC社区\"",
-          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"openUBMC\""
+          "title 跨页重复（与 /zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/、/zh/whitepapers/openUBMC 管理系统技术白皮书/）：\"白皮书详情 \\| 白皮书 \\| openUBMC社区\"",
+          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/ 等 4 页）：\"openUBMC\""
         ],
-        "since": "2026-12-15T03:33:22.394Z",
-        "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+        "since": "2026-12-25T14:50:20.427Z",
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       },
       "/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/": {
         "details": [
@@ -186,6 +179,14 @@
         ],
         "since": "2026-12-15T03:33:22.394Z",
         "commit": "b6818e88ad23760eb33ab50814e1b8f187cbfc71"
+      },
+      "/zh/whitepapers/openUBMC 管理系统技术白皮书/": {
+        "details": [
+          "title 跨页重复（与 /zh/whitepapers/openUBMC 26.12 白皮书/、/zh/whitepapers/openUBMC 服务器硬件遥测技术白皮书/）：\"白皮书详情 \\| 白皮书 \\| openUBMC社区\"",
+          "description 跨页重复（与 /en/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/download/community/detail/openUBMC 25.12 LTS SP4/、/zh/whitepapers/openUBMC 26.12 白皮书/ 等 4 页）：\"openUBMC\""
+        ],
+        "since": "2026-12-25T14:50:20.427Z",
+        "commit": "c51cc42c21772061d5ca577f2920b4aa5cde0f3d"
       }
     },
     "jsonld": {}
