@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T14:44:04.724Z",
-  "sourceCommit": "f548e7377c69f2581f061864ef0ee634f3617e60",
+  "updatedAt": "2026-12-26T14:08:41.101Z",
+  "sourceCommit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -10,10 +10,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/en/": {
-      "md5": "a69bc21919a172c0fbe3906b25a31966",
+      "md5": "163190ea40a20837ca9ba14eded15f69",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-25T14:44:04.724Z",
-      "commit": "f548e7377c69f2581f061864ef0ee634f3617e60"
+      "lastChanged": "2026-12-26T14:08:41.101Z",
+      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
     },
     "/en/about-us/": {
       "md5": "307cad9e25a8757a82480a5fef88304b",
@@ -382,10 +382,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/en/member/": {
-      "md5": "952dc21ddecb9ec2c167bacecab41f4b",
+      "md5": "817b8fb3eefb77a3b5c5cd262e8a7310",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-26T14:08:41.101Z",
+      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
     },
     "/en/member/detail/": {
       "md5": "5885da224b722313366392c2812bf2e9",
@@ -538,10 +538,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/zh/": {
-      "md5": "56d7cd9e610b65b713daa71a374791dc",
+      "md5": "9c1c476542cce397a216fd3c9c726552",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-25T14:44:04.724Z",
-      "commit": "f548e7377c69f2581f061864ef0ee634f3617e60"
+      "lastChanged": "2026-12-26T14:08:41.101Z",
+      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
     },
     "/zh/about-us/": {
       "md5": "1ff0bd1fbb194806b2d33efc8dae26f7",
@@ -5362,10 +5362,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/member/": {
-      "md5": "2e0a06271097dc6bbf392ab8939c1fee",
+      "md5": "942de5bb19d13aa4e1fc94d1d587211f",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-26T14:08:41.101Z",
+      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
     },
     "/zh/member/detail/": {
       "md5": "1a8660d3a11e3c11e4d11573a094b621",

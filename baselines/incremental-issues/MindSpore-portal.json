@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T14:54:45.203Z",
+  "updatedAt": "2026-12-26T14:12:26.424Z",
   "dims": {
     "tdk": {
       "/": {
@@ -8,7 +8,7 @@
           "description 跨页重复（与 /news/detail/）：\"华为开源自研AI框架MindSpore。自动微分、并行加持，一次训练，可多场景部署。支持端边云全场景的深度学习训练推理框…\""
         ],
         "since": "2026-12-15T03:30:58.305Z",
-        "commit": "a5e45dc94a47bb9beb167f7256b27b3bacc18f1d"
+        "commit": "3dd45c53ad86c40151eef24be647fecd38f525b7"
       }
     },
     "jsonld": {
