@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T14:14:52.871Z",
+  "updatedAt": "2026-12-27T14:31:31.069Z",
   "sourceCommit": "906a6594db1181d6ae0145f57080e96a82bc6c19",
   "pages": {
     "/200.html": {
@@ -1594,9 +1594,9 @@
       "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
     },
     "/zh/sig/apply/": {
-      "md5": "2e4d9d505be5285162d7d41d57f4eb00",
+      "md5": "1e49b5ffbb6e38179909470f0728ae85",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
+      "lastChanged": "2026-12-27T14:31:31.069Z",
       "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
     },
     "/zh/sig/infrastructure/": {
