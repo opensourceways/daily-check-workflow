@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-11T04:45:26.569Z",
-  "sourceCommit": "36e503ed1ca77bd0fb59bd0f8c6de39e338825e9",
+  "updatedAt": "2026-12-28T17:50:03.007Z",
+  "sourceCommit": "45a5ede12c4fc20b429d9aadb634254626746b68",
   "pages": {
     "/": {
       "md5": "d310a40483f9399dd7ed1712e0fdd702",
@@ -310,10 +310,10 @@
       "commit": "36e503ed1ca77bd0fb59bd0f8c6de39e338825e9"
     },
     "/zh/": {
-      "md5": "a22930bbdcf64e66f55e5e47fc3b5671",
+      "md5": "d5fa3904ea686d810acc0f2eafde3d26",
       "firstSeen": "2026-12-11T04:45:26.569Z",
-      "lastChanged": "2026-12-11T04:45:26.569Z",
-      "commit": "36e503ed1ca77bd0fb59bd0f8c6de39e338825e9"
+      "lastChanged": "2026-12-28T17:50:03.007Z",
+      "commit": "45a5ede12c4fc20b429d9aadb634254626746b68"
     },
     "/zh/conduct/": {
       "md5": "cba08697d675838ddee8653e01f2577a",

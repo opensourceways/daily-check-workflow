@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T14:31:31.069Z",
-  "sourceCommit": "906a6594db1181d6ae0145f57080e96a82bc6c19",
+  "updatedAt": "2026-12-28T17:48:51.578Z",
+  "sourceCommit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17",
   "pages": {
     "/200.html": {
       "md5": "25b970d4277879504d458212b3a410df",
@@ -178,10 +178,10 @@
       "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
     },
     "/en/download/": {
-      "md5": "429266f6488285b3b6a71776a15109f0",
+      "md5": "59439f50e2facef716d7fb499afa330a",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-21T16:53:38.259Z",
-      "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/en/download/business-releases/": {
       "md5": "78c250238e11a1e51755f91483d75980",
@@ -238,10 +238,10 @@
       "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
     },
     "/en/download/community/detail/openUBMC 25.12 LTS SP4/": {
-      "md5": "3a44b7750f47b31990f28649987506f4",
+      "md5": "248ac457509bcd51425567e0c7ae89f7",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-21T16:53:38.259Z",
-      "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/en/download/community/detail/openUBMC 25.12 LTS/": {
       "md5": "fd9ad25c6c92a7c9b414424113e74346",
@@ -268,10 +268,10 @@
       "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
     },
     "/en/download/community/latest/": {
-      "md5": "c0d265db073fb1863f3dd309829b9887",
+      "md5": "c610b83b52ea60d3d3ea86e68eacca2f",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-21T16:53:38.259Z",
-      "commit": "76d733e65bcf0d983eea6aba9d7b69b69ea5490e"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/en/download/lifecycle/": {
       "md5": "c4f3b5d5ffc1cd55ffba37c4ac748a21",
@@ -514,10 +514,10 @@
       "commit": "e103f238f0d18bc0a8202503d85fd50162bac65e"
     },
     "/zh/": {
-      "md5": "d4d2558e1e3f798677617a40cebbbae0",
+      "md5": "fa4b7eee9cb7e3032fdb831cddb6b6eb",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/ai-coding-assistants/": {
       "md5": "750f6ef28f628463ea5eb7bd6ca5953d",
@@ -856,10 +856,10 @@
       "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
     },
     "/zh/download/": {
-      "md5": "82604044961a9a7151f948ad2a155be9",
+      "md5": "dfc8b12703cebf998403d52d3a05daef",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/download/business-releases/": {
       "md5": "5c1f85b1d011c7b376752ee954df3306",
@@ -916,10 +916,10 @@
       "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
     },
     "/zh/download/community/detail/openUBMC 25.12 LTS SP4/": {
-      "md5": "a2a9217d03523455ae8ce25be76977c6",
+      "md5": "45022ff516264b37a91e433fd405dc0b",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/download/community/detail/openUBMC 25.12 LTS/": {
       "md5": "fda9130730edd19bb31bfbcebf6f7576",
@@ -946,10 +946,10 @@
       "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
     },
     "/zh/download/community/latest/": {
-      "md5": "c1816919ee3368fe1b46d17c1f82612e",
+      "md5": "3e8ca63ce22a365b29a5945c44a6914f",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/download/lifecycle/": {
       "md5": "6a6aa5d8dd907e36d3dd20f1a603df8d",
@@ -1708,58 +1708,58 @@
       "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
     },
     "/zh/version/25-12-LTS-SP3/": {
-      "md5": "d7885dc07a6e409e2fb7404dd8b7d3a0",
+      "md5": "97fc3aaca47a0f0e3ad07e98b540d65a",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/25-12-LTS-SP4/": {
-      "md5": "1d699cdded55b2e6afb6ce637a3f8652",
+      "md5": "6abecc25e6c571ee835523c2ab37f4c9",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/25.03/": {
-      "md5": "1af78d290935db8dc0b94cb06258ebdd",
+      "md5": "36c94967abb7dec0edd88d37ed03b96b",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/25.06/": {
-      "md5": "afe954b1e2548b0b9edbdaca4649fa3f",
+      "md5": "067de769bbca80a217d67bb4ce8207c9",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/25.09/": {
-      "md5": "0b92ee13de79d5f3091cbd8cba78e396",
+      "md5": "04b2f5172529e8891bebf5b525b4c7f5",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/25.12/": {
-      "md5": "dca271d8e63c2ddad208ce91dce862ff",
+      "md5": "a6a1f1fa188bd07fa086338490afd826",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/26.03/": {
-      "md5": "52053adb22db4ff8e5f019869c1f1684",
+      "md5": "7a61739336be32429a2eecb58173aade",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/26.06/": {
-      "md5": "a849698c339d2090ad3536cbd401e581",
+      "md5": "bca586bc004071a8cb24f6ab63835772",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/26.09/": {
-      "md5": "0b25def6f2665a024f6483c5d98332ea",
+      "md5": "461e02b27b7f0554f8ff163098ded8ec",
       "firstSeen": "2026-12-11T04:44:21.163Z",
-      "lastChanged": "2026-12-26T14:14:52.871Z",
-      "commit": "906a6594db1181d6ae0145f57080e96a82bc6c19"
+      "lastChanged": "2026-12-28T17:48:51.578Z",
+      "commit": "9413f85a51afa93a2bd15b2ba95f37b1c2360e17"
     },
     "/zh/version/latest/": {
       "md5": "e5d9360c16820f7e5259fcf2e4048ac7",

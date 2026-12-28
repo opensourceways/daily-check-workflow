@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T14:38:45.959Z",
-  "sourceCommit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187",
+  "updatedAt": "2026-12-28T17:37:33.557Z",
+  "sourceCommit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f",
   "pages": {
     "/404.html": {
       "md5": "36d1f34db02b8d4e08427af8fb9e308b",
@@ -22,10 +22,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/en/": {
-      "md5": "fb035907e2bb95b273289583d485784a",
+      "md5": "ef8881202bb522462c3d34a964c17345",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-28T17:37:33.557Z",
+      "commit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f"
     },
     "/en/annual-report/openEuler-annual-report-2024/": {
       "md5": "a654d7ea8ab64477569af9b514f8ef36",
@@ -1846,10 +1846,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/en/interaction/summit-list/summit2026/": {
-      "md5": "fc6d5f238898a8654a9403f531cb27a8",
+      "md5": "e2695689756af73534ad20e8bddfce5f",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-28T17:37:33.557Z",
+      "commit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f"
     },
     "/en/learn/mooc/": {
       "md5": "42001a687d5bb91f10b254e29aa3a777",
@@ -2986,10 +2986,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/zh/": {
-      "md5": "181e7745a7434ca8d429912cff13f07b",
+      "md5": "5ade0f53bd54385260ef76e00dc57450",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-28T17:37:33.557Z",
+      "commit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f"
     },
     "/zh/annual-report/openEuler-annual-report-2024/": {
       "md5": "824c1cd5523fc535c82fbcc6adf27f92",
@@ -5968,10 +5968,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/zh/interaction/summit-list/summit2026/": {
-      "md5": "2eee4683a1f7eacf9ea40a5f21646fbd",
+      "md5": "2c3b51a79e0fd6e706f7f1ff2ab90513",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-28T17:37:33.557Z",
+      "commit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f"
     },
     "/zh/internship/": {
       "md5": "0b69f8a1ce1d38e294cc501a6ff65df2",

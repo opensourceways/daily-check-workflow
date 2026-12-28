@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27T14:25:26.183Z",
-  "sourceCommit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8",
+  "updatedAt": "2026-12-28T17:42:46.254Z",
+  "sourceCommit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -10,10 +10,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/en/": {
-      "md5": "967652259a3e69419e75faba865b8a01",
+      "md5": "ad74f1185a6b879bccab75f3eb7c4946",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-27T14:25:26.183Z",
-      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/en/about-us/": {
       "md5": "307cad9e25a8757a82480a5fef88304b",
@@ -538,10 +538,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/zh/": {
-      "md5": "7ed25ec52a16ae4f5c45f8e9856f33aa",
+      "md5": "acab16364a054bbdbff98afb3797109c",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-27T14:25:26.183Z",
-      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/about-us/": {
       "md5": "1ff0bd1fbb194806b2d33efc8dae26f7",
@@ -5386,10 +5386,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/news/": {
-      "md5": "4e2ea0d28a790c2dcffe04c7d8f39205",
+      "md5": "98566135bdcdc0ec4c137e84a51be834",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/news/2020-03-20/20200320.html": {
       "md5": "05d7db5f1263a34c6766f53c22db67be",
@@ -6520,10 +6520,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/news/2025-03-31/": {
-      "md5": "060168c10e326b8ea898e1c6f246819a",
+      "md5": "777acf07e4bc730dc7023b927c3f14b4",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/news/2025-05-06/": {
       "md5": "ce1634715e0e1aa177c5346dd1904883",
@@ -6771,11 +6771,29 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
+    "/zh/news/2026-07-31/": {
+      "md5": "a0349852d70cd8ee54ae3ba44bde014b",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-08-07/": {
+      "md5": "4c09dd04fba058830a3e242a0845221a",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-08-24/": {
+      "md5": "0dbc90e62f110eb4fa59778a8679e910",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
     "/zh/news/2026-08-30/": {
-      "md5": "773c1f50089b04aa9f0e482d1efda73a",
+      "md5": "87e5fe9bf5d1e692d8cdb2db360a5c3c",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/news/2026-09-03/": {
       "md5": "9010d53706b63965410008ce180f76ad",
@@ -6783,11 +6801,59 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
+    "/zh/news/2026-09-18/": {
+      "md5": "9bf0b12f1a6d27e637a535b3153a62f7",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-09-20/": {
+      "md5": "593dca896b16f1f1997badabb2fbe45e",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-09-21/": {
+      "md5": "e65b773e784944e95d686dfaa92c8f40",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-09-23-12/": {
+      "md5": "d74becab4873727ba128779375526137",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-09-23-13/": {
+      "md5": "8bdaf2c9b4ca2120cb8e4e55e73c5f3d",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-09-28/": {
+      "md5": "246fa54a9b13087b69e59f98ae1177e5",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-09-30/": {
+      "md5": "06addc2fb5546f84e252009468eac97c",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
     "/zh/news/2026-10-10/": {
       "md5": "f4d5d94609221eeeac3f79e4fad6ecc1",
       "firstSeen": "2026-12-12T00:25:29.312Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+    },
+    "/zh/news/2026-10-21/": {
+      "md5": "c653ba65879e0f29ebb7824dca07366e",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/news/2026-11-10/": {
       "md5": "6e89bf2bfe04e8ee85a0a880a8126f63",
@@ -6795,11 +6861,65 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
+    "/zh/news/2026-11-17/": {
+      "md5": "412a2f2e0bb4a1d4d2191198386486a1",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-11-18/": {
+      "md5": "85a22acabef96ea11d3e0e83329240b0",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-11-26/": {
+      "md5": "74aa059c425d81e4dbe53323915926d9",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-11-28/": {
+      "md5": "525eeb64cf8889ac97f0b4a4c0e8649b",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
     "/zh/news/2026-12-09/": {
       "md5": "814bfa4fbb1871e10d0450d9895d38e7",
       "firstSeen": "2026-12-16T03:00:55.714Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+    },
+    "/zh/news/2026-12-12/": {
+      "md5": "219727d021749f912188bbd4d56b3775",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-12-16/": {
+      "md5": "0588a6d99c02807a8bfc149a031319f6",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-12-17/": {
+      "md5": "2548ff21302465cd5f350a902f3a876d",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-12-18-29/": {
+      "md5": "9c3c4634887cf86fd75340ed98631c76",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+    },
+    "/zh/news/2026-12-18/": {
+      "md5": "633241505100dc651743f3b5f3a4bf9c",
+      "firstSeen": "2026-12-28T17:42:46.254Z",
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/notifications/": {
       "md5": "886142def424695f1ff92e5a0def55e3",
@@ -6946,10 +7066,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/summit/summit2026/": {
-      "md5": "583d98baa043dcc377128253d0ce6c59",
+      "md5": "f4b15436c46dcae5d514520201b74f46",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/team-up/": {
       "md5": "a4c854cc6d9a13366f2e282713dc378e",
@@ -6994,10 +7114,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/user-practice/": {
-      "md5": "1b6609ce3d940a36ea97954db0d26929",
+      "md5": "7fdadf1fbe5ad543d95cea38cc15035f",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/user-practice/ai/huimeikeji/": {
       "md5": "0b4aa373461d887305f584b5adee302f",
@@ -7095,12 +7215,6 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/carrier/liantong-ziyuan/": {
-      "md5": "229f7642b821fc5bcbb330640f9295b8",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/carrier/liantong2/": {
       "md5": "ef20017840d2ab0bbbc59cc7861c59fb",
       "firstSeen": "2026-12-12T00:25:29.312Z",
@@ -7131,12 +7245,6 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/carrier/zhejiangyidong-crm/": {
-      "md5": "b0d708ef976c5c39c5c0c1c6e4d98b37",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/carrier/zhejiangyidong/": {
       "md5": "ab4e31c153706fc1107de5092eac2d63",
       "firstSeen": "2026-12-12T00:25:29.312Z",
@@ -7146,12 +7254,6 @@
     "/zh/user-practice/carrier/zhongguoliantong/": {
       "md5": "592ca883c76c594b6e9dee98d438dec6",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
-    "/zh/user-practice/carrier/zhongyizaixian/": {
-      "md5": "05ca3e069fb1afce6184a160eab8c585",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
@@ -7203,12 +7305,6 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/energy/guojiadianwang2/": {
-      "md5": "e54bda97fdb6f91a4fb63a01c3d1ccd2",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/energy/guojianengyuan/": {
       "md5": "77826d9b80c734e2e06b0e59835bd1f5",
       "firstSeen": "2026-12-12T00:25:29.312Z",
@@ -7224,12 +7320,6 @@
     "/zh/user-practice/energy/szzhonghaiyou/": {
       "md5": "e64907460f92afff9db01f9b4d878db5",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
-    "/zh/user-practice/finance/bohai-hegui/": {
-      "md5": "dc382d0fc13af91366c769cf24431e37",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
@@ -7281,12 +7371,6 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/finance/huaan-pingtai/": {
-      "md5": "3f4ad4a483797516fe4985aa0a43367b",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/finance/huaanzhengquan/": {
       "md5": "fefc3b491c4e2269fc66c4accbb6ae1b",
       "firstSeen": "2026-12-12T00:25:29.312Z",
@@ -7302,12 +7386,6 @@
     "/zh/user-practice/finance/jshbank/": {
       "md5": "62606e04c3b7200f5a43936ded08a849",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
-    "/zh/user-practice/finance/minsheng-rongzai/": {
-      "md5": "81c6ae49de108bdb864b7585ba3f4c62",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
@@ -7330,10 +7408,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/user-practice/finance/shangzhengsuo/": {
-      "md5": "dbe66678e3ef0c7ef265e3e645c0e7d6",
+      "md5": "1ca4d9989d58ba27fb4390d42c1b472a",
       "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/user-practice/finance/sichuantianfuyinhang/": {
       "md5": "0c40ac6d58b08e4886f5c6a718ec1067",
@@ -7371,21 +7449,9 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/finance/youzheng-xinhexin/": {
-      "md5": "6a3289fef174d6250ca95d421d545280",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/finance/youzheng/": {
       "md5": "23799442e1bb3a05a916b49ce3ee0711",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
-    "/zh/user-practice/finance/zhonghua-kunpeng/": {
-      "md5": "8d58661da7db67129ff8ee516f69660c",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
@@ -7407,12 +7473,6 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/government/zhengwuyun/": {
-      "md5": "4da3b6b232ef4a48dbd7d2136352a01e",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/government/zizhuchuangxinyun/": {
       "md5": "0c1cf42fdbbffa74ba22889a973d1b3f",
       "firstSeen": "2026-12-16T17:59:32.213Z",
@@ -7425,21 +7485,9 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/internet/jingdongyun-stardb/": {
-      "md5": "fae7926fd5fd6b8730841bc8a4bb866a",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/manufacture/biyadi/": {
       "md5": "37e621c6691efca121ea30b716615709",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
-    "/zh/user-practice/manufacture/biyadi2/": {
-      "md5": "1684b057b60a6d8aa18e934852e4a5ed",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
@@ -7479,12 +7527,6 @@
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
-    "/zh/user-practice/medical/nanjingweijianwei2/": {
-      "md5": "73dafbcc53110a58663df5e5e13b94db",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
     "/zh/user-practice/medical/sdent/": {
       "md5": "c515d385b7b2172b8feafa024a72a2b3",
       "firstSeen": "2026-12-12T00:25:29.312Z",
@@ -7504,10 +7546,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/user-practice/others/meizibeibo/": {
-      "md5": "1791813e604b86eaa9d7466607183a22",
+      "md5": "98dba5f1da8c77ef0e1bd396128ca067",
       "firstSeen": "2026-12-16T17:59:32.213Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-28T17:42:46.254Z",
+      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
     },
     "/zh/user-practice/others/smartx/": {
       "md5": "7a5a073fc05a4f642f439241978edced",
@@ -7536,12 +7578,6 @@
     "/zh/user-practice/others/zjpost/": {
       "md5": "14268e575a2be7bf004156c51d10ad97",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
-    },
-    "/zh/user-practice/transport/liaoningjiaotong/": {
-      "md5": "a420253b146f4e12eb032dad25cebb9f",
-      "firstSeen": "2026-12-16T17:59:32.213Z",
       "lastChanged": "2026-12-21T16:51:09.226Z",
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
