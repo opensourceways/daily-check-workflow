@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `scripts/checks/collect-issues-dashboard.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-28T15:18:20.617Z
+> 生成时间：2026-12-29T14:21:55.151Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -13,7 +13,7 @@
 | openEuler 文档（openEuler-docs） | 1 | 1 | 0 |
 | openGauss 官网（openGauss-portal） | 4 | 0 | 4 |
 | openGauss 文档（openGauss-docs） | 4 | 0 | 4 |
-| MindSpore 官网（MindSpore-portal） | 7 | 1 | 6 |
+| MindSpore 官网（MindSpore-portal） | 7 | 0 | 7 |
 | MindSpore 文档（MindSpore-docs） | 2 | 0 | 2 |
 | openUBMC 官网（openUBMC-portal） | 16 | 0 | 16 |
 | openUBMC 文档（openUBMC-docs） | 4 | 0 | 4 |
@@ -41,7 +41,7 @@
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
 | HTML Semantic | [#455](https://atomgit.com/opengauss/website/issues/455) openGauss 官网（openGauss-portal）：抽样页面 HTML 语义化检查发现 25 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
-| Incremental TDK | [#520](https://atomgit.com/opengauss/website/issues/520) openGauss 官网（openGauss-portal）：34 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-16 | 2026-12-22 |
+| Incremental TDK | [#520](https://atomgit.com/opengauss/website/issues/520) openGauss 官网（openGauss-portal）：23 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-16 | 2026-12-29 |
 | Link Check | [#464](https://atomgit.com/opengauss/website/issues/464) openGauss 官网（openGauss-portal）：发现 111 个失效链接 | open（未关闭） | — | 2026-11-03 | 2026-11-03 |
 | TDK Duplicate | [#477](https://atomgit.com/opengauss/website/issues/477) openGauss 官网（openGauss-portal）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | — | 2026-11-20 | 2026-12-23 |
 
@@ -58,7 +58,7 @@
 
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
-| HTML Semantic | [#305](https://atomgit.com/mindspore/mindspore-portal/issues/305) MindSpore 官网（MindSpore-portal）：抽样页面 HTML 语义化检查发现 199 处规范问题 | open（未关闭） | [!1985](https://atomgit.com/mindspore/mindspore-portal/merge_requests/1985)（已合并） | 2026-10-28 | 2026-10-28 |
+| HTML Semantic | [#305](https://atomgit.com/mindspore/mindspore-portal/issues/305) MindSpore 官网（MindSpore-portal）：抽样页面 HTML 语义化检查发现 199 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
 | Incremental JSON-LD | [#349](https://atomgit.com/mindspore/mindspore-portal/issues/349) MindSpore 官网（MindSpore-portal）：4 个增量页面存在 JSON-LD 硬性错误 | open（未关闭） | — | 2026-12-22 | 2026-12-27 |
 | Incremental TDK | [#341](https://atomgit.com/mindspore/mindspore-portal/issues/341) MindSpore 官网（MindSpore-portal）：1 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-15 | 2026-12-27 |
 | JSON-LD | [#298](https://atomgit.com/mindspore/mindspore-portal/issues/298) MindSpore 官网（MindSpore-portal）：JSON-LD 规范问题（2 类） | open（未关闭） | — | 2026-10-26 | 2026-10-26 |
@@ -124,7 +124,7 @@
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
 | HTML Semantic | [#47](https://atomgit.com/hifloat/hifloat-portal/issues/47) HiFloat（HiFloat）：抽样页面 HTML 语义化检查发现 22 处规范问题 | open（未关闭） | — | 2026-10-28 | 2026-10-28 |
-| Incremental JSON-LD | [#69](https://atomgit.com/hifloat/hifloat-portal/issues/69) HiFloat（HiFloat）：1 个增量页面存在 JSON-LD 硬性错误 | open（未关闭） | — | 2026-12-13 | 2026-12-20 |
+| Incremental JSON-LD | [#69](https://atomgit.com/hifloat/hifloat-portal/issues/69) HiFloat（HiFloat）：1 个增量页面存在 JSON-LD 硬性错误 | open（未关闭） | — | 2026-12-13 | 2026-12-29 |
 | Incremental TDK | [#71](https://atomgit.com/hifloat/hifloat-portal/issues/71) HiFloat（HiFloat）：2 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-22 | 2026-12-22 |
 | JSON-LD | [#46](https://atomgit.com/hifloat/hifloat-portal/issues/46) HiFloat（HiFloat）：JSON-LD 规范问题（1 类） | open（未关闭） | — | 2026-10-26 | 2026-10-26 |
 | llms.txt | [#45](https://atomgit.com/hifloat/hifloat-portal/issues/45) HiFloat（HiFloat）：llms.txt 规范问题（1 项） | open（未关闭） | — | 2026-10-24 | 2026-10-24 |
