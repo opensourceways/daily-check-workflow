@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T17:51:23.603Z",
+  "updatedAt": "2026-12-29T15:57:43.521Z",
   "dims": {
     "tdk": {
       "/zh/news/20260610/": {
@@ -24,7 +24,7 @@
           "@context 异常：@context 异常: 缺失"
         ],
         "since": "2026-12-12T23:15:01.405Z",
-        "commit": "026b1961009cd664e29c3d176fbcb4f1b57ba2c2"
+        "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
       }
     }
   }

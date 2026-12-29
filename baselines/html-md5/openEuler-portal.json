@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T17:37:33.557Z",
-  "sourceCommit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f",
+  "updatedAt": "2026-12-29T15:43:34.745Z",
+  "sourceCommit": "6b8b3f7d8ec3ba723e47697c959cce022a87cb66",
   "pages": {
     "/404.html": {
       "md5": "36d1f34db02b8d4e08427af8fb9e308b",
@@ -4365,6 +4365,24 @@
       "lastChanged": "2026-12-25T14:38:45.959Z",
       "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
     },
+    "/zh/blog/20261225-Agent Skill/20261225-Agent Skill.html": {
+      "md5": "25ffd8831a2929370ffbaeaba9847624",
+      "firstSeen": "2026-12-29T15:43:34.745Z",
+      "lastChanged": "2026-12-29T15:43:34.745Z",
+      "commit": "6b8b3f7d8ec3ba723e47697c959cce022a87cb66"
+    },
+    "/zh/blog/20261226-MemFabric GVA -Mooncake/20261226-MemFabric GVA -Mooncake.html": {
+      "md5": "e6fb4a8418589af0778f3d0244244ac3",
+      "firstSeen": "2026-12-29T15:43:34.745Z",
+      "lastChanged": "2026-12-29T15:43:34.745Z",
+      "commit": "6b8b3f7d8ec3ba723e47697c959cce022a87cb66"
+    },
+    "/zh/blog/20261229-vLLM-Omni/20261229-vLLM-Omni.html": {
+      "md5": "b6e78f432dd8e7c62744cf1ff41394b4",
+      "firstSeen": "2026-12-29T15:43:34.745Z",
+      "lastChanged": "2026-12-29T15:43:34.745Z",
+      "commit": "6b8b3f7d8ec3ba723e47697c959cce022a87cb66"
+    },
     "/zh/blog/Benshuai5D/2021-06-10-build-bishengJDK-rpm-package.html": {
       "md5": "d51b9f3047d9478413b5a526809bcac0",
       "firstSeen": "2026-12-11T04:30:59.754Z",
@@ -8589,11 +8607,11 @@
       "lastChanged": "2026-12-25T14:38:45.959Z",
       "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
     },
-    "/zh/news/26261221-openEuler-Q4/26261221-openEuler-Q4.html": {
-      "md5": "6cb002a000987812d22a4e0e7b07d5af",
-      "firstSeen": "2026-12-25T14:38:45.959Z",
-      "lastChanged": "2026-12-25T14:38:45.959Z",
-      "commit": "c48f308f14d8dd02e7ae741b0da7fc17170bd187"
+    "/zh/news/20261221-openEuler-Q4/26261221-openEuler-Q4.html": {
+      "md5": "873b9df707238482426fbb9f8ec44975",
+      "firstSeen": "2026-12-29T15:43:34.745Z",
+      "lastChanged": "2026-12-29T15:43:34.745Z",
+      "commit": "6b8b3f7d8ec3ba723e47697c959cce022a87cb66"
     },
     "/zh/news/FangTian SIG成立/FangTianSIG.html": {
       "md5": "6d07d387c33dd2ce4b9fd08d7f5f3c8a",
