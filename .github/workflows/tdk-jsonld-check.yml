@@ -1,8 +1,8 @@
 name: TDK & JSON-LD Full Check
 
 # 2026-10：原 json-ld-check.yml（每日采样）与 tdk-duplicate-check.yml 合并——
-# 两维度共用同一份 sitemap 全量页面抓取（scripts/checks/check-tdk-jsonld.mjs），
-# issue 前缀（[GEO TDK Duplicate] / [GEO JSON-LD]）、查重、双报告、报告目录均保持各维度独立。
+# 两维度共用同一份 sitemap 全量页面抓取（checks/tdk-jsonld/check.mjs），
+# issue 前缀（[GEO TDK Duplicate] / [GEO JSON-LD]）、查重、完全版挂链、报告目录均保持各维度独立。
 on:
   schedule:
     # 每周一 03:30 UTC（北京时间 11:30）
@@ -72,7 +72,7 @@ jobs:
           if [ "${{ inputs.force_check }}" = "true" ]; then
             ARGS="$ARGS --force"
           fi
-          node scripts/checks/check-tdk-jsonld.mjs $ARGS
+          node checks/tdk-jsonld/check.mjs $ARGS
 
       - name: Commit reports
         run: |
@@ -81,7 +81,7 @@ jobs:
           # 维度可单选（--dims=tdk/jsonld），本次未跑的维度目录可能在工作区不存在，
           # 直接 git add 会 fatal: pathspec did not match any files；git add --ignore-errors 也挡不住该错误。
           # Actions 默认 bash -e：须用 if 而非 "[ -e ] && git add" 短路写法。
-          for d in scheduled-reports/tdk scheduled-reports/jsonld; do
+          for d in reports/tdk reports/jsonld; do
             if [ -e "$d" ]; then git add "$d"; fi
           done
           if git diff --cached --quiet; then
@@ -89,5 +89,5 @@ jobs:
           else
             git commit -m "chore(tdk-jsonld): weekly full-site check reports"
             git pull --rebase
-            git push
+            git push || { sleep 5; git pull --rebase; git push; }   # 并发写回重试（同分支多 Action 竞态）
           fi
