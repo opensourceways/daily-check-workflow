@@ -1,8 +1,7 @@
 # HTML 元素语义化规范抽查报告
 
-- 检查时间：2026-12-30T06:30:23.271Z
-- 运行模式：提 issue（--submit-issues，dry-run）
-- 指定项目：--site=HiFloat
+- 检查时间：2026-12-30T13:01:26.586Z
+- 运行模式：提 issue（--submit-issues）
 - 规范来源：**specs/10-html-semantic/specification.md「检查细节」**（header/footer/main/h1~h6/img alt/a 的缺失·重复·层级结构判定）；06/07/08 未覆盖项（黑名单文本、外链 noopener、失效锚点、alt 质量等）为附加项
 检查抽样范围：门户类 = 首页（meta-refresh 跟随）+ 至多 4 个 sitemap 栏目页；文档类 = /zh/、/en/ 文档首页
 - 解析口径：线上静态/SSR HTML 剔除 `<script>`/`<style>`/注释/`<noscript>` 后构建元素树；不含 JS 运行时插入的 DOM
@@ -15,6 +14,15 @@
 
 | 项目 | 抽查页面数 | 检查细节(10) | 附加项(06/07/08) | 其中 warn | 不可访问 | 结论 |
 | --- | --- | --- | --- | --- | --- | --- |
+| UnifiedBus-docs（UnifiedBus-docs） | 1 | 0 | 0 | 0 | 1 | ❌ 页面不可访问 |
+| openEuler 官网（openEuler-portal） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| openEuler 文档（openEuler-docs） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| openGauss 官网（openGauss-portal） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| openGauss 文档（openGauss-docs） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| MindSpore 官网（MindSpore-portal） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| openUBMC 官网（openUBMC-portal） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| openUBMC 文档（openUBMC-docs） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
+| UnifiedBus（UnifiedBus） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
 | HiFloat（HiFloat） | - | - | - | - | - | ⏭️ 已有未关闭 issue，跳过 |
 
 ## 问题类型汇总
@@ -28,4 +36,13 @@
 
 ## 跳过/查重拦截
 
+- openEuler 官网（openEuler-portal）：已存在未关闭的 HTML 语义化 issue（#390：https://atomgit.com/openeuler/openEuler-portal/issues/390），跳过本次扫描与提单
+- openEuler 文档（openEuler-docs）：已存在未关闭的 HTML 语义化 issue（#82：https://atomgit.com/openeuler/docs-website/issues/82），跳过本次扫描与提单
+- openGauss 官网（openGauss-portal）：已存在未关闭的 HTML 语义化 issue（#455：https://atomgit.com/opengauss/website/issues/455），跳过本次扫描与提单
+- openGauss 文档（openGauss-docs）：已存在未关闭的 HTML 语义化 issue（#40：https://atomgit.com/opengauss/docs-website/issues/40），跳过本次扫描与提单
+- MindSpore 官网（MindSpore-portal）：已存在未关闭的 HTML 语义化 issue（#305：https://atomgit.com/mindspore/mindspore-portal/issues/305），跳过本次扫描与提单
+- MindSpore 文档（MindSpore-docs）：默认跳过（MindSpore-docs 本次不检查；用 --skip= 传空可强制检查）
+- openUBMC 官网（openUBMC-portal）：已存在未关闭的 HTML 语义化 issue（#318：https://atomgit.com/openUBMC/website/issues/318），跳过本次扫描与提单
+- openUBMC 文档（openUBMC-docs）：已存在未关闭的 HTML 语义化 issue（#25：https://atomgit.com/openUBMC/docs-website/issues/25），跳过本次扫描与提单
+- UnifiedBus（UnifiedBus）：已存在未关闭的 HTML 语义化 issue（#118：https://atomgit.com/unifiedbus/UnifiedBus-portal/issues/118），跳过本次扫描与提单
 - HiFloat（HiFloat）：已存在未关闭的 HTML 语义化 issue（#47：https://atomgit.com/hifloat/hifloat-portal/issues/47），跳过本次扫描与提单
