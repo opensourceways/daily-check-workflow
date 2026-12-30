@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T15:43:34.745Z",
-  "sourceCommit": "6b8b3f7d8ec3ba723e47697c959cce022a87cb66",
+  "updatedAt": "2026-12-30T14:59:26.683Z",
+  "sourceCommit": "a9b0f269d61382c5c1dfc4eb1c317f91a3ebba1b",
   "pages": {
     "/404.html": {
       "md5": "36d1f34db02b8d4e08427af8fb9e308b",
@@ -22,10 +22,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/en/": {
-      "md5": "ef8881202bb522462c3d34a964c17345",
+      "md5": "c0d20d571252353970307cb5421cfa4b",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-28T17:37:33.557Z",
-      "commit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f"
+      "lastChanged": "2026-12-30T14:59:26.683Z",
+      "commit": "a9b0f269d61382c5c1dfc4eb1c317f91a3ebba1b"
     },
     "/en/annual-report/openEuler-annual-report-2024/": {
       "md5": "a654d7ea8ab64477569af9b514f8ef36",
@@ -1600,10 +1600,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/en/community/member/": {
-      "md5": "e0a99950e45ba56b959bdf2433ed8018",
+      "md5": "bd8a25d63e9174ca89e9ebfc4de29a82",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-30T14:59:26.683Z",
+      "commit": "a9b0f269d61382c5c1dfc4eb1c317f91a3ebba1b"
     },
     "/en/community/organization/": {
       "md5": "d46764540a5dbdec54719d084296a295",
@@ -2986,10 +2986,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/zh/": {
-      "md5": "5ade0f53bd54385260ef76e00dc57450",
+      "md5": "1ea336464df91555f4711e6bf5b9c6f7",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-28T17:37:33.557Z",
-      "commit": "1bac506caa04f353c5b0bcb15b3c4801b23be75f"
+      "lastChanged": "2026-12-30T14:59:26.683Z",
+      "commit": "a9b0f269d61382c5c1dfc4eb1c317f91a3ebba1b"
     },
     "/zh/annual-report/openEuler-annual-report-2024/": {
       "md5": "824c1cd5523fc535c82fbcc6adf27f92",
@@ -5482,10 +5482,10 @@
       "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
     },
     "/zh/community/member/": {
-      "md5": "26451e4fb59bcf279172bf3aeb79627b",
+      "md5": "e1cfd57934708c4bc5fd426bfa4eba35",
       "firstSeen": "2026-12-11T04:30:59.754Z",
-      "lastChanged": "2026-12-11T04:30:59.754Z",
-      "commit": "57ee4745c522a2c823e3df6796bee1c649a323e9"
+      "lastChanged": "2026-12-30T14:59:26.683Z",
+      "commit": "a9b0f269d61382c5c1dfc4eb1c317f91a3ebba1b"
     },
     "/zh/community/organization/": {
       "md5": "84c30fc2e1fa89138e1ff9b08505b0ca",

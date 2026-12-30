@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-28T17:42:46.254Z",
-  "sourceCommit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277",
+  "updatedAt": "2026-12-30T15:03:58.985Z",
+  "sourceCommit": "462c087aa815eb81028f41b80c0fa396950cef23",
   "pages": {
     "/404.html": {
       "md5": "def118c0862ffd5ff8ff2f1440b09c8c",
@@ -10,10 +10,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/en/": {
-      "md5": "ad74f1185a6b879bccab75f3eb7c4946",
+      "md5": "1f97f914dfb241dd282ad254a2e42075",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-28T17:42:46.254Z",
-      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+      "lastChanged": "2026-12-30T15:03:58.985Z",
+      "commit": "462c087aa815eb81028f41b80c0fa396950cef23"
     },
     "/en/about-us/": {
       "md5": "307cad9e25a8757a82480a5fef88304b",
@@ -340,10 +340,10 @@
       "commit": "87a3eda267613008ea1507238f9a34441632e9ea"
     },
     "/en/download/life-cycle/": {
-      "md5": "c6d4e66aba9d3227a98d343f64be25ad",
+      "md5": "16b80b9da4658fa73d7636084a3ab9ec",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-21T16:51:09.226Z",
-      "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
+      "lastChanged": "2026-12-30T15:03:58.985Z",
+      "commit": "462c087aa815eb81028f41b80c0fa396950cef23"
     },
     "/en/events/": {
       "md5": "8fd624142f73cf032ddb7ff936198b4f",
@@ -382,10 +382,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/en/member/": {
-      "md5": "817b8fb3eefb77a3b5c5cd262e8a7310",
+      "md5": "2726261ae3a60a1faadd2f586c896cdc",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-26T14:08:41.101Z",
-      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
+      "lastChanged": "2026-12-30T15:03:58.985Z",
+      "commit": "462c087aa815eb81028f41b80c0fa396950cef23"
     },
     "/en/member/detail/": {
       "md5": "5885da224b722313366392c2812bf2e9",
@@ -538,10 +538,10 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/zh/": {
-      "md5": "acab16364a054bbdbff98afb3797109c",
+      "md5": "3f86269ac17560f3903a92d1035c50bf",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-28T17:42:46.254Z",
-      "commit": "345f4b90ba44e1587ceb7a66f67aee9e1dd16277"
+      "lastChanged": "2026-12-30T15:03:58.985Z",
+      "commit": "462c087aa815eb81028f41b80c0fa396950cef23"
     },
     "/zh/about-us/": {
       "md5": "1ff0bd1fbb194806b2d33efc8dae26f7",
@@ -5362,10 +5362,10 @@
       "commit": "0ca256e382d746fa0157fcc0e6325de4301272e3"
     },
     "/zh/member/": {
-      "md5": "942de5bb19d13aa4e1fc94d1d587211f",
+      "md5": "c62e50b488ab9a6ce58873e4ead879b7",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2026-12-26T14:08:41.101Z",
-      "commit": "af12dbb36e9ff89b25f72a2a83d6c5f423012fe8"
+      "lastChanged": "2026-12-30T15:03:58.985Z",
+      "commit": "462c087aa815eb81028f41b80c0fa396950cef23"
     },
     "/zh/member/detail/": {
       "md5": "1a8660d3a11e3c11e4d11573a094b621",

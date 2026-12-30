@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T03:34:02.813Z",
+  "updatedAt": "2026-12-30T15:12:45.775Z",
   "sourceCommit": "11929539e9a98f0352e85fca0287a7d06d48c4c2",
   "pages": {
     "/": {
@@ -52,21 +52,21 @@
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20260916/": {
-      "md5": "5aaed610d8b399dd4403706340841345",
+      "md5": "5131939101cb199e36965e77c1d5ed22",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2026-12-30T15:12:45.775Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20260922/": {
-      "md5": "41353a63a503e75ec9cc83be32d3808b",
+      "md5": "6b4b13df5339fdeddad618891567fe15",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2026-12-30T15:12:45.775Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20261030/": {
-      "md5": "7997667d098d72daf6fd302bb63c25de",
+      "md5": "80348a9bc376971f85462afe5b2c27dc",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2026-12-30T15:12:45.775Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/events/co-creation/": {
