@@ -1,8 +1,8 @@
 # Sitemap 属性规范检查报告
 
-- 检查时间：2026-12-30T06:30:10.440Z
-- 检查范围：projects.config.json 中 0 个项目（跳过：HiFloat）
-- 运行模式：提 issue（--submit-issues，dry-run）
+- 检查时间：2026-12-30T12:06:16.259Z
+- 检查范围：projects.config.json 中 4 个项目（跳过：openGauss-docs, MindSpore-portal, MindSpore-docs, openUBMC-portal, UnifiedBus, UnifiedBus-docs, HiFloat）
+- 运行模式：提 issue（--submit-issues）
 - 规范来源：docs/archive.md（sitemaps.org），specs/03-sitemap/specification.md
 - 检查项：loc（必选，绝对 URL、可访问）、lastmod（W3C 格式、非构建时间）、changefreq（有效枚举值、避免 never）、xhtml:link（多语言 alternate 完整性）
 - 特殊约定：配置了 newVersions 的项目仅检查 index 中匹配 newVersions 的子 sitemap；domainAlias/sitemapAliasUrl 中的域名视为合法 loc 域名（openEuler 的 openatom.cn 不再计为主机不一致问题）
@@ -12,6 +12,16 @@
 
 | 项目 | sitemap 地址 | 可访问 | 类型 | URL 数 | loc 问题 | lastmod 缺失 | changefreq 缺失 | xhtml:link 问题(核实后) | 结论 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| openEuler 官网（openEuler-portal） | https://www.openeuler.org/sitemap.xml | ✅ (200) | urlset | 2087 | 0 | 0 (0%) | 0 (0%) | 0/850 | ✅ 符合 |
+| openEuler 文档（openEuler-docs） | https://docs.openeuler.org/sitemap_index.xml | ✅ (200) | index(26) | 6514 | 0 | 0 (0%) | 6284 (96%) | 0/6142 | ✅ 符合 |
+| openGauss 官网（openGauss-portal） | https://opengauss.org/sitemap.xml | ✅ (200) | urlset | 1327 | 0 | 0 (0%) | 105 (8%) | 0/150 | ✅ 符合 |
+| openGauss 文档（openGauss-docs） | https://docs.opengauss.org/sitemap_index.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
+| MindSpore 官网（MindSpore-portal） | https://www.mindspore.cn/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
+| MindSpore 文档（MindSpore-docs） | https://www.mindspore.cn/docs/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
+| openUBMC 官网（openUBMC-portal） | https://www.openubmc.cn/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
+| openUBMC 文档（openUBMC-docs） | https://www.openubmc.cn/docs/sitemap.xml | ✅ (200) | urlset | 4331 | 0 | 0 (0%) | 0 (0%) | 0/0 | ✅ 符合 |
+| UnifiedBus（UnifiedBus） | https://www.unifiedbus.com/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
+| UnifiedBus-docs（UnifiedBus-docs） | https://www.unifiedbus.com/zh/docs/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
 | HiFloat（HiFloat） | https://hifloat.gccorg.com/sitemap.xml | ⏭️ | - | - | - | - | - | - | ⏭️ 跳过 |
 
 ## 各项目明细
