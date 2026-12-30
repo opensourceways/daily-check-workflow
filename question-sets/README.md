@@ -1,11 +1,11 @@
 # 自定义问题集（AI 平台问答采集）
 
-本目录存放 **按项目分组** 的自定义问题集，供 `scripts/checks/collect-ai-responses.mjs`（定时见 `.github/workflows/ai-responses-check.yml`，每日一次）在 deepseek / 豆包 / 千问三个平台做"平台 API + tavily 联网搜索"问答，采集回复与引用链接，监控问题集反馈。
+本目录存放 **按项目分组** 的自定义问题集，供 `checks/ai-responses/collect.mjs`（定时见 `.github/workflows/ai-responses-check.yml`，每日一次）在 deepseek / 豆包 / 千问三个平台做"平台 API + tavily 联网搜索"问答，采集回复与引用链接，监控问题集反馈。
 
 采集维度 **无合规判定口径、不提 issue**，只按日期归档数据与汇总报告：
 
-- `scheduled-reports/ai-responses/<YYYY-MM-DD>/responses/<问题集文件名>.json` — 完整原始数据（回复全文、引用 URL、搜索命中 URL）
-- `scheduled-reports/ai-responses/<YYYY-MM-DD>/report.md` — 汇总报告（每题每平台状态、引用列表、回复摘要）
+- `reports/ai-responses/<YYYY-MM-DD>/responses/<问题集文件名>.json` — 完整原始数据（回复全文、引用 URL、搜索命中 URL）
+- `reports/ai-responses/<YYYY-MM-DD>/report.md` — 汇总报告（每题每平台状态、引用列表、回复摘要）
 
 ## 文件与格式
 

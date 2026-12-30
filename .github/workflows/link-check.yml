@@ -12,7 +12,7 @@ on:
         required: false
         default: ""
       dry_run:
-        description: "Dry run（仅扫描与打印 issue 正文，不提 issue；brief/full 与汇总报告仍会生成并 commit）"
+        description: "Dry run（仅扫描与打印 issue 正文，不提 issue；完全版与汇总报告仍会生成并 commit）"
         required: false
         type: boolean
         default: false
@@ -43,7 +43,7 @@ jobs:
           node-version: 20
 
       - name: Run broken link check
-        # 查重语义：已有未关闭 issue 的项目仍照常扫描并归档 brief/full 报告与 stats，
+        # 查重语义：已有未关闭 issue 的项目仍照常扫描并归档完全版报告，
         # 仅跳过一切 issue 写回（不新建/不更新/不评论 /close，写回留给 force_check 强制执行）。
         env:
           # 死链维度提单/读仓用 HSJ 账号令牌（HSJ_ATOMGIT_TOKEN），
@@ -62,7 +62,7 @@ jobs:
           if [ "${{ inputs.force_check }}" = "true" ]; then
             ARGS="$ARGS --force"
           fi
-          node scripts/checks/check-links.mjs $ARGS
+          node checks/broken-link/check.mjs $ARGS
 
       - name: Commit reports
         # 检查步骤即使中途失败也要 commit 报告：此前已提的 issue 正文链接着本仓库的
@@ -71,14 +71,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          # 首次运行/dry-run 时 scheduled-reports/links 可能不存在，先判断再 add（防 pathspec fatal）
-          if [ -e "scheduled-reports/links" ]; then
-            git add scheduled-reports/links
+          # 首次运行/dry-run 时 reports/links 可能不存在，先判断再 add（防 pathspec fatal）
+          if [ -e "reports/links" ]; then
+            git add reports/links
           fi
           if git diff --cached --quiet; then
             echo "no report changes"
           else
             git commit -m "chore(links): weekly broken link check reports"
             git pull --rebase
-            git push
+            git push || { sleep 5; git pull --rebase; git push; }   # 并发写回重试（同分支多 Action 竞态）
           fi

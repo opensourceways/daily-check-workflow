@@ -1,6 +1,7 @@
 node_modules/
-scripts/stats/*.json
-!scripts/stats/README.md
+checks/repo-changes/state/
 .DS_Store
 *.log
 .env
+.playwright-cli/
+.vscode/

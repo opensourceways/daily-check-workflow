@@ -1,0 +1,57 @@
+name: Reports Retention
+
+# 报告引用驱动清理（决策 D1 修订）：open issue 引用的目录永久保留；closed/正文刷新孤儿化 >7 天删；
+# 从未被引用（无问题日汇总等）>30 天删；refs 不完整/过期则熔断跳过。
+# 数据源为 issues-dashboard.yml 每日产出的 dashboards/report-refs.json，故本任务排在其（06:00 UTC）之后执行。
+on:
+  schedule:
+    - cron: "0 23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: "Dry run（只打印将删除的目录，不删除、不 commit）"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reports-retention
+  cancel-in-progress: false
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prune reports by issue references
+        run: |
+          ARGS=""
+          if [ "${{ inputs.dry }}" = "true" ]; then
+            ARGS="--dry"
+          fi
+          node checks/lib/prune-reports.mjs $ARGS
+
+      - name: Commit deletions
+        if: ${{ inputs.dry != true }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports
+          if git diff --cached --quiet; then
+            echo "no report changes"
+          else
+            git commit -m "chore(retention): prune reports per open-issue references"
+            git pull --rebase
+            git push || { sleep 5; git pull --rebase; git push; }   # 并发写回重试（同分支多 Action 竞态）
+          fi
