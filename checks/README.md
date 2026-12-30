@@ -14,7 +14,7 @@ GEO 专项各维度例行检查的实现（零依赖 ESM `.mjs`，Node ≥ 18）
 | `broken-link/` | check.mjs | 失效链接检测（clone 镜像源码仓 → URL 提取去重 → HEAD/GET 探测；提单口径 `links.issueStatuses` 默认仅 404） | `reports/links/<date>/` + 提单 `[GEO Link Check]` |
 | `repo-changes/` | check.mjs | 构建产物内容指纹增量检测（ls-remote 上游感知 → 本机构建 → `<main>` 文本 MD5 与 `baselines/` 比对 → 增量页单页检查 + 问题台账滚动提单） | `baselines/`（回写）+ `reports/incremental/<date>/`；本机缓存 `state/`（gitignore） |
 | `ai-responses/` | collect.mjs | AI 平台问答采集（deepseek/豆包/千问 + tavily 联网搜索；纯数据采集不提单；问题集见 `question-sets/`） | `reports/ai-responses/<date>/` |
-| `lib/` | — | 公共库：http/crawl/sitemap/robots/html/jsonld/atomgit/gitcode/github/link-scan/page-checks/page-hash/tdk-dup/config/prepare-repo.sh/**prune-reports**（引用驱动清理） | — |
+| `lib/` | — | 公共库：http/crawl/sitemap/robots/html/jsonld/atomgit/gitcode/github/link-scan/page-checks/page-hash/tdk-dup/config/**prune-reports**（引用驱动清理） | — |
 | `config/` | — | `check-rules.json`（判定口径/期望值）、`issue-sla.json`、`services.json`、`developers.json`、`issue-routing.json` | — |
 | `pr-gate/` | check-robots.mjs、check-new-page-tdk.mjs | PR 门禁静态检查（**自包含**：连同 `projects.config.json` 复制到被检项目根运行；`bootstrap.sh` 为被检项目 CI 入口） | 退出码拦截，不写产物 |
 
@@ -39,4 +39,4 @@ stats JSON 已随 2026-12 布局重构整体移除（决策 D3）：报告 md �
 
 ## 项目源码仓本机同步
 
-`lib/prepare-repo.sh`（repo-changes 维度本机构建前置）：不存在→blobless clone，存在→目标分支增量 fetch + 丢弃未提交改动 + `checkout -f -B` 强对齐 origin；缓存到 `/tmp/.cache/geo-bot/projects/`。机器接口 `--print-plan` / `--print-dest-root`。
+`repo-changes/prepare-repo.mjs`（repo-changes 维度专用同步原语，2026-12 由 `lib/prepare-repo.sh` 转 JS 并迁入维度目录）：不存在→blobless clone，存在→目标分支增量 fetch + 丢弃未提交改动 + `checkout -f -B` 强对齐 origin；缓存到 `/tmp/.cache/geo-bot/projects/`。CLI `node checks/repo-changes/prepare-repo.mjs [id...|--all|--print-plan|--print-dest-root]`；`check.mjs` 直接 import `destRoot/resolvePlan/syncProject`。

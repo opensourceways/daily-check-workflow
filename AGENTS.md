@@ -24,7 +24,7 @@ GEO 优化专项检查仓库：零依赖 Node 脚本（ESM `.mjs`，Node ≥18�
 ## 关键入口
 
 - `checks/<dim>/`：各维度检查脚本 + 该维度"检测方式/工具与脚本"合一的 README.md；CLI 为手工解析的 `--site --conc --max --skip --submit-issues --dry-run --force`（无参数库，新参数照此风格）。
-- `checks/lib/`：公共库；提单查重/写回收敛在 `atomgit.mjs` 的 `precheckExistingIssues` + `reconcileIssue`，新维度直接复用，勿复制私有实现。产物保留清理在 `prune-reports.mjs`。项目源码仓本机同步走 `lib/prepare-repo.sh`。单页检查（tdk/jsonld/a-tag/image-alt/structure 单页投影 + BAD 清单单一来源）走 `lib/page-checks.mjs`，页面指纹走 `lib/page-hash.mjs`（worker_threads 并发）。
+- `checks/lib/`：公共库；提单查重/写回收敛在 `atomgit.mjs` 的 `precheckExistingIssues` + `reconcileIssue`，新维度直接复用，勿复制私有实现。产物保留清理在 `prune-reports.mjs`。项目源码仓本机同步走 `repo-changes/prepare-repo.mjs`（原 `lib/prepare-repo.sh`，2026-12 转 JS 后随唯一调用方 repo-changes 维度迁入维度目录，不在 lib）。单页检查（tdk/jsonld/a-tag/image-alt/structure 单页投影 + BAD 清单单一来源）走 `lib/page-checks.mjs`，页面指纹走 `lib/page-hash.mjs`（worker_threads 并发）。
 - `checks/config/`：`check-rules.json`（判定口径/期望值单一来源）、`issue-sla.json`、`services.json`、`developers.json`、`issue-routing.json`。
 - `projects.config.json`：项目唯一数据源（`repo` gitcode URL 可解析出 AtomGit owner/repo；`repoInfo` 供 pr-gate 匹配；`linkScan` 仅死链维度用；顶层 `branch` = 源码仓同步/构建分支、顶层 `distDir` = 构建产物目录，`incrementalCheck`（true 或对象 `{buildCmd,installCmd}`）供内容指纹增量检测维度）。
 - `specs/`：各维度**规范文档 + 实现指引 + 整改 skill**，接替原 `specifications` 分支成为对外克隆源（用法见 `specs/README.md`）；本仓检查说明不放这里。

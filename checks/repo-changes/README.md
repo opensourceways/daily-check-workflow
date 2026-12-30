@@ -28,7 +28,7 @@
 
 ### 自动化检查
 
-- 检查脚本：`checks/repo-changes/check.mjs`（`pnpm run check:repo-changes`）；同步原语 `checks/lib/prepare-repo.sh`；指纹库 `checks/lib/page-hash.mjs`
+- 检查脚本：`checks/repo-changes/check.mjs`（`pnpm run check:repo-changes`）；同步原语 `checks/repo-changes/prepare-repo.mjs`；指纹库 `checks/lib/page-hash.mjs`
 - 定时：`.github/workflows/repo-changes-check.yml`（每日 07:00 UTC，self-hosted `portal-x86`；Action 回写 baselines；合入 main 前用 workflow_dispatch 验证）
 - 产物说明：stats JSON 已随布局重构移除，明细以当日 `reports/<dim>/<date>/` 报告为准（超出展示上限部分仅计数）
 - **确定性要求**：若某站 main 区含构建期动态内容（时间戳/"最近更新"文案），会造成每轮假变更——两站实测同 dist 复跑零差异；日后某项目若持续全页 changed，先查站方产物稳定性而非改基线
@@ -59,7 +59,7 @@
 
 | 脚本 | 路径 | 功能 | 使用方式 |
 |------|------|------|----------|
-| prepare-repo.sh | checks/lib/prepare-repo.sh | incrementalCheck 项目源码仓持久缓存同步：不存在→blobless clone；存在→目标分支增量 fetch（blob:none）+ 丢弃未提交改动 + `checkout -f -B` 强对齐 origin。仓库地址读 `projects.config.json` 并改写 AtomGit 镜像 | `bash checks/lib/prepare-repo.sh [id...\|--all\|--print-plan\|--print-dest-root]` |
+| prepare-repo.mjs | checks/repo-changes/prepare-repo.mjs | incrementalCheck 项目源码仓持久缓存同步：不存在→blobless clone；存在→目标分支增量 fetch（blob:none）+ 丢弃未提交改动 + `checkout -f -B` 强对齐 origin。仓库地址读 `projects.config.json` 并改写 AtomGit 镜像；check.mjs 直接 import `destRoot/resolvePlan/syncProject` | `node checks/repo-changes/prepare-repo.mjs [id...\|--all\|--print-plan\|--print-dest-root]` |
 | check-repo-changes | checks/repo-changes/check.mjs | 上游 tip 检测（ls-remote）→ 有新提交即本机构建 → dist 全部 HTML 内容指纹 → 与 `baselines/html-md5/<id>.json` 比对出 added/changed/removed → **对 added+changed 跑单页检查（lib/page-checks.mjs）** → 基线写回；state head 全链路成功才推进 | `node checks/repo-changes/check.mjs [--site=ID] [--no-build] [--force-build] [--skip-build] [--conc=N] [--checks=a,b] [--max-checks=N]` |
 | page-hash | checks/lib/page-hash.mjs + page-hash-worker.mjs | dist 遍历、路由归一（index.html → 目录路径）、单页指纹 MD5——payload=main 正文 + TDK 值 + ld+json 原文 + a/img/heading 语义签名（**必须覆盖 page-checks 全部输入面**）；worker_threads 轮转分片（页数 ≤chunkMin=240 或 conc=1 主线程内联）；dupRoutes/noMain 计数 | 供 check-repo-changes 调用 |
 | page-checks | checks/lib/page-checks.mjs | 现有维度口径的单页投影检查器（输入 HTML 字符串→issues+metrics）：tdk 缺失（title/desc=error、kw=warn）、jsonld 单页（语法/@context=error，无块/重复块/Google 必填/结构推荐=warn，复用 createJsonLdAnalyzer 单页实例）、a-tag / image-alt / structure（告警级）；BAD_LINK_TEXT/BAD_ALT 单一来源（check-a-tag、check-image-alt 轻量脚本反向引用） | 供 check-repo-changes 调用 |
@@ -109,7 +109,7 @@ node checks/repo-changes/check.mjs --checks=tdk,jsonld --max-checks=200  # 选�
 ```mermaid
 flowchart TD
   A[读 projects.config.json incrementalCheck 项目] --> B{本机 blobless 缓存存在?}
-  B -- 否 --> C[prepare-repo.sh 首次 blobless clone] --> E[按存在最新提交处理]
+  B -- 否 --> C[prepare-repo.mjs 首次 blobless clone] --> E[按存在最新提交处理]
   B -- 是 --> D[git ls-remote 远端 tip vs refs/remotes/origin/branch]
   D --> F{一致且与 state.head 齐平?}
   F -- 是 --> G[no-change 零成本结束，不触碰工作区]
@@ -117,7 +117,7 @@ flowchart TD
   E --> H{--no-build?}
   H -- 是 --> I[detected 结束，不推进 head]
   H -- 否 --> J{--skip-build?}
-  J -- 否 --> K[prepare-repo.sh 对齐工作区 origin tip 丢弃未提交改动]
+  J -- 否 --> K[prepare-repo.mjs 对齐工作区 origin tip 丢弃未提交改动]
   K --> L[installCmd → buildCmd]
   J -- 是 --> M[直接用盘上现有 dist]
   L --> N["page-hash 遍历 dist 全部 HTML<br>指纹 payload=正文+TDK+ld+json+a/img/heading 签名<br>（worker 分片并发）"]

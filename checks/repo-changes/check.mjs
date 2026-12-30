@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // check-repo-changes.mjs — incrementalCheck 项目「构建产物内容指纹」增量页面检测（现有维度增量检查的调度前置）
 //
-// 每项目流程（缓存根 = prepare-repo.sh --print-dest-root，默认 /tmp/.cache/geo-bot/projects）：
-//   1) 未克隆 → prepare-repo.sh 首次 blobless clone（按存在最新提交处理）
+// 每项目流程（缓存根 = prepare-repo.mjs 的 destRoot()，默认 /tmp/.cache/geo-bot/projects）：
+//   1) 未克隆 → prepare-repo.mjs 首次 blobless clone（按存在最新提交处理）
 //   2) 已存在 → ls-remote 远端分支 tip vs 本地 refs/remotes/origin/<branch>：
 //      一致且与 state.head 齐平 → no-change 零成本结束（不构建、不触碰工作区）；
-//      不一致 → 有新提交 → 走构建（工作区对齐复用 prepare-repo.sh：fetch+checkout，未提交改动全部丢弃）
+//      不一致 → 有新提交 → 走构建（工作区对齐复用 prepare-repo.mjs：fetch+checkout，未提交改动全部丢弃）
 //   3) 遍历 distDir 全部 *.html → <main> 元素纯文本（lib/html.mjs extractMainText，无 main 全文兜底）
 //      → MD5（lib/page-hash.mjs，worker_threads 分片并发）
 //   4) 与基线（baselines/html-md5/<项目id>.json，进 git 的各项目页面最新指纹表）逐路由比对：
@@ -34,9 +34,9 @@ import { hashDist } from '../lib/page-hash.mjs';
 import { checkPageHtml, PAGE_CHECK_DIMS } from '../lib/page-checks.mjs';
 import { buildTdkWhitelistMatchers, buildFieldMaps, splitDuplicateGroups, TDK_FIELDS, DUP_ISSUE_FIELDS } from '../lib/tdk-dup.mjs';
 import { parseOwnerRepo, findIssuesByTitlePrefix, reconcileIssue, closeIssueCommentBody, hasToken } from '../lib/atomgit.mjs';
+import { destRoot as getDestRoot, resolvePlan, syncProject } from './prepare-repo.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-const SYNC_SH = resolve(__dirname, '..', 'lib', 'prepare-repo.sh');
 const BASELINE_DIR = resolve(__dirname, '..', '..', 'baselines', 'html-md5');
 const LEDGER_DIR = resolve(__dirname, '..', '..', 'baselines', 'incremental-issues');
 const GIT_ENV = { ...process.env, GIT_TERMINAL_PROMPT: '0', GIT_LFS_SKIP_SMUDGE: '1' };
@@ -81,15 +81,6 @@ const modeDesc = [
   opts.dryRun && '--dry-run',
   `conc=${opts.conc}`,
 ].filter(Boolean).join(' ');
-
-function shSync(args, { inherit = false } = {}) {
-  const r = spawnSync('bash', [SYNC_SH, ...args], inherit ? { stdio: 'inherit', env: GIT_ENV } : { encoding: 'utf8', env: GIT_ENV });
-  if (r.status !== 0) {
-    const tail = inherit ? '' : `: ${((r.stderr || r.stdout || '') + '').trim().split('\n').pop() || ''}`;
-    throw new Error(`prepare-repo.sh ${args.join(' ')} 失败 (exit ${r.status})${tail}`);
-  }
-  return inherit ? '' : r.stdout;
-}
 
 function git(cwd, args) {
   const r = spawnSync('git', ['-C', cwd, ...args], { encoding: 'utf8', env: GIT_ENV });
@@ -487,7 +478,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
   if (!existsSync(resolve(dest, '.git'))) {
     rec.firstClone = true;
     rec.hasNew = true;
-    shSync([id], { inherit: true });
+    syncProject(id);
     rec.newHead = headOf(dest, 'HEAD');
     console.log(`   首克隆完成（按存在最新提交处理）：tip ${short(rec.newHead)}`);
   } else {
@@ -501,10 +492,10 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     if (!remote.tip) {
       // 探测失败常见于被检仓换源（config repo 已改、缓存 origin 仍指旧仓，分支在旧仓不存在）；
       // 换源 set-url 本在同步步骤（检测之后）执行 → 先跑一次同步再重探测一次。
-      // try 包裹：分支真不存在时 prepare-repo 会非零退出，不重试同步则只回原错误
+      // try 包裹：分支真不存在时 syncProject 会抛错，不重试同步则只回原错误
       try {
         console.log(`   ${b ? `origin/${b}` : '默认分支'} 探测失败，疑似 config repo 已换源而缓存 origin 未切，先同步换源再重探测`);
-        shSync([id], { inherit: true });
+        syncProject(id);
         b = detectBranch();
         remote = remoteTip(dest, b);
       } catch (e) {
@@ -543,7 +534,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
 
   // 4) 构建（--skip-build 跳过对齐与构建，直接指纹盘上现有 dist——调试/首轮基线引导用，不推进 head）
   if (!opts.skipBuild) {
-    shSync([id], { inherit: true }); // 工作区对齐远端 tip（含丢弃未提交改动）
+    syncProject(id); // 工作区对齐远端 tip（含丢弃未提交改动）
     const buildCmd = ar.buildCmd;
     if (!buildCmd) {
       rec.status = 'error';
@@ -669,9 +660,9 @@ async function analyzeProject(planRow, destRoot, state, projects) {
 
 console.log(`GEO 构建产物内容指纹增量检测 | ${now()} | ${modeDesc}`);
 
-const destRoot = shSync(['--print-dest-root']).trim();
-const planLines = shSync(opts.site ? ['--print-plan', opts.site] : ['--print-plan']).trim().split('\n').filter(Boolean);
-if (!planLines.length) {
+const destRoot = getDestRoot();
+const plan = resolvePlan(opts.site ? 'ids' : 'incremental', opts.site ? [opts.site] : []);
+if (!plan.length) {
   console.log('无可分析项目（incrementalCheck 未配置？）');
   process.exit(0);
 }
@@ -679,8 +670,7 @@ const projects = await loadProjects();
 const state = loadState();
 const results = [];
 
-for (const line of planLines) {
-  const row = line.split('\t');
+for (const row of plan) {
   console.log(`\n── ${row[0]} (${row[2] || '默认分支'} @ ${row[1]}) → ${resolve(destRoot, row[0])}`);
   try {
     results.push(await analyzeProject(row, destRoot, state, projects));
