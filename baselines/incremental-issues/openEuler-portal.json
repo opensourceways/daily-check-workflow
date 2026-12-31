@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-31T15:11:27.511Z",
+  "dims": {
+    "tdk": {
+      "/en/compatibility/ai-card/report/": {
+        "details": [
+          "description 跨页重复（与 /en/download/archive/）：\"openEuler is an open source, free Linux distribution platfor…\""
+        ],
+        "since": "2026-12-31T15:11:27.509Z",
+        "commit": "fa4b338756c8bc09e0272cc12479daaf58d3fb87"
+      },
+      "/en/download/archive/": {
+        "details": [
+          "description 跨页重复（与 /en/compatibility/ai-card/report/）：\"openEuler is an open source, free Linux distribution platfor…\""
+        ],
+        "since": "2026-12-31T15:11:27.509Z",
+        "commit": "fa4b338756c8bc09e0272cc12479daaf58d3fb87"
+      },
+      "/whitepaper/html/openEuler 24.03 LTS SP5 技术白皮书.files/header.htm": {
+        "details": [
+          "title 元素缺失",
+          "description 元素缺失"
+        ],
+        "since": "2026-12-31T15:11:27.509Z",
+        "commit": "fa4b338756c8bc09e0272cc12479daaf58d3fb87"
+      },
+      "/whitepaper/html/openEuler 24.03 LTS SP5 技术白皮书.html": {
+        "details": [
+          "title 元素缺失",
+          "description 元素缺失"
+        ],
+        "since": "2026-12-31T15:11:27.509Z",
+        "commit": "fa4b338756c8bc09e0272cc12479daaf58d3fb87"
+      },
+      "/zh/news/20230303-zhongyi/20230303-zhongyi.html": {
+        "details": [
+          "description 存在但内容为空"
+        ],
+        "since": "2026-12-31T15:11:27.509Z",
+        "commit": "fa4b338756c8bc09e0272cc12479daaf58d3fb87"
+      },
+      "/zh/other/projects/nestos/": {
+        "details": [
+          "title 跨页重复（与 /zh/nestos/）：\"NestOS \\| 项目 \\| openEuler社区\"",
+          "description 跨页重复（与 /zh/nestos/）：\"NestOS 是基于 openEuler 打造的云底座操作系统，推出整合 NestOS For Container 与 …\""
+        ],
+        "since": "2026-12-31T15:11:27.509Z",
+        "commit": "fa4b338756c8bc09e0272cc12479daaf58d3fb87"
+      }
+    },
+    "jsonld": {}
+  }
+}
