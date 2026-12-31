@@ -19,7 +19,7 @@
 | 上游新提交检测 | ls-remote 远端分支 tip vs 本地 blobless 缓存 `refs/remotes/origin/<branch>`（增量秒级、无 blob 成本） | 及时感知 incrementalCheck 项目源码更新 | ✅ 脚本 |
 | 产物内容指纹 | dist 全部 HTML → main 文本（无 main 全文兜底，计 noMain）→ MD5；worker_threads 分片并发 | 每项目一页一指纹 | ✅ 脚本 |
 | 增量页面判定 | 逐路由与 `baselines/html-md5/<id>.json` 比对：基线无 → **added**；md5 异 → **changed**（from→to）；基线有 dist 无 → **removed**（单列）；首轮无基线 → baseline-init 全量落盘不计增量 | 每次构建得到"真实内容变化页面"集合 | ✅ 脚本 |
-| 增量页 TDK 缺失 + 跨页判重 | 缺失：单页投影 `lib/page-checks.mjs`（noElement/empty 均计；title/desc=error、kw=warn）；判重：`lib/tdk-dup.mjs` 与 [GEO TDK Duplicate] 同源实现（非空值分组、组内统一 canonical 豁免、项目 tdkWhitelist 剔除），基于全量 dist 产物分组，增量页只携带自己命中的重复组（title/desc=error 入台账，keywords=warn） | 与 TDK 维度口径一致 | ✅ 已接 |
+| 增量页 TDK 缺失 + 跨页判重 | 缺失：单页投影 `lib/page-checks.mjs`（noElement/empty 均计；title/desc=error、kw=warn）；判重：`lib/tdk-dup.mjs` 与 [GEO TDK Duplicate] 同源实现（非空值分组、组内统一 canonical 豁免、项目 tdkWhitelist 剔除），基于全量 dist 产物分组，增量页只携带自己命中的重复组（title/desc=error 入台账，keywords=warn）；台账存量"跨页重复"条目**每轮按全量判重分组补偿重估**（对端页下架/修复时，本页指纹未变也会销账/更新明细，2026-12 修 issue520 滞留问题引入） | 与 TDK 维度口径一致 | ✅ 已接 |
 | 增量页 JSON-LD | `createJsonLdAnalyzer` 单页实例：语法/@context=error；无块/重复块/Google 必填/结构推荐=warn | 与 JSON-LD 维度单页项一致（"整站无块"仍属站点级硬性） | ✅ 已接 |
 | 增量页 a 标签 / 图片 alt / 标签结构 | extractAllLinks/extractAllImages/countHeadings + 原维度清单（BAD_LINK_TEXT/BAD_ALT 收敛在 page-checks.mjs） | 告警级（原轻量脚本无错误判定） | ✅ 已接 |
 | removed 集合核对 | 页面删除/路径迁移信号（如 UBMC "兼容性列表去 /list" 重构） | 供死链/重定向检查联动 | ✅ 脚本（产出集合） |
@@ -37,7 +37,7 @@
 
 - **双前缀**：`[GEO Incremental TDK]`、`[GEO Incremental JSON-LD]`（查重键不可变更；不并入原维度 issue——原维度是全量站点扫描口径，增量单是"新提交波及页面"的滚动台账，生命周期与数据面不同）
 - **触发**：台账非空（增量页存在 error 级：tdk title/description 缺失、jsonld 语法/@context 异常）；告警级（Google 必填/重复块等）与 a-tag/image-alt/structure 维度只入 stats/汇总报告不提单（原轻量维度从不提单）
-- **机制**：问题台账 + 滚动更新（不复用 precheckExistingIssues 的 open-拦截——增量单每轮都扫描；写回复用 `reconcileIssue`/`closeIssueCommentBody`，open 存在时台账有变化即 PATCH 更新正文、页面复检销账、台账清空评论 `/close`，同前缀多 open 只更新第一个）
+- **机制**：问题台账 + 滚动更新（不复用 precheckExistingIssues 的 open-拦截——增量单每轮都扫描；写回复用 `reconcileIssue`/`closeIssueCommentBody`，open 存在时台账有变化即 PATCH 更新正文、页面复检销账、跨页重复条目每轮按全量判重补偿重估（对端下架/修复即可销账，不要求本页指纹变化）、台账清空评论 `/close`，同前缀多 open 只更新第一个）
 - **报告**：单一版例外（同 robots 维度）——issue 正文直接嵌台账明细，当日汇总 `reports/incremental/<date>/report.md`（含告警参考）由 Action 回写并挂链接
 
 ### 人工检查要点
@@ -129,7 +129,7 @@ flowchart TD
   P --> S[成功推进 state.head<br>失败不动，下次自动重试]
   R --> S
   S --> T["runPageChecks（已接）：<br>对 added+changed 页跑 lib/page-checks<br>单页投影（tdk/jsonld/a-tag/alt/structure）"]
-  T --> U["问题台账入/销账（error 级，tdk+jsonld）<br>baselines/incremental-issues/id.json"]
+  T --> U["问题台账入/销账（error 级，tdk+jsonld）<br>removed 页与跨页重复条目按全量判重补偿重估<br>baselines/incremental-issues/id.json"]
   U --> V["--submit-issues 滚动写回：<br>非空→created/updated，清空→/close<br>当日 report.md 回写 reports"]
 ```
 

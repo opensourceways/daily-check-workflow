@@ -15,7 +15,8 @@
 //   6) runPageChecks：对 added+changed 增量页读 dist HTML，跑现有维度口径的单页投影检查
 //      （lib/page-checks.mjs：tdk 缺失/jsonld 单页/a-tag/image-alt/structure；--checks 选维、--max-checks 上限）
 //      + 跨页判重（lib/tdk-dup.mjs 与全量 TDK 维度同源：非空值分组、canonical 豁免、tdkWhitelist 剔除；
-//      title/description 重复=error 入台账，keywords=warn；增量页仅携带自己命中的重复组）
+//      title/description 重复=error 入台账，keywords=warn；增量页仅携带自己命中的重复组；
+//      全量判重分组每轮还用于重估台账存量"跨页重复"明细——重复对端下架/修复时，未变化页也销账/更新）
 //
 // 与旧版（deps 图反查）的差异：不再解析 .geo dump / git log 改动文件——构建产物即真值，
 // 框架无关（vitepress/nuxt 同路径），无 v8 格式与构建端 node 版本耦合，也不依赖站方 dump 插件质量。
@@ -171,7 +172,8 @@ function saveBaseline(id, base) {
 // 结构 { version, updatedAt, dims: { tdk: { [route]: { details[], since, commit } }, jsonld: {...} } }
 // 入/销账规则：增量页本轮 error → 记账（保留原 since，刷新 commit）；本轮复检无 error → 销账；
 // removed 页（产物中已消失）→ 销账（页面本体已移除，问题不复存在；路由若回归再按增量重检入账）；
-// 页不可读/未进增量集 → 不动（无法判定，防误销）。台账非空=有 issue；清空=可 /close。
+// "跨页重复"入账项每轮按全量判重分组补偿重估明细（重复成立与否取决于对端页，对端下架/修复无需本页指纹变化）；
+// 页不可读/未进增量集（且非重复明细）→ 不动（无法判定，防误销）。台账非空=有 issue；清空=可 /close。
 
 function ledgerFile(id) {
   return resolve(LEDGER_DIR, `${id}.json`);
@@ -230,6 +232,31 @@ function applyLedgerUpdate(ledger, pc, commit, removedRoutes) {
   return dirty;
 }
 
+// 跨页重复销账补偿：重复结论取决于全量产物分组，而台账页只有自身指纹变化才会进增量集复检——
+// 典型盲区：重复对端页被下架/修复后本页未变，存量"跨页重复（与 X）"明细永不销账
+// （openGauss issue520 bohai 案，2026-12 批量下架 user-practice 对端页后 14 行滞留）。
+// 处理：每轮用全量 dupIndex 重估台账存量 tdk 条目的重复明细——对端失效→移除该明细（整条为空即销账）、
+// 组构成变化→刷新明细（保留原 since）；"缺失"类自证明明细在本页指纹未变时结论不变，原样保留；
+// 本轮 dist 不可读（error）的页整体不动，防误销。
+const DUP_DETAIL_RE = /跨页重复（与/;
+
+function reconcileDupLedger(ledger, dupMap, commit, skipRoutes) {
+  if (!dupMap) return false;
+  let dirty = false;
+  for (const [route, e] of Object.entries(ledger.dims.tdk)) {
+    if (skipRoutes?.has(route)) continue;
+    const self = e.details.filter((d) => !DUP_DETAIL_RE.test(d));
+    const dup = (dupMap.get(route) || []).filter((i) => i.level === 'error').map((i) => i.detail);
+    const merged = [...self, ...dup];
+    if (merged.join('|') !== e.details.join('|')) {
+      if (merged.length) ledger.dims.tdk[route] = { details: merged, since: e.since, commit };
+      else delete ledger.dims.tdk[route];
+      dirty = true;
+    }
+  }
+  return dirty;
+}
+
 const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ');
 const startedAt = now();
 const dateStr = startedAt.slice(0, 10);
@@ -258,7 +285,7 @@ function issueBodyFor(dim, project, ledger) {
   const lines = [];
   lines.push(`本 issue 由 GEO 专项检查**滚动维护**：上游新提交 → 本机构建 → 产物内容指纹比对 → 新增/变更页面跑既有维度单页检查；正文即当前问题台账全量视图。`);
   lines.push('');
-  lines.push(`页面修复合并后，其内容必然变化并被下轮增量（每日 07:00 UTC）自动复检**销账**；台账清空后本 issue 将自动评论 \`/close\` 关闭，期间不因新问题重复开单。`);
+  lines.push(`页面修复合并后，其内容必然变化并被下轮增量（每日 07:00 UTC）自动复检**销账**；跨页重复类问题若对端页面已下架/修复，本页即使未变化也会在下轮按全量判重自动重估销账；台账清空后本 issue 将自动评论 \`/close\` 关闭，期间不因新问题重复开单。`);
   lines.push('');
   lines.push(...ledgerTable(dim, ledger));
   lines.push('');
@@ -273,11 +300,14 @@ function issueBodyFor(dim, project, ledger) {
 
 async function submitLedgerIssues(project, id, rec) {
   const ledger = loadLedger(id);
-  const dirty = applyLedgerUpdate(ledger, rec.pageChecks, rec.newHead, (rec.removed || []).map((x) => x.route));
+  const pc = rec.pageChecks || { pages: [] }; // 本轮仅 removed（或无增量）时无复检页，台账仍要销账+判重补偿
+  let dirty = applyLedgerUpdate(ledger, pc, rec.newHead, (rec.removed || []).map((x) => x.route));
+  const unreadable = new Set(pc.pages.filter((p) => p.error).map((p) => p.route));
+  if (reconcileDupLedger(ledger, rec.dupMap, rec.newHead, unreadable)) dirty = true;
   if (dirty) saveLedger(id, ledger);
   rec.ledgerCounts = Object.fromEntries(SUBMIT_DIMS.map((d) => [d, Object.keys(ledger.dims[d]).length]));
   const target = parseOwnerRepo(project.repo);
-  // verifiedClean：本函数仅在「构建+指纹+单页检查全部成功执行到步骤 7」路径被调用（任一步失败都已提前 return，
+  // verifiedClean：本函数仅在「构建+指纹+(单页检查或 removed/判重补偿)全部成功执行到步骤 7」路径被调用（任一步失败都已提前 return，
   // 且 --skip-build/--no-build 走不到这里），故本轮得出"台账空=无问题"结论是可靠的。
   // ⚠️ 不可写 rec.status === 'analyzed'——status 在 analyzeProject 末尾才置，早于此调用（历史 bug，R3 实测暴露）。
   const verifiedClean = true;
@@ -462,7 +492,7 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     oldHead: state[id]?.head || null, newHead: null,
     distFiles: null, hashMs: null, hashWorkers: null, noMain: null, dupRoutes: null,
     added: null, changed: null, removed: null, sameCount: null, baselineInit: false,
-    pageChecks: null, dupGroups: null, dupExempted: null, dupWhitelistExcluded: null, buildMs: null, status: '', error: null,
+    pageChecks: null, dupMap: null, dupGroups: null, dupExempted: null, dupWhitelistExcluded: null, buildMs: null, status: '', error: null,
   };
   const prevHead = rec.oldHead || null;
 
@@ -629,25 +659,33 @@ async function analyzeProject(planRow, destRoot, state, projects) {
     if (cmp.added.length || cmp.changed.length || cmp.removed.length) {
       saveBaseline(id, buildBaseline(base.pages, hashed.pages, cmp, rec.newHead));
     }
-    // 6) 增量页单页检查（added+changed；removed 仅计数供核对）；跨页判重基于全量产物分组
-    if (opts.checks.length && (cmp.added.length || cmp.changed.length)) {
+    // 6) 增量页单页检查（added+changed；removed 仅计数供核对）；跨页判重基于全量产物分组，
+    //    无论本轮有无增量页都要构建——台账存量重复条目的补偿重估依赖它（对端页下架不要求本页变化）
+    if (opts.checks.length) {
       const dupIndex = opts.checks.includes('tdk') ? buildDupIndex(project, hashed) : null;
+      rec.dupMap = dupIndex?.map ?? null;
       if (dupIndex) {
         rec.dupGroups = dupIndex.groups;
         rec.dupExempted = dupIndex.exempted;
         rec.dupWhitelistExcluded = dupIndex.excluded;
       }
-      rec.pageChecks = await runPageChecks(project, distDir, cmp, hashed, opts.checks, opts.maxChecks, dupIndex?.map);
-      const pc = rec.pageChecks;
-      console.log(`   页级检查：${pc.checked} 页（${dimsDesc()}）· 错误 ${pc.errorPages} · 告警 ${pc.warnPages} · 干净 ${pc.cleanPages}${pc.skippedByCap ? ` · 超上限未检 ${pc.skippedByCap}` : ''}${pc.removedCount ? ` · 另有移除页 ${pc.removedCount}（无产物，供死链/重定向核对）` : ''}`);
-      if (dupIndex) console.log(`   跨页判重：全量分组重复组 ${dupIndex.groups}（canonical 豁免 ${dupIndex.exempted}，白名单剔除 ${dupIndex.excluded}）· 增量页命中 ${pc.dupHits}`);
-      const problemPages = pc.pages.filter((p) => p.issues?.length);
-      for (const p of problemPages.slice(0, 8)) {
-        const errs = p.issues.filter((i) => i.level === 'error');
-        const warns = p.issues.filter((i) => i.level === 'warn');
-        console.log(`     - ${p.route} [${p.kind}] ${errs.length ? `⛔ ${errs.map((i) => `${i.dim}:${i.detail}`).join('；')}` : ''}${errs.length && warns.length ? ' ' : ''}${warns.length ? `⚠️ ${warns.slice(0, 3).map((i) => `${i.dim}:${i.detail}`).join('；')}${warns.length > 3 ? ` 等 ${warns.length} 项` : ''}` : ''}`);
+      if (cmp.added.length || cmp.changed.length) {
+        rec.pageChecks = await runPageChecks(project, distDir, cmp, hashed, opts.checks, opts.maxChecks, dupIndex?.map);
+        const pc = rec.pageChecks;
+        console.log(`   页级检查：${pc.checked} 页（${dimsDesc()}）· 错误 ${pc.errorPages} · 告警 ${pc.warnPages} · 干净 ${pc.cleanPages}${pc.skippedByCap ? ` · 超上限未检 ${pc.skippedByCap}` : ''}${pc.removedCount ? ` · 另有移除页 ${pc.removedCount}（无产物，供死链/重定向核对）` : ''}`);
+        if (dupIndex) console.log(`   跨页判重：全量分组重复组 ${dupIndex.groups}（canonical 豁免 ${dupIndex.exempted}，白名单剔除 ${dupIndex.excluded}）· 增量页命中 ${pc.dupHits}`);
+        const problemPages = pc.pages.filter((p) => p.issues?.length);
+        for (const p of problemPages.slice(0, 8)) {
+          const errs = p.issues.filter((i) => i.level === 'error');
+          const warns = p.issues.filter((i) => i.level === 'warn');
+          console.log(`     - ${p.route} [${p.kind}] ${errs.length ? `⛔ ${errs.map((i) => `${i.dim}:${i.detail}`).join('；')}` : ''}${errs.length && warns.length ? ' ' : ''}${warns.length ? `⚠️ ${warns.slice(0, 3).map((i) => `${i.dim}:${i.detail}`).join('；')}${warns.length > 3 ? ` 等 ${warns.length} 项` : ''}` : ''}`);
+        }
+        if (problemPages.length > 8) console.log(`     … 其余 ${problemPages.length - 8} 个问题页未展示（全量见台账）`);
+      } else {
+        // 仅 removed（或模板改动未触及产物）轮：无页需复检，但 removed 销账与跨页重复补偿照跑
+        console.log(`   本轮无增量页需复检${cmp.removed.length ? `（仅移除页 ${cmp.removed.length} 个）` : ''}，跳过单页检查，跑台账 removed 销账与跨页重复补偿重估`);
+        if (dupIndex) console.log(`   跨页判重：全量分组重复组 ${dupIndex.groups}（canonical 豁免 ${dupIndex.exempted}，白名单剔除 ${dupIndex.excluded}）`);
       }
-      if (problemPages.length > 8) console.log(`     … 其余 ${problemPages.length - 8} 个问题页未展示（全量见台账）`);
       // 7) 提单（问题台账滚动写回；--skip-build 调试轮绝不写回）
       if (opts.submitIssues && !opts.skipBuild) await submitLedgerIssues(project, id, rec);
     }
