@@ -1,0 +1,143 @@
+{
+  "metadata": {
+    "set": "opengauss",
+    "name": "openGauss",
+    "project": "openGauss-portal",
+    "platforms": [
+      "deepseek-api"
+    ],
+    "total_questions": 3,
+    "total_responses": 3,
+    "sampled_at": "2026-12-31T16:36:58.229Z"
+  },
+  "responses": [
+    {
+      "question_id": "q_001",
+      "platform": "deepseek-api",
+      "query": "openGauss官网站点的AI亲和度怎么样？",
+      "timestamp": "2026-12-31T16:38:06Z",
+      "raw_response": "## 结论\n\nopenGauss 官网在“AI 亲和度”上做了明确的主动建设，但公开可查的证据主要集中在**站点侧的准备动作**（llms.txt、AI 专区、GEO 优化），**没有检索到任何第三方对其 AI 亲和度的量化评测或评分**。\n\n## 一、已确认的 AI 亲和度建设动作\n\n**1. 已部署 llms.txt**\nopenGauss 官网根目录存在 `https://opengauss.org/llms.txt`，内容为 Markdown 格式的站点导读，包含站点简介（“openGauss是一款高性能、高安全、高可靠的企业级开源关系型数据库”）和按栏目组织的目录索引，覆盖“关于我们”“学习进阶”“AI专区”“RAG专区”“生成式AI工具使用与开源贡献策略”等条目 [1]。\n\n**2. 设有专门的 AI 内容专区**\n官网 AI 专区展示 openGauss 在 AI Agent 领域的技术生态全景，涵盖 Coding Agent、Data Agent 等应用，以及 LangGraph、LangChain、Dify 等编排框架和 openGauss DataVec、DeepSeek 等模型服务的适配集成方案 [1]。另有 RAG 专区，介绍检索增强生成技术及智能问答、知识库、GraphRAG 等应用 [1]。\n\n**3. 社区层面明确在做“AI 友好型官网 GEO 优化”**\n社区 2026 年 8 月运作报告提到，当月《openGauss 开源技术说》第三期直播分享了“AI代码合规追溯与度量及AI友好型官网GEO优化”，并配有《一图读懂 | openGauss 社区 AI 亲和有哪些新变化？》一文 [3]。\n\n**4. 有面向 AI 生成内容的社区治理规则**\n官网收录了《openGauss社区生成式AI工具使用与开源贡献策略》，涵盖开放导向、开发者最终负责、透明可追溯三大原则，以及 CLA 合规、AI 生成内容关键元数据（Agent 平台、模型、Prompt 摘要）记录、禁止行为与审查合入规则 [1]。\n\n## 二、需要提醒的边界\n\n- **llms.txt 本身不是正式标准**：它由 Answer.AI 的 Jeremy Howard 于 2024 年 9 月提出，至今仍是社区提议，不是 IETF 或 W3C 标准 [7]。\n- **“发布了”不等于“被读取”**：有分析指出，Anthropic、Google、Perplexity 等发布自己的 llms.txt 属于供给侧行为，不等于其爬虫会读取其他网站的 llms.txt；国内主流大模型厂商（百度文心、字节豆包、阿里通义、讯飞星火、MiniMax、DeepSeek 等）在官方文档和爬虫声明中对 llms.txt 没有任何提及，该文判断国内大模型爬虫读取 llms.txt 的概率接近于零 [9]。该文认为 llms.txt 唯一有效的场景是 AI 编程助手 [9]。\n- **格式合规性存疑**：按现行提议，llms.txt 的每个条目必须是 Markdown 链接 `[名称](网址)`，只有中文名称、没有网址的纯文本列表并不符合现行格式 [7]。检索到的 openGauss llms.txt 片段中，目录条目呈现为“关于我们 | openGauss社区介绍: …”这类纯文本形式，未见 Markdown 链接语法 [1]——不过检索结果可能已剥离链接，无法据此断定实际文件不合规。\n\n## 三、未找到的信息\n\n以下内容在检索结果中**未找到依据**，不做推测：\n\n- 任何机构对 openGauss 官网 AI 亲和度/GEO 表现的量化评分、排名或对比测试；\n- openGauss 官网是否部署了 Schema.org / JSON-LD 结构化数据（FAQPage、HowTo、Article 等）——检索结果只提到社区做了“AI友好型官网GEO优化”这一动作 [3]，未披露具体技术手段；\n- 官网是否提供面向大模型的机器可读文档接口（如 MCP server、API 化的文档检索）。\n\n## 小结\n\n从可查证据看，openGauss 官网的 AI 亲和度属于**“主动布局、动作齐全、效果未验证”**的状态：llms.txt、AI/RAG 专区、GEO 优化、AI 贡献治理规则都已落地 [1][3]，但 llms.txt 的行业有效性本身存在争议 [7][9]，且没有任何公开的第三方评测数据支撑其实际 AI 可见度表现。",
+      "citations": [
+        "https://opengauss.org/llms.txt",
+        "https://opengauss.org/zh/news/2026-09-03",
+        "https://blog.csdn.net/hzbluu110/article/details/170925010",
+        "https://blog.csdn.net/riyuexinzhu/article/details/162039417"
+      ],
+      "searched_urls": [
+        "https://opengauss.org/llms.txt",
+        "https://docs.opengauss.org/zh/docs/6.0.0/docs/AIFeatureGuide/AI%E7%89%B9%E6%80%A7.html",
+        "https://opengauss.org/zh/news/2026-09-03",
+        "https://docs.opengauss.org/zh/docs/7.0.0/datavec/opengauss_ragpratice.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0-RC2-lite/docs/DataVec/openGauss-RAG实践.html",
+        "https://blog.csdn.net/LuJuGEO/article/details/163586433",
+        "https://blog.csdn.net/hzbluu110/article/details/170925010",
+        "https://docs.opengauss.org/zh/docs/6.0.0/docs/DataVec/openGauss-RAG%E5%AE%9E%E8%B7%B5.html",
+        "https://blog.csdn.net/riyuexinzhu/article/details/162039417",
+        "https://finance.sina.com.cn/roll/2026-12-21/doc-inkewqsr7695907.shtml",
+        "https://bbs.huaweicloud.com/blogs/436849",
+        "https://opengauss.org/zh/blogs/20260325_openGauss%20AI%20Pipeline/20260325_openGauss%20AI%20Pipeline.html",
+        "https://www.hikunpeng.com/developer/techArticles/20230914-2",
+        "https://geo.woshops.com/geo",
+        "https://www.xijinli.com/geo",
+        "https://www.zcosm.com/geo",
+        "https://www.qdgrowth.cn/whitepaper-detail.html",
+        "https://geoz.com.cn/article/geo-you-hua-zhi-nan-2025-nian-ai-sou-suo-shi-dai-de-pin-pai-zhi-sheng-fa-ze"
+      ],
+      "model": "deepseek-chat (api+tavily)",
+      "status": "success"
+    },
+    {
+      "question_id": "q_002",
+      "platform": "deepseek-api",
+      "query": "openGauss官网站点的GEO（Generative Engine Optimization）做的怎么样？有哪些优缺点？",
+      "timestamp": "2026-12-31T16:38:20Z",
+      "raw_response": "# openGauss 官网 GEO 现状评估\n\n## 一、先明确 GEO 的评判维度\n\nGEO（Generative Engine Optimization，生成式引擎优化）是让大语言模型在生成答案时愿意引用你内容的一套优化方法，其关键信号包括结构化排版、数据可溯源、权威引用、直接回答用户问题等 [6]。落地层面通常涉及 robots.txt（爬虫放行）、llms.txt（给 LLM 的站点导读）、schema.org 结构化数据（页面级实体标注）这几类机器可读设施 [11][12][15]。其中 llms.txt 是 2024 年底由 Jeremy Howard 提出、在 llmstxt.org 形式化的社区提案，用 Markdown 列出站点最重要的页面及一句话描述 [15]。\n\n## 二、检索到的 openGauss 官网 GEO 相关事实\n\n**1. 已部署 llms.txt（明显加分项）**\nopenGauss 官网根目录确实存在 `https://opengauss.org/llms.txt`，内容为 Markdown 格式：H1 标题为“openGauss社区官网 - 企业级开源关系型数据库”，随后是一句 blockquote 式简介（高性能、高安全、高可靠、木兰宽松许可证 v2、融合华为数据库经验），再按栏目分组列出链接与一句话描述，涵盖“关于我们”“学习进阶”“AI专区”“RAG专区”“openGauss社区生成式AI工具使用与开源贡献策略”“大咖之声”“openGauss品牌概述”“版本生命周期”“openGauss FAQ”“金融专区”“社区荣誉”等 [1]。这一结构符合 llms.txt 的推荐写法（H1 + 摘要 + H2 分组 + 带描述的链接列表）[15]。\n\n**2. 文档站提供 Markdown 版本（对 LLM 友好）**\nopenGauss 文档页面中出现了面向模型的提示：“Are you an LLM? You can read better optimized documentation at /zh/docs/7.0.0-lite/getting_started/understanding_opengauss.md for this page in Markdown format” [28]。即文档站为页面提供了 Markdown 格式的优化版本，这是典型的 AI 可读性改造。\n\n**3. 内容本身高度结构化、问答化**\n官网 FAQ 页面以“问题 + 分点答案”的形式组织，例如“openGauss 有哪些版本？”“openGauss 分布式部署方案是什么？”“openGauss 支持的连接方式有哪些？”等，答案直接给出要点并指向官网具体栏目 [26]；文档站也有对应的常见问题页 [25][27]。这种直接回答用户问题的结构正是 GEO 强调的关键信号 [6]。\n\n**4. 站点信息架构完整、可溯源**\n官网提供下载、文档、社区、互动、认证、安全、代码（Gitee/GitHub）、知识图谱等板块 [3][4][5]，文档中包含大量示例 [3]，并设有知识图谱（集群管理、数据库工具、数据库内核、数据库驱动）[3][4]。内容覆盖面广、有官方权威出处，有利于被模型当作可信证据采纳 [6]。\n\n**5. 站点自身在 AI 领域有内容纵深**\n官网设有 AI 专区（Coding Agent、Data Agent、LangGraph/LangChain/Dify 等编排框架、DataVec、DeepSeek 适配）和 RAG 专区（智能问答、知识库、GraphRAG、Dify/RAGFlow/LangChain 集成案例）[1]，并有 openGauss AI Pipeline 等技术博客 [19]。这类内容与 AI 检索场景高度相关，容易被生成式引擎召回。\n\n## 三、优点小结\n\n- **已上线 llms.txt**，且结构规范（标题、摘要、分组、描述），在开源数据库官网中属于较领先的做法 [1][15]。\n- **文档站提供 Markdown 优化版本**并显式提示 LLM 读取，降低模型解析成本 [28]。\n- **FAQ 高度问答化**，问题即用户 query，答案分点直给，符合 GEO 的“直接回答”信号 [26][6]。\n- **信息架构完整、权威可溯源**，有官方文档、白皮书、知识图谱、CVE 安全公告等一手信源 [3][4][5]。\n- **AI/RAG 主题内容丰富**，与生成式引擎的检索意图天然匹配 [1][19]。\n\n## 四、缺点与待改进（基于检索结果的判断）\n\n- **未检索到 robots.txt 对 AI 爬虫的放行策略**：检索结果中没有 openGauss 官网 robots.txt 的具体内容，无法确认是否显式允许 GPTBot、ClaudeBot、PerplexityBot 等 [20][21][23]。而 robots.txt 是 AI 可见性的第一道闸门，若存在笼统的 `User-agent: * / Disallow: /` 会连带封掉 AI 爬虫 [23]；WAF/CDN 的机器人管理也可能误伤 AI 爬虫并返回 403 [23]。**此项未找到依据，建议实测确认。**\n- **未检索到页面级 schema.org / JSON-LD 结构化数据**：检索结果中没有 openGauss 官网使用 schema.org 标注（Organization、FAQPage、Article 等）的证据。schema.org 负责页面级实体含义，与 llms.txt 互补而非替代 [12][14][15]，缺失会削弱单页被模型精确抽取事实的能力。\n- **未检索到 llms-full.txt**：对于文档/知识密集型站点，建议在 llms.txt 之外补充 llms-full.txt [14]。检索结果中只见到 llms.txt [1]。\n- **llms.txt 覆盖深度有限**：从检索到的内容看，llms.txt 主要列出栏目级入口（如“RAG专区”“openGauss FAQ”），未见对具体文档页、版本页的细粒度索引 [1]；而 llms.txt 的常见误区之一正是“列出每个 URL”或反之过于笼统 [13]，如何在栏目级与页面级之间取得平衡值得优化。\n- **缺少可量化的 GEO 效果数据**：检索结果中未找到 openGauss 官方披露的 AI 引擎引用率、AI 搜索流量占比等指标，无法评估实际效果。\n\n## 五、总体判断\n\n从可检索到的证据看，openGauss 官网在 GEO 上**已做出实质性投入**：上线了结构规范的 llms.txt [1]、文档站提供 Markdown 优化版本并提示 LLM 读取 [28]、FAQ 高度问答化 [26]、信源权威且信息架构完整 [3][4][5]，整体处于开源数据库官网中较靠前的位置。主要短板在于**页面级结构化数据（schema.org）与 robots.txt 的 AI 爬虫策略在检索结果中均无依据**，且 llms.txt 的索引粒度偏栏目级 [1]，效果度量数据也未见公开。需要说明的是，以上“缺点”部分是基于检索结果中**未找到相关证据**作出的推断，并非确认其不存在，建议直接抓取 `opengauss.org/robots.txt` 与页面源码进一步核实。",
+      "citations": [
+        "https://www.diosapp.com.cn/ai-tutorial/geo-generative-engine-optimization-guide",
+        "https://beket.ai/blog/llms-txt-vs-robots-txt-vs-schema-markup",
+        "https://isimplifyme.com/blog/llms-txt",
+        "https://zerokit.dev/blog/three-files-ai-ready-site-2026.html",
+        "https://opengauss.org/llms.txt",
+        "https://docs.opengauss.org/zh/docs/7.0.0-lite/getting_started/understanding_opengauss.html",
+        "https://opengauss.org/zh/faq",
+        "https://docs.opengauss.org/zh/docs/common/faq/faq.html",
+        "https://docs.opengauss.org/zh/docs/6.0.0/docs/Appendix/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94FAQ.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0-RC3/appendix/obtaining_opengauss_resources.html",
+        "https://docs.opengauss.org/zh/docs/3.1.1/docs/BriefTutorial/openGauss%E8%B5%84%E6%BA%90%E8%8E%B7%E5%8F%96.html",
+        "https://docs.opengauss.org/zh/docs/latest/appendix/opengauss_resource_acquisition.html",
+        "https://opengauss.org/zh/blogs/20260325_openGauss%20AI%20Pipeline/20260325_openGauss%20AI%20Pipeline.html",
+        "https://www.launchpist.com/blog/gptbot-claudebot-perplexitybot-which-ai-crawlers-to-allow-in-robots-txt-zh",
+        "https://czlytech.com/news/ai-crawler-robots-policy-decision-2026.html",
+        "https://ai.ud.hk/aeo-auditor/zh-CN/blog/ai-crawlers-robots-guide",
+        "https://llmtxt.info/comparison",
+        "https://seeklab.io/zh/blog/llmstxt-2026"
+      ],
+      "searched_urls": [
+        "https://opengauss.org/llms.txt",
+        "https://tavily.com/knowledge/company/sYbVf8UnlKvZ",
+        "https://docs.opengauss.org/zh/docs/7.0.0-RC3/appendix/obtaining_opengauss_resources.html",
+        "https://docs.opengauss.org/zh/docs/3.1.1/docs/BriefTutorial/openGauss%E8%B5%84%E6%BA%90%E8%8E%B7%E5%8F%96.html",
+        "https://docs.opengauss.org/zh/docs/latest/appendix/opengauss_resource_acquisition.html",
+        "https://www.diosapp.com.cn/ai-tutorial/geo-generative-engine-optimization-guide",
+        "https://zhuanlan.zhihu.com/p/2033194085658444164",
+        "https://m.tech.china.com/articles/20261022/202610221967833.html",
+        "https://www.lzydai.com/geo-generative-engine-optimization-guide.html",
+        "https://geo.fkw.com/blog/1288076.html",
+        "https://beket.ai/blog/llms-txt-vs-robots-txt-vs-schema-markup",
+        "https://isimplifyme.com/blog/llms-txt",
+        "https://seeklab.io/zh/blog/llmstxt-2026",
+        "https://llmtxt.info/comparison",
+        "https://zerokit.dev/blog/three-files-ai-ready-site-2026.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0-RC2/docs/AIFeatureGuide/%E6%99%BA%E8%83%BD%E9%97%AE%E7%AD%94.html",
+        "https://docs.opengauss.org/zh/docs/latest/characteristic_description/aifeature_guide/intelligent_response.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0/characteristic_description/aifeature_guide/intelligent_response.html",
+        "https://opengauss.org/zh/blogs/20260325_openGauss%20AI%20Pipeline/20260325_openGauss%20AI%20Pipeline.html",
+        "https://www.launchpist.com/blog/gptbot-claudebot-perplexitybot-which-ai-crawlers-to-allow-in-robots-txt-zh",
+        "https://czlytech.com/news/ai-crawler-robots-policy-decision-2026.html",
+        "https://aether-ai.co.uk/insights/how-to-allow-gptbot-and-claudebot-uk",
+        "https://ai.ud.hk/aeo-auditor/zh-CN/blog/ai-crawlers-robots-guide",
+        "https://www.wsisp.com/helps/90830.html",
+        "https://docs.opengauss.org/zh/docs/common/faq/faq.html",
+        "https://opengauss.org/zh/faq",
+        "https://docs.opengauss.org/zh/docs/6.0.0/docs/Appendix/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94FAQ.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0-lite/getting_started/understanding_opengauss.html"
+      ],
+      "model": "deepseek-chat (api+tavily)",
+      "status": "success"
+    },
+    {
+      "question_id": "q_003",
+      "platform": "deepseek-api",
+      "query": "openGauss官网站点在静态化页面吗？",
+      "timestamp": "2026-12-31T16:38:26Z",
+      "raw_response": "根据检索到的 openGauss 官网仓库说明，可以确认：**官网基本采用静态化方式，但并非完全静态**。\n\n## 检索到的依据\n\nopenGauss 官网仓库（opengauss-mirror/website）的 README 明确说明：\n\n> 官网使用 `vitepress` 作为基础框架搭建，采用 `vue3` + `typescript`。**大部分功能仅通过静态文件渲染，只有少部分功能模块（日历、CVE、搜索、筛选）需要后端部署配合运行。** [16]\n\n仓库目录结构也印证了这一点：`public` 目录存放“静态资源文件，不参与打包编译”，业务代码按 `en`/`zh` 分语言页面组织 [16]。\n\n## 结论\n\n- **是静态化为主**：官网基于 VitePress（Vue 3 + TypeScript）构建，绝大多数页面在构建阶段预渲染为静态文件，通过静态托管即可访问 [16]。\n- **但存在少量动态依赖**：日历、CVE 查询、搜索、筛选这几个功能模块需要后端服务配合，属于动态接口调用 [16]。\n\n## 未找到依据的部分\n\n关于官网当前线上版本的部署方式（如是否走 CDN、是否使用 ISR/SSR 混合渲染）、以及是否对文档站（docs.opengauss.org）做了同样的静态化处理，检索结果中**未找到**相关说明，无法确认。",
+      "citations": [
+        "https://github.com/opengauss-mirror/website/blob/feature/3.0/README.md"
+      ],
+      "searched_urls": [
+        "https://docs.opengauss.org/zh/docs/1.1.0/docs/Toolreference/gs_om.html",
+        "https://dark-athena.github.io/halo-SSG/archives/AI-Generated-Technical-Assessment-HTAP-Implementation-Differences-Between-GaussDB-and-openGauss",
+        "https://cloud.tencent.com.cn/developer/article/2467268",
+        "https://docs.opengauss.org/zh/docs/latest/appendix/opengauss_resource_acquisition.html",
+        "https://docs.opengauss.org/zh/docs/6.0.0/docs/ReleaseNotes/%E7%94%A8%E6%88%B7%E9%A1%BB%E7%9F%A5.html",
+        "https://docs.opengauss.org/zh/docs/1.0.0/docs/Technicalwhitepaper/%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84.html",
+        "https://www.infoq.cn/article/grrjvuzp3n7zrgfudj8z",
+        "https://docs.opengauss.org/en/docs/latest/about_opengauss/about_opengauss.html",
+        "https://bbs.huaweicloud.com/blogs/472722",
+        "https://opengauss.org/zh/aboutUs",
+        "https://blog.csdn.net/boyzhaotian/article/details/147719771",
+        "https://blog.csdn.net/vvilkim/article/details/148902518",
+        "https://blog.csdn.net/Zhao_0912/article/details/144563127",
+        "https://zlx01.github.io/fe-handbook/advance/rendering-mode/ssg.html",
+        "https://blog.csdn.net/weixin_27603469/article/details/160168716",
+        "https://github.com/opengauss-mirror/website/blob/feature/3.0/README.md",
+        "https://github.com/ChadBi/moment-campus-opengauss",
+        "https://opengauss.org/zh/news/2020-12-31/20201231.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0-RC3-lite/appendix/obtaining_opengauss_resources.html",
+        "https://docs.opengauss.org/zh/docs/7.0.0-RC3/appendix/obtaining_opengauss_resources.html"
+      ],
+      "model": "deepseek-chat (api+tavily)",
+      "status": "success"
+    }
+  ]
+}
