@@ -1,7 +1,7 @@
 # GEO Issue 看板
 
 > 本文件由 `dashboards/collect-issues.mjs` 自动生成（GitHub Action 每日定时执行），请勿手动编辑。
-> 生成时间：2026-12-31T13:45:21.669Z
+> 生成时间：2027-01-01T14:19:01.836Z
 > 口径：各项目 AtomGit 仓库中标题以 `[GEO ` 开头的**未关闭** issue，每次全量重生成——已关闭/删除的 issue 不再出现在本表中。
 > 关联 PR：以本仓库 open/merged PR 标题或正文引用 issue 编号（`#N` / `/issues/N`）判定。
 
@@ -9,7 +9,7 @@
 
 | 项目 | 未关闭 GEO issue | 已关联 PR | 未关联 PR |
 |------|------------------|-----------|-----------|
-| openEuler 官网（openEuler-portal） | 4 | 1 | 3 |
+| openEuler 官网（openEuler-portal） | 5 | 1 | 4 |
 | openEuler 文档（openEuler-docs） | 1 | 1 | 0 |
 | openGauss 官网（openGauss-portal） | 4 | 1 | 3 |
 | openGauss 文档（openGauss-docs） | 4 | 0 | 4 |
@@ -26,6 +26,7 @@
 | 维度 | Issue | 状态 | 关联 PR | 创建时间 | 最后更新 |
 |------|-------|------|---------|----------|----------|
 | HTML Semantic | [#390](https://atomgit.com/openeuler/openEuler-portal/issues/390) openEuler 官网（openEuler-portal）：抽样页面 HTML 语义化检查发现 20 处规范问题 | open（未关闭） | — | 2026-11-11 | 2026-11-11 |
+| Incremental TDK | [#436](https://atomgit.com/openeuler/openEuler-portal/issues/436) openEuler 官网（openEuler-portal）：6 个增量页面存在 title/description 缺失 | open（未关闭） | — | 2026-12-31 | 2026-12-31 |
 | Link Check | [#379](https://atomgit.com/openeuler/openEuler-portal/issues/379) openEuler 官网（openEuler-portal）：发现 638 个失效链接 | open（未关闭） | — | 2026-11-03 | 2026-11-03 |
 | llms.txt | [#389](https://atomgit.com/openeuler/openEuler-portal/issues/389) openEuler 官网（openEuler-portal）：llms.txt 规范问题（1 项） | open（未关闭） | — | 2026-11-11 | 2026-11-11 |
 | TDK Duplicate | [#378](https://atomgit.com/openeuler/openEuler-portal/issues/378) openEuler 官网（openEuler-portal）：TDK title/description/keywords 存在重复或缺失 | open（未关闭） | [!3378](https://atomgit.com/openeuler/openEuler-portal/merge_requests/3378)（已合并）<br>[!3372](https://atomgit.com/openeuler/openEuler-portal/merge_requests/3372)（已合并）<br>[!3371](https://atomgit.com/openeuler/openEuler-portal/merge_requests/3371)（已合并） | 2026-11-02 | 2026-11-20 |
