@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-30T15:12:45.775Z",
+  "updatedAt": "2027-01-01T15:56:19.175Z",
   "sourceCommit": "11929539e9a98f0352e85fca0287a7d06d48c4c2",
   "pages": {
     "/": {
@@ -34,39 +34,39 @@
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20251121-HiFloat8/": {
-      "md5": "851fa3680919b03206ac6c86171ffca9",
+      "md5": "87659d93f60b2ff7f0693f0cb3808063",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20251219-HiFloat8/": {
-      "md5": "ad545cb7aacf040e3ebbc8a674b0d173",
+      "md5": "ac6b70b1046698f40c1e37ecc0c15f32",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20260226-HiFloat8/": {
-      "md5": "fafc01d410439ba7f676753eb6987737",
+      "md5": "c6f413780408ccb9075263120db3ec92",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20260916/": {
-      "md5": "5131939101cb199e36965e77c1d5ed22",
+      "md5": "5aaed610d8b399dd4403706340841345",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T15:12:45.775Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20260922/": {
-      "md5": "6b4b13df5339fdeddad618891567fe15",
+      "md5": "41353a63a503e75ec9cc83be32d3808b",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T15:12:45.775Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20261030/": {
-      "md5": "80348a9bc376971f85462afe5b2c27dc",
+      "md5": "7997667d098d72daf6fd302bb63c25de",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T15:12:45.775Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/events/co-creation/": {
@@ -178,16 +178,16 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/space/": {
-      "md5": "0faca589de162d36997f46f92c1d0569",
+      "md5": "b3852fc5b92afe2a8954e8d122720165",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/technical/": {
-      "md5": "4de72ae25c835438ae84a3eb61933445",
+      "md5": "59413aba210d5b6f495de7bb60be27c4",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-21T16:56:01.226Z",
-      "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
+      "lastChanged": "2027-01-01T15:56:19.175Z",
+      "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/zh/": {
       "md5": "16d59673c73595200bca3be265190db0",
@@ -196,10 +196,10 @@
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/zh/activity/": {
-      "md5": "1bb8db1258bee41ac986fad862043813",
+      "md5": "2387bef5c04be2a91317f89fb744bc0d",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-23T14:59:29.042Z",
-      "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
+      "lastChanged": "2027-01-01T15:56:19.175Z",
+      "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/zh/blogs/20251121-HiFloat8/": {
       "md5": "bcaa7540d5ae064613aa1e61abf67fc5",
@@ -430,9 +430,9 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/space/": {
-      "md5": "0c680e7a887d166e5d4aa04087b23db9",
+      "md5": "15ddd93073cf117ee574fd1179b07eef",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2026-12-30T03:34:02.813Z",
+      "lastChanged": "2027-01-01T15:56:19.175Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/zh/technical/": {
