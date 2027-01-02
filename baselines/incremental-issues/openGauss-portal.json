@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T15:48:45.367Z",
+  "updatedAt": "2027-01-02T14:25:59.496Z",
   "dims": {
     "tdk": {
       "/zh/events/2021-01-15/2021-01-15-PostgreSQL.html": {
@@ -33,7 +33,7 @@
       },
       "/zh/events/2022-09-10/meetup.html": {
         "details": [
-          "description 跨页重复（与 /zh/events/2022-08-25/Meetup.html、/zh/events/2022-10-13/meetup.html）：\"主题：把企业级的数据库能力带给用户，共筑计算新生态共赢数字新时代\""
+          "description 跨页重复（与 /zh/events/2022-10-13/meetup.html、/zh/events/2022-08-25/Meetup.html）：\"主题：把企业级的数据库能力带给用户，共筑计算新生态共赢数字新时代\""
         ],
         "since": "2026-12-16T03:00:57.031Z",
         "commit": "47b57eba4ef308c79748970e9b71defe2db8edfe"
@@ -47,7 +47,7 @@
       },
       "/zh/user-practice/ai/kunpeng-rag/": {
         "details": [
-          "title 跨页重复（与 /zh/user-practice/energy/biandianzhan/、/zh/user-practice/ai/qingbaosoubao/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
+          "title 跨页重复（与 /zh/user-practice/ai/qingbaosoubao/、/zh/user-practice/energy/biandianzhan/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
         ],
         "since": "2026-12-16T17:59:33.560Z",
         "commit": "47b57eba4ef308c79748970e9b71defe2db8edfe"
@@ -68,7 +68,7 @@
       },
       "/zh/user-practice/energy/biandianzhan/": {
         "details": [
-          "title 跨页重复（与 /zh/user-practice/ai/kunpeng-rag/、/zh/user-practice/ai/qingbaosoubao/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
+          "title 跨页重复（与 /zh/user-practice/ai/qingbaosoubao/、/zh/user-practice/ai/kunpeng-rag/）：\"某公司 \\| 用户案例 \\| openGauss社区\""
         ],
         "since": "2026-12-16T17:59:33.560Z",
         "commit": "47b57eba4ef308c79748970e9b71defe2db8edfe"

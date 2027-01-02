@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T15:48:45.325Z",
+  "updatedAt": "2027-01-02T14:25:59.437Z",
   "sourceCommit": "47b57eba4ef308c79748970e9b71defe2db8edfe",
   "pages": {
     "/404.html": {
@@ -10,9 +10,9 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/en/": {
-      "md5": "26911104a65abb96292422ce8727621d",
+      "md5": "975f2141b0b33ff4cb8bdb24c226b486",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2027-01-01T15:48:45.325Z",
+      "lastChanged": "2027-01-02T14:25:59.437Z",
       "commit": "47b57eba4ef308c79748970e9b71defe2db8edfe"
     },
     "/en/about-us/": {
@@ -538,9 +538,9 @@
       "commit": "f4b7c255c3c65fd594280706c8272021cd58f008"
     },
     "/zh/": {
-      "md5": "678454cb80a47af1e7e048851d51090f",
+      "md5": "c94310de509ed8dcf1a65e03c01823dd",
       "firstSeen": "2026-12-12T00:25:29.312Z",
-      "lastChanged": "2027-01-01T15:48:45.325Z",
+      "lastChanged": "2027-01-02T14:25:59.437Z",
       "commit": "47b57eba4ef308c79748970e9b71defe2db8edfe"
     },
     "/zh/about-us/": {

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2027-01-01T15:56:19.175Z",
+  "updatedAt": "2027-01-02T14:33:37.445Z",
   "sourceCommit": "11929539e9a98f0352e85fca0287a7d06d48c4c2",
   "pages": {
     "/": {
@@ -34,9 +34,9 @@
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20251121-HiFloat8/": {
-      "md5": "87659d93f60b2ff7f0693f0cb3808063",
+      "md5": "851fa3680919b03206ac6c86171ffca9",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2027-01-01T15:56:19.175Z",
+      "lastChanged": "2027-01-02T14:33:37.445Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/blogs/20251219-HiFloat8/": {
@@ -178,9 +178,9 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/en/space/": {
-      "md5": "b3852fc5b92afe2a8954e8d122720165",
+      "md5": "0faca589de162d36997f46f92c1d0569",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2027-01-01T15:56:19.175Z",
+      "lastChanged": "2027-01-02T14:33:37.445Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/en/technical/": {
@@ -430,9 +430,9 @@
       "commit": "0472bb5915c79b6a669158a0e5f3c0ee54676ca2"
     },
     "/zh/space/": {
-      "md5": "15ddd93073cf117ee574fd1179b07eef",
+      "md5": "0c680e7a887d166e5d4aa04087b23db9",
       "firstSeen": "2026-12-11T04:49:06.464Z",
-      "lastChanged": "2027-01-01T15:56:19.175Z",
+      "lastChanged": "2027-01-02T14:33:37.445Z",
       "commit": "11929539e9a98f0352e85fca0287a7d06d48c4c2"
     },
     "/zh/technical/": {
